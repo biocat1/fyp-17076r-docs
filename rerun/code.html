@@ -1,0 +1,3270 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Offline documentation for the FYP 17076R project package (IIUM).">
+      
+      
+      
+        <link rel="canonical" href="https://biocat1.github.io/fyp-17076r-docs/rerun/code.html">
+      
+      
+        <link rel="prev" href="index.html">
+      
+      
+        <link rel="next" href="lb.html">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.50">
+    
+    
+      
+        <title>Code walkthrough - FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.a40c8224.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="../assets/javascripts/iframe-worker-shim.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#code-walkthrough" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-header__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Code walkthrough
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-nav__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Start here
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Start here
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/five-minutes.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Project in 5 minutes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/package-map.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Package map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Background
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Background
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/fat-tree.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fat tree (k=4)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/sdn.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SDN, OpenFlow and Ryu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/policies.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The three routing policies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 design
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 design
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Experiment matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/workload.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Workload and measurement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/freeze-audit.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Freeze and audit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 code
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 code
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/design.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    design.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/pilot.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    pilot.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/collect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    collect.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    analyse.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/report.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    report.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-controller.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/controller.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-policy.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/policy.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-topology.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/topology.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-backend.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/backend.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-gui-setup.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/gui_setup.py and settings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse-chapters.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analysis/analyse_chapters.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Data & evidence
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Data & evidence
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/run-folder.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anatomy of a run folder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/csv-dictionary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CSV column dictionaries
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Verified tables
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Verified tables
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/paired_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    paired_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/matched_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    matched_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/cell_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    cell_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/run_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    run_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/tcp_route_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tcp_route_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/size_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/size_policy_interaction.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_policy_interaction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/validation.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation runs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/trace-a-number.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tracing a number
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Results
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Results
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/ecmp-vs-fixed.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ECMP vs fixed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-did.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What adaptive actually did
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-vs-ecmp.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive vs ECMP and the background confound
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/size-effect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Size effect
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/limitations.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Limitations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reproduce it
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reproduce it
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/environment.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/one-condition.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    One condition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/full-matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Full matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/offline-analysis.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/hash-check.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hash check
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 2 (Rerun)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 2 (Rerun)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What changed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Code walkthrough
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="code.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Code walkthrough
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-files-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      How the files chain
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#designpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      design.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="design.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      The constants
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foreground" class="md-nav__link">
+    <span class="md-ellipsis">
+      foreground
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      matrix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation_runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      validation_runs
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collectpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      collect.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="collect.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      prepare
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one" class="md-nav__link">
+    <span class="md-ellipsis">
+      one
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report" class="md-nav__link">
+    <span class="md-ellipsis">
+      report
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main" class="md-nav__link">
+    <span class="md-ellipsis">
+      main
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runnerpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      runner.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="runner.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      run_mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start_background" class="md-nav__link">
+    <span class="md-ellipsis">
+      start_background
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      measure
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auditpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      audit.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="audit.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#background_check" class="md-nav__link">
+    <span class="md-ellipsis">
+      background_check
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summarise" class="md-nav__link">
+    <span class="md-ellipsis">
+      summarise
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      audit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analyse_rerunpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      analyse_rerun.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analyse_rerun.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiment-a-comparisons" class="md-nav__link">
+    <span class="md-ellipsis">
+      Experiment A comparisons
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#describe" class="md-nav__link">
+    <span class="md-ellipsis">
+      describe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onset_series" class="md-nav__link">
+    <span class="md-ellipsis">
+      onset_series
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      main
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Key points
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lb.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller changes (lb/)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pilot-failure.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilot failure and Hyper-V
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    MiniEdit demo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            MiniEdit demo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Differences from the measured controller
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/running.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Running the GUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/miniedit-change.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The miniedit.py change
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/lb-walkthrough.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/ walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The 16 compatibility tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reports
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Reports
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-ieee-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-full-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-ieee-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-full-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Site changelog
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-files-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      How the files chain
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#designpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      design.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="design.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      The constants
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foreground" class="md-nav__link">
+    <span class="md-ellipsis">
+      foreground
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      matrix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validation_runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      validation_runs
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collectpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      collect.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="collect.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      prepare
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one" class="md-nav__link">
+    <span class="md-ellipsis">
+      one
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#report" class="md-nav__link">
+    <span class="md-ellipsis">
+      report
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main" class="md-nav__link">
+    <span class="md-ellipsis">
+      main
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runnerpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      runner.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="runner.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      run_mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start_background" class="md-nav__link">
+    <span class="md-ellipsis">
+      start_background
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measure" class="md-nav__link">
+    <span class="md-ellipsis">
+      measure
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auditpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      audit.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="audit.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#background_check" class="md-nav__link">
+    <span class="md-ellipsis">
+      background_check
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summarise" class="md-nav__link">
+    <span class="md-ellipsis">
+      summarise
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      audit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#analyse_rerunpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      analyse_rerun.py
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="analyse_rerun.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-file-does_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-it-fits_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiment-a-comparisons" class="md-nav__link">
+    <span class="md-ellipsis">
+      Experiment A comparisons
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#describe" class="md-nav__link">
+    <span class="md-ellipsis">
+      describe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#onset_series" class="md-nav__link">
+    <span class="md-ellipsis">
+      onset_series
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      main
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Key points
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="code-walkthrough">Code walkthrough<a class="headerlink" href="#code-walkthrough" title="Permanent link">&para;</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Designed, not yet run</p>
+<p>Experiment 2 has been designed and tested offline, but it has not been run. No results exist.</p>
+</div>
+<p>This page walks through the five Python files in <code>Rerun/code/</code> that decide, run, check and analyse Experiment 2: <code>design.py</code>, <code>collect.py</code>, <code>runner.py</code>, <code>audit.py</code> and <code>analyse_rerun.py</code>. All of them are frozen: their <a href="../glossary.html#sha-256">SHA-256</a> hashes are in <code>Rerun/code/release.json</code>. Every statement here describes what the code would do when it is run. None of it has been run on a VM.</p>
+<h2 id="how-the-files-chain">How the files chain<a class="headerlink" href="#how-the-files-chain" title="Permanent link">&para;</a></h2>
+<ol>
+<li><code>collect.py</code> is the entry point. It runs inside the Ubuntu VM with <code>sudo</code>.</li>
+<li><code>collect.py</code> asks <code>design.py</code> for the ordered list of runs.</li>
+<li>For each run, <code>collect.py</code> calls <code>runner.run_mode</code>, which starts the <a href="../glossary.html#ryu">Ryu</a> controller, builds the <a href="../glossary.html#mininet">Mininet</a> network and measures one run.</li>
+<li>Straight after, <code>collect.py</code> calls <code>audit.audit</code>, which recomputes the run's numbers from the raw files and rejects a run whose background was out of band.</li>
+<li>Later, on any computer, <code>analyse_rerun.py</code> reads the collected files and writes the paired comparisons. It reuses functions from <code>audit.py</code> and constants from <code>design.py</code>.</li>
+</ol>
+<p>Mininet and Ryu are only touched by <code>runner.py</code> (and by the controller it starts). The other four files use the standard library only.</p>
+<h2 id="designpy">design.py<a class="headerlink" href="#designpy" title="Permanent link">&para;</a></h2>
+<h3 id="what-this-file-does">What this file does<a class="headerlink" href="#what-this-file-does" title="Permanent link">&para;</a></h3>
+<p><code>design.py</code> (72 lines) fixes the experiment before any run happens: durations, rates, acceptance limits, the list of schedules, and the order of the runs. The collector stores a copy in <code>freeze.json</code>, so a later session cannot quietly use a different design.</p>
+<h3 id="where-it-fits">Where it fits<a class="headerlink" href="#where-it-fits" title="Permanent link">&para;</a></h3>
+<p>Every other file imports from it. It has no side effects.</p>
+<h3 id="the-constants">The constants<a class="headerlink" href="#the-constants" title="Permanent link">&para;</a></h3>
+<p><code>design.py</code>, lines 17–30:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><span class="n">DURATION</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'light'</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span> <span class="s1">'contention'</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span> <span class="s1">'onset'</span><span class="p">:</span> <span class="mi">90</span><span class="p">}</span>
+</span><span id="__span-0-2"><span class="n">ONSET_S</span> <span class="o">=</span> <span class="mi">30</span>
+</span><span id="__span-0-3"><span class="n">FG_BPS</span> <span class="o">=</span> <span class="mi">8_000_000</span>             <span class="c1"># per foreground TCP connection (4 x 8 = 32 Mbps offered)</span>
+</span><span id="__span-0-4"><span class="n">BG_BPS</span> <span class="o">=</span> <span class="mi">34_000_000</span>
+</span><span id="__span-0-5"><span class="n">BG_MIN_MEAN_MBPS</span> <span class="o">=</span> <span class="mf">32.0</span>         <span class="c1"># acceptance: mean UDP send rate over the window</span>
+</span><span id="__span-0-6"><span class="n">BG_MIN_SECOND_MBPS</span> <span class="o">=</span> <span class="mf">28.0</span>       <span class="c1"># acceptance: no one-second interval below this</span>
+</span><span id="__span-0-7"><span class="n">MAX_ATTEMPTS</span> <span class="o">=</span> <span class="mi">3</span>                <span class="c1"># attempts per run when the background is out of band</span>
+</span><span id="__span-0-8"><span class="n">FULL_SHA</span> <span class="o">=</span> <span class="s1">'48fd46f8517ca727e79a2d9038a13d12cb2a27c2864ff4a16c6a6da3a5a37115'</span>
+</span><span id="__span-0-9"><span class="n">SIZES</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'full'</span><span class="p">,</span> <span class="s1">'small'</span><span class="p">)</span>
+</span><span id="__span-0-10"><span class="n">REPS</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">16</span><span class="p">))</span>
+</span><span id="__span-0-11"><span class="n">BG_PATH</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'e2'</span><span class="p">,</span> <span class="s1">'a1'</span><span class="p">,</span> <span class="s1">'c00'</span><span class="p">,</span> <span class="s1">'a7'</span><span class="p">,</span> <span class="s1">'e8'</span><span class="p">)</span>
+</span><span id="__span-0-12"><span class="n">PROBES</span> <span class="o">=</span> <span class="p">((</span><span class="s1">'h1'</span><span class="p">,</span> <span class="s1">'h13'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'h2'</span><span class="p">,</span> <span class="s1">'h14'</span><span class="p">))</span>   <span class="c1"># ECMP hashes these ICMP keys to c01 and c00</span>
+</span><span id="__span-0-13"><span class="c1"># Number of foreground connections the ECMP hash places on c00, per schedule.</span>
+</span><span id="__span-0-14"><span class="n">ECMP_C00</span> <span class="o">=</span> <span class="p">{</span><span class="mi">6</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">14</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">15</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+</span></code></pre></div>
+<p>What to notice:</p>
+<ul>
+<li>Durations are 60 s for <code>light</code> and <code>contention</code> and 90 s for <code>onset</code>. In <code>onset</code> the background starts 30 s into the foreground transfer (<code>ONSET_S</code>).</li>
+<li>Each foreground <a href="../glossary.html#tcp">TCP</a> connection offers 8 Mbps, so four connections offer 32 Mbps. The background offers 34 Mbps of <a href="../glossary.html#udp">UDP</a>.</li>
+<li>A background run is accepted only if the mean send rate is at least 32 Mbps and no one-second interval is below 28 Mbps. A run may be tried up to 3 times.</li>
+<li><code>FULL_SHA</code> pins the full topology file so it must match the one from Experiment 1.</li>
+<li><code>BG_PATH</code> is the fixed path of the background flow: e2, a1, c00, a7, e8. It always crosses core switch c00.</li>
+<li><code>ECMP_C00</code> says how many of the four foreground connections the ECMP hash places on c00 for each schedule.</li>
+</ul>
+<h3 id="foreground">foreground<a class="headerlink" href="#foreground" title="Permanent link">&para;</a></h3>
+<p><code>design.py</code>, lines 33–38:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><span class="k">def</span><span class="w"> </span><span class="nf">foreground</span><span class="p">(</span><span class="n">rep</span><span class="p">):</span>
+</span><span id="__span-1-2">    <span class="n">seed</span> <span class="o">=</span> <span class="mi">1707600</span> <span class="o">+</span> <span class="n">rep</span>
+</span><span id="__span-1-3">    <span class="n">order</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</span><span id="__span-1-4">    <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">order</span><span class="p">)</span>
+</span><span id="__span-1-5">    <span class="k">return</span> <span class="p">[((</span><span class="s1">'h1'</span><span class="p">,</span> <span class="s1">'h13'</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="p">(</span><span class="s1">'h2'</span><span class="p">,</span> <span class="s1">'h14'</span><span class="p">))</span> <span class="o">+</span>
+</span><span id="__span-1-6">            <span class="p">(</span><span class="mi">21000</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">rep</span> <span class="o">+</span> <span class="n">i</span><span class="p">,</span> <span class="mi">5100</span> <span class="o">+</span> <span class="n">i</span><span class="p">,</span> <span class="n">slot</span> <span class="o">*</span> <span class="mf">0.2</span><span class="p">)</span> <span class="k">for</span> <span class="n">slot</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">order</span><span class="p">)]</span>
+</span></code></pre></div>
+<p>This builds the four foreground connections of one schedule. The schedule number sets a random seed, so the same schedule gives the same ports, host pairs and start offsets every time. Two connections go from h1 to h13 and two from h2 to h14. Start offsets are spaced 0.2 s apart.</p>
+<h3 id="matrix">matrix<a class="headerlink" href="#matrix" title="Permanent link">&para;</a></h3>
+<p><code>design.py</code>, lines 45–65:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><span class="k">def</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="n">experiment</span><span class="o">=</span><span class="s1">'all'</span><span class="p">):</span>
+</span><span id="__span-2-2"><span class="w">    </span><span class="sd">"""Ordered list of measured runs."""</span>
+</span><span id="__span-2-3">    <span class="n">orders3</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">permutations</span><span class="p">((</span><span class="s1">'fixed'</span><span class="p">,</span> <span class="s1">'ecmp'</span><span class="p">,</span> <span class="s1">'adaptive'</span><span class="p">)))</span>
+</span><span id="__span-2-4">    <span class="n">orders2</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'ecmp'</span><span class="p">,</span> <span class="s1">'adaptive'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'adaptive'</span><span class="p">,</span> <span class="s1">'ecmp'</span><span class="p">)]</span>
+</span><span id="__span-2-5">    <span class="n">runs</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-2-6">    <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">rep</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">REPS</span><span class="p">):</span>
+</span><span id="__span-2-7">        <span class="n">sizes</span> <span class="o">=</span> <span class="n">SIZES</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">SIZES</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span id="__span-2-8">        <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sizes</span><span class="p">):</span>
+</span><span id="__span-2-9">            <span class="k">if</span> <span class="n">experiment</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'all'</span><span class="p">):</span>
+</span><span id="__span-2-10">                <span class="n">loads</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'light'</span><span class="p">,</span> <span class="s1">'contention'</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="n">k</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="s1">'contention'</span><span class="p">,</span> <span class="s1">'light'</span><span class="p">)</span>
+</span><span id="__span-2-11">                <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">load</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">loads</span><span class="p">):</span>
+</span><span id="__span-2-12">                    <span class="k">for</span> <span class="n">policy</span> <span class="ow">in</span> <span class="n">orders3</span><span class="p">[(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">j</span><span class="p">)</span> <span class="o">%</span> <span class="mi">6</span><span class="p">]:</span>
+</span><span id="__span-2-13">                        <span class="n">runs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">run_id</span><span class="o">=</span><span class="n">run_id</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">load</span><span class="p">,</span> <span class="n">rep</span><span class="p">,</span> <span class="n">policy</span><span class="p">),</span> <span class="n">experiment</span><span class="o">=</span><span class="s1">'A'</span><span class="p">,</span>
+</span><span id="__span-2-14">                                         <span class="n">topology_size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">,</span> <span class="n">workload</span><span class="o">=</span><span class="n">load</span><span class="p">,</span>
+</span><span id="__span-2-15">                                         <span class="n">repetition</span><span class="o">=</span><span class="n">rep</span><span class="p">,</span> <span class="n">schedule_seed</span><span class="o">=</span><span class="mi">1707600</span> <span class="o">+</span> <span class="n">rep</span><span class="p">))</span>
+</span><span id="__span-2-16">            <span class="k">if</span> <span class="n">experiment</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="s1">'all'</span><span class="p">):</span>
+</span><span id="__span-2-17">                <span class="k">for</span> <span class="n">policy</span> <span class="ow">in</span> <span class="n">orders2</span><span class="p">[(</span><span class="n">n</span> <span class="o">+</span> <span class="n">k</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span><span class="p">]:</span>
+</span><span id="__span-2-18">                    <span class="n">runs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">run_id</span><span class="o">=</span><span class="n">run_id</span><span class="p">(</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="s1">'onset'</span><span class="p">,</span> <span class="n">rep</span><span class="p">,</span> <span class="n">policy</span><span class="p">),</span> <span class="n">experiment</span><span class="o">=</span><span class="s1">'B'</span><span class="p">,</span>
+</span><span id="__span-2-19">                                     <span class="n">topology_size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">,</span> <span class="n">workload</span><span class="o">=</span><span class="s1">'onset'</span><span class="p">,</span>
+</span><span id="__span-2-20">                                     <span class="n">repetition</span><span class="o">=</span><span class="n">rep</span><span class="p">,</span> <span class="n">schedule_seed</span><span class="o">=</span><span class="mi">1707600</span> <span class="o">+</span> <span class="n">rep</span><span class="p">))</span>
+</span><span id="__span-2-21">    <span class="k">return</span> <span class="n">runs</span>
+</span></code></pre></div>
+<p>This builds the ordered list of measured runs. Plain-language reading:</p>
+<ul>
+<li>For each schedule, the size order alternates (<code>full</code> first, then <code>small</code> first), so the sizes are interleaved.</li>
+<li>In Experiment A, the order of <code>light</code> and <code>contention</code> also alternates, and the order of the three policies rotates through all six permutations.</li>
+<li>In Experiment B, the order of ECMP and adaptive alternates.</li>
+<li>Each run gets an identifier such as <code>A-full-light-r6-fixed</code>, built by <code>run_id</code> (lines 41–42).</li>
+</ul>
+<h3 id="validation_runs">validation_runs<a class="headerlink" href="#validation_runs" title="Permanent link">&para;</a></h3>
+<p><code>design.py</code>, lines 68–72, builds the two qualification runs per size: one ECMP run without background traffic, and one fixed run with background traffic, both on schedule 6. The comment in the file says they are "not used in results".</p>
+<h2 id="collectpy">collect.py<a class="headerlink" href="#collectpy" title="Permanent link">&para;</a></h2>
+<h3 id="what-this-file-does_1">What this file does<a class="headerlink" href="#what-this-file-does_1" title="Permanent link">&para;</a></h3>
+<p><code>collect.py</code> (244 lines) is the resumable entry point. It checks the VM and the code, runs the qualification runs, then walks through the matrix one run at a time, writes progress files, and zips the output.</p>
+<h3 id="where-it-fits_1">Where it fits<a class="headerlink" href="#where-it-fits_1" title="Permanent link">&para;</a></h3>
+<p>It is the only file the user starts directly. The command is in the README:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1">sudo<span class="w"> </span>python3<span class="w"> </span>-X<span class="w"> </span>utf8<span class="w"> </span>collect.py<span class="w"> </span>~/fyp-loadbalancer/fattree.mn<span class="w"> </span>--output<span class="w"> </span>~/fyp-rerun<span class="w"> </span>--stage<span class="w"> </span>pilot
+</span></code></pre></div>
+<p>This page documents the command. It was not run as part of building the site.</p>
+<h3 id="prepare">prepare<a class="headerlink" href="#prepare" title="Permanent link">&para;</a></h3>
+<p><code>collect.py</code>, lines 70–77, shows the first checks:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">full</span><span class="p">):</span>
+</span><span id="__span-4-2">    <span class="k">if</span> <span class="n">digest</span><span class="p">(</span><span class="n">full</span><span class="p">)</span> <span class="o">!=</span> <span class="n">FULL_SHA</span><span class="p">:</span>
+</span><span id="__span-4-3">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'The supplied .mn differs from the measured topology used in Experiment 1.'</span><span class="p">)</span>
+</span><span id="__span-4-4">    <span class="n">hashes</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">HERE</span><span class="p">)</span><span class="o">.</span><span class="n">as_posix</span><span class="p">():</span> <span class="n">digest</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">code_files</span><span class="p">()}</span>
+</span><span id="__span-4-5">    <span class="k">if</span> <span class="n">hashes</span> <span class="o">!=</span> <span class="n">read</span><span class="p">(</span><span class="n">HERE</span> <span class="o">/</span> <span class="s1">'release.json'</span><span class="p">)[</span><span class="s1">'files'</span><span class="p">]:</span>
+</span><span id="__span-4-6">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Collection code or settings differ from release.json'</span><span class="p">)</span>
+</span><span id="__span-4-7">    <span class="k">if</span> <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span>
+</span><span id="__span-4-8">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Give the VM at least 4 vCPUs; the last one is reserved for the UDP sender'</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Before anything runs, the collector:</p>
+<ul>
+<li>compares the supplied full topology file with <code>FULL_SHA</code>;</li>
+<li>compares every code file's hash with <code>release.json</code> (this is why the code cannot be edited to make a pilot pass);</li>
+<li>requires at least 4 vCPUs, because the last one is reserved for the UDP sender.</li>
+</ul>
+<p>The rest of <code>prepare</code> (lines 78–114) checks the topology sizes, records tool versions, and writes <code>freeze.json</code> and a copy of the code into the output folder. If a <code>freeze.json</code> already exists and differs, it stops.</p>
+<h3 id="one">one<a class="headerlink" href="#one" title="Permanent link">&para;</a></h3>
+<p><code>collect.py</code>, lines 121–165, runs one condition until it succeeds or is excluded. The core is this part, lines 138–155:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1">        <span class="n">attempt</span> <span class="o">=</span> <span class="n">group</span> <span class="o">/</span> <span class="p">(</span><span class="s1">'attempt-</span><span class="si">%03d</span><span class="s1">'</span> <span class="o">%</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">done</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+</span><span id="__span-5-2">        <span class="n">attempt</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+</span><span id="__span-5-3">        <span class="n">atomic</span><span class="p">(</span><span class="n">attempt</span> <span class="o">/</span> <span class="s1">'condition.json'</span><span class="p">,</span> <span class="n">condition</span><span class="p">)</span>
+</span><span id="__span-5-4">        <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-5-5">            <span class="n">preflight</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+</span><span id="__span-5-6">            <span class="n">run_mode</span><span class="p">(</span><span class="n">condition</span><span class="p">[</span><span class="s1">'policy'</span><span class="p">],</span> <span class="n">attempt</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">read</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">condition</span><span class="p">)</span>
+</span><span id="__span-5-7">            <span class="n">row</span> <span class="o">=</span> <span class="n">audit</span><span class="p">(</span><span class="n">attempt</span><span class="p">,</span> <span class="n">condition</span><span class="p">,</span> <span class="n">config</span><span class="p">[</span><span class="s1">'fingerprint'</span><span class="p">])</span>
+</span><span id="__span-5-8">            <span class="k">if</span> <span class="ow">not</span> <span class="n">row</span><span class="p">[</span><span class="s1">'bg_accepted'</span><span class="p">]:</span>
+</span><span id="__span-5-9">                <span class="k">raise</span> <span class="n">BackgroundOutOfBand</span><span class="p">(</span><span class="s1">'mean </span><span class="si">%s</span><span class="s1"> Mbps, minimum </span><span class="si">%s</span><span class="s1"> Mbps over </span><span class="si">%s</span><span class="s1"> s'</span> <span class="o">%</span>
+</span><span id="__span-5-10">                                          <span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'bg_mean_mbps'</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s1">'bg_min_mbps'</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s1">'bg_seconds'</span><span class="p">]))</span>
+</span><span id="__span-5-11">            <span class="k">if</span> <span class="n">validation</span> <span class="ow">and</span> <span class="n">condition</span><span class="p">[</span><span class="s1">'workload'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'light'</span> <span class="ow">and</span> \
+</span><span id="__span-5-12">                    <span class="n">row</span><span class="p">[</span><span class="s1">'delivered_mbps'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.95</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s1">'offered_mbps'</span><span class="p">]:</span>
+</span><span id="__span-5-13">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Qualification: foreground delivered </span><span class="si">%.3f</span><span class="s1"> of </span><span class="si">%.3f</span><span class="s1"> Mbps without background'</span> <span class="o">%</span>
+</span><span id="__span-5-14">                                 <span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'delivered_mbps'</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s1">'offered_mbps'</span><span class="p">]))</span>
+</span><span id="__span-5-15">            <span class="n">atomic</span><span class="p">(</span><span class="n">attempt</span> <span class="o">/</span> <span class="s1">'success.json'</span><span class="p">,</span> <span class="n">row</span><span class="p">)</span>
+</span><span id="__span-5-16">            <span class="nb">print</span><span class="p">(</span><span class="s1">'  ok: delivered </span><span class="si">%.3f</span><span class="s1"> Mbps, background </span><span class="si">%s</span><span class="s1"> Mbps, CPU </span><span class="si">%s%%</span><span class="s1">'</span> <span class="o">%</span>
+</span><span id="__span-5-17">                  <span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'delivered_mbps'</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s1">'bg_mean_mbps'</span><span class="p">]</span> <span class="ow">or</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s1">'cpu_busy_pct'</span><span class="p">]),</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-5-18">            <span class="k">return</span> <span class="s1">'complete'</span>
+</span></code></pre></div>
+<p>What to notice:</p>
+<ul>
+<li>Each try gets its own <code>attempt-NNN</code> folder, so earlier evidence is never overwritten.</li>
+<li>After the run, <code>audit</code> recomputes the numbers. If the background was not within its band, <code>BackgroundOutOfBand</code> is raised and the attempt is recorded (lines 156–162).</li>
+<li>For a qualification run without background traffic, the foreground must deliver at least 95% of what it offered. This is the check the pilot failed. See <a href="pilot-failure.html">Pilot failure and Hyper-V</a>.</li>
+<li>A run that has a <code>success.json</code> is skipped when the collector is started again. This is how resuming works.</li>
+<li>After 3 out-of-band attempts the run is marked <code>excluded</code> and the collector goes on (lines 133–137).</li>
+<li>Any other error is written to <code>failure.txt</code> and stops the collector.</li>
+</ul>
+<h3 id="report">report<a class="headerlink" href="#report" title="Permanent link">&para;</a></h3>
+<p><code>collect.py</code>, lines 168–198, rebuilds three CSV files after each run: <code>summary.csv</code> (one row per successful run), <code>coverage.csv</code> (every scheduled run with <code>complete</code>, <code>excluded</code> or <code>missing</code>) and <code>attempts.csv</code> (every attempt).</p>
+<h3 id="main">main<a class="headerlink" href="#main" title="Permanent link">&para;</a></h3>
+<p><code>collect.py</code>, lines 201–240, ties it together. The key part is lines 219–240:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1">        <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-6-2">            <span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">SIZES</span><span class="p">:</span>
+</span><span id="__span-6-3">                <span class="k">for</span> <span class="n">condition</span> <span class="ow">in</span> <span class="n">validation_runs</span><span class="p">(</span><span class="n">size</span><span class="p">):</span>
+</span><span id="__span-6-4">                    <span class="n">one</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">condition</span><span class="p">,</span> <span class="n">configs</span><span class="p">,</span> <span class="n">validation</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-6-5">            <span class="nb">print</span><span class="p">(</span><span class="s1">'Qualification passed on both sizes.'</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-6-6">            <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">stage</span> <span class="o">==</span> <span class="s1">'pilot'</span><span class="p">:</span>
+</span><span id="__span-6-7">                <span class="n">checkpoint</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s1">'pilot'</span><span class="p">)</span>
+</span><span id="__span-6-8">                <span class="k">return</span>
+</span><span id="__span-6-9">            <span class="k">for</span> <span class="n">condition</span> <span class="ow">in</span> <span class="n">matrix</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">experiment</span><span class="p">):</span>
+</span><span id="__span-6-10">                <span class="nb">print</span><span class="p">(</span><span class="s1">'[</span><span class="si">%s</span><span class="s1">]'</span> <span class="o">%</span> <span class="n">condition</span><span class="p">[</span><span class="s1">'run_id'</span><span class="p">],</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-6-11">                <span class="n">one</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">condition</span><span class="p">,</span> <span class="n">configs</span><span class="p">)</span>
+</span><span id="__span-6-12">                <span class="n">report</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+</span><span id="__span-6-13">            <span class="n">completed</span> <span class="o">=</span> <span class="n">report</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+</span><span id="__span-6-14">            <span class="nb">print</span><span class="p">(</span><span class="s1">'Complete runs:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">completed</span><span class="p">),</span> <span class="s1">'of'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">matrix</span><span class="p">(</span><span class="s1">'all'</span><span class="p">)),</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-6-15">            <span class="n">checkpoint</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s1">'experiment-'</span> <span class="o">+</span> <span class="n">args</span><span class="o">.</span><span class="n">experiment</span><span class="p">)</span>
+</span><span id="__span-6-16">        <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+</span><span id="__span-6-17">            <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s1">'last-error.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">traceback</span><span class="o">.</span><span class="n">format_exc</span><span class="p">(),</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
+</span><span id="__span-6-18">            <span class="k">try</span><span class="p">:</span>
+</span><span id="__span-6-19">                <span class="n">report</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+</span><span id="__span-6-20">            <span class="k">finally</span><span class="p">:</span>
+</span><span id="__span-6-21">                <span class="n">checkpoint</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s1">'diagnostic'</span><span class="p">)</span>
+</span><span id="__span-6-22">            <span class="k">raise</span>
+</span></code></pre></div>
+<p>What to notice:</p>
+<ul>
+<li>The four qualification runs come first, on both sizes. The line <code>Qualification passed on both sizes.</code> is printed only if all pass.</li>
+<li>With <code>--stage pilot</code>, the collector then writes a pilot ZIP and stops.</li>
+<li>Otherwise it runs the matrix, rewriting the reports after every run.</li>
+<li>On any error it writes <code>last-error.txt</code>, rebuilds the reports and writes a diagnostic ZIP. This is the file that explains the pilot stop.</li>
+<li><code>checkpoint</code> (lines 43–51) creates the ZIP files to send back.</li>
+</ul>
+<h2 id="runnerpy">runner.py<a class="headerlink" href="#runnerpy" title="Permanent link">&para;</a></h2>
+<h3 id="what-this-file-does_2">What this file does<a class="headerlink" href="#what-this-file-does_2" title="Permanent link">&para;</a></h3>
+<p><code>runner.py</code> (250 lines) rebuilds the Mininet network from the saved topology, starts the controller with the chosen policy, generates the traffic and writes the raw evidence for one run.</p>
+<h3 id="where-it-fits_2">Where it fits<a class="headerlink" href="#where-it-fits_2" title="Permanent link">&para;</a></h3>
+<p><code>collect.py</code> calls <code>run_mode</code> once per attempt. <code>runner.py</code> imports <code>receiver_final</code> from <code>audit.py</code> to know when all receivers have finished.</p>
+<h3 id="run_mode">run_mode<a class="headerlink" href="#run_mode" title="Permanent link">&para;</a></h3>
+<p><code>runner.py</code>, lines 237–250:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-7-1"><span class="k">def</span><span class="w"> </span><span class="nf">run_mode</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">topology</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="n">condition</span><span class="p">):</span>
+</span><span id="__span-7-2">    <span class="n">log</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="s1">'ryu.log'</span>
+</span><span id="__span-7-3">    <span class="nb">print</span><span class="p">(</span><span class="s1">'Running'</span><span class="p">,</span> <span class="n">condition</span><span class="p">[</span><span class="s1">'run_id'</span><span class="p">],</span> <span class="s1">'-'</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-7-4">    <span class="k">with</span> <span class="n">ExitStack</span><span class="p">()</span> <span class="k">as</span> <span class="n">stack</span><span class="p">:</span>
+</span><span id="__span-7-5">        <span class="n">env</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">,</span> <span class="n">PILOT_POLICY</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span> <span class="n">PYTHONUNBUFFERED</span><span class="o">=</span><span class="s1">'1'</span><span class="p">)</span>
+</span><span id="__span-7-6">        <span class="n">env</span><span class="p">[</span><span class="s1">'PYTHONPATH'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">HERE</span> <span class="o">/</span> <span class="s1">'lb'</span><span class="p">)</span> <span class="o">+</span> <span class="n">os</span><span class="o">.</span><span class="n">pathsep</span> <span class="o">+</span> <span class="n">env</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'PYTHONPATH'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+</span><span id="__span-7-7">        <span class="n">controller</span> <span class="o">=</span> <span class="n">launch</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">Popen</span><span class="p">,</span> <span class="p">[</span><span class="s1">'ryu-manager'</span><span class="p">,</span> <span class="s1">'--ofp-tcp-listen-port'</span><span class="p">,</span>
+</span><span id="__span-7-8">                            <span class="s1">'6633'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">HERE</span> <span class="o">/</span> <span class="s1">'lb/controller.py'</span><span class="p">)],</span> <span class="n">log</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">)</span>
+</span><span id="__span-7-9">        <span class="n">wait_ready</span><span class="p">(</span><span class="n">controller</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="s1">'Loaded .mn:'</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+</span><span id="__span-7-10">        <span class="n">net</span> <span class="o">=</span> <span class="n">build_network</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="n">stack</span><span class="p">)</span>
+</span><span id="__span-7-11">        <span class="n">backends</span> <span class="o">=</span> <span class="n">gui_setup</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">nameToNode</span><span class="p">)</span>
+</span><span id="__span-7-12">        <span class="n">stack</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="n">gui_setup</span><span class="o">.</span><span class="n">stop</span><span class="p">,</span> <span class="n">backends</span><span class="p">)</span>
+</span><span id="__span-7-13">        <span class="n">wait_ready</span><span class="p">(</span><span class="n">controller</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="s1">'Load balancer ready:'</span><span class="p">,</span> <span class="mi">45</span><span class="p">)</span>
+</span><span id="__span-7-14">        <span class="n">measure</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">stack</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">topology</span><span class="p">,</span> <span class="n">condition</span><span class="p">)</span>
+</span></code></pre></div>
+<p>This is the order of one run: start Ryu with the policy given in the environment variable <code>PILOT_POLICY</code>, wait until it has loaded the topology, build the network, start the backend services through <code>gui_setup</code>, wait until the controller reports it is ready, then measure. Everything is cleaned up by the <code>ExitStack</code> when the block ends, so each run starts from a fresh network.</p>
+<h3 id="start_background">start_background<a class="headerlink" href="#start_background" title="Permanent link">&para;</a></h3>
+<p><code>runner.py</code>, lines 97–122, starts the UDP background. Its key lines are 110–114:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-8-1">    <span class="n">cpu</span> <span class="o">=</span> <span class="n">background_cpu</span><span class="p">()</span>
+</span><span id="__span-8-2">    <span class="n">listen</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'stdbuf'</span><span class="p">,</span> <span class="s1">'-oL'</span><span class="p">,</span> <span class="s1">'iperf'</span><span class="p">,</span> <span class="s1">'-s'</span><span class="p">,</span> <span class="s1">'-u'</span><span class="p">,</span> <span class="s1">'-p'</span><span class="p">,</span> <span class="s1">'5510'</span><span class="p">,</span> <span class="s1">'-i'</span><span class="p">,</span> <span class="s1">'1'</span><span class="p">,</span> <span class="s1">'-y'</span><span class="p">,</span> <span class="s1">'C'</span><span class="p">]</span>
+</span><span id="__span-8-3">    <span class="n">send</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'taskset'</span><span class="p">,</span> <span class="s1">'-c'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">cpu</span><span class="p">),</span> <span class="s1">'nice'</span><span class="p">,</span> <span class="s1">'-n'</span><span class="p">,</span> <span class="s1">'-10'</span><span class="p">,</span>
+</span><span id="__span-8-4">            <span class="s1">'iperf'</span><span class="p">,</span> <span class="s1">'-c'</span><span class="p">,</span> <span class="n">dst</span><span class="p">,</span> <span class="s1">'-u'</span><span class="p">,</span> <span class="s1">'-B'</span><span class="p">,</span> <span class="n">src</span> <span class="o">+</span> <span class="s1">':22550'</span><span class="p">,</span> <span class="s1">'-p'</span><span class="p">,</span> <span class="s1">'5510'</span><span class="p">,</span> <span class="s1">'-b'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">BG_BPS</span><span class="p">),</span>
+</span><span id="__span-8-5">            <span class="s1">'-l'</span><span class="p">,</span> <span class="s1">'1200'</span><span class="p">,</span> <span class="s1">'-t'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">duration</span> <span class="o">+</span> <span class="mi">60</span><span class="p">),</span> <span class="s1">'-i'</span><span class="p">,</span> <span class="s1">'1'</span><span class="p">,</span> <span class="s1">'-y'</span><span class="p">,</span> <span class="s1">'C'</span><span class="p">]</span>
+</span></code></pre></div>
+<p>The sender is pinned to the last vCPU with <code>taskset</code> and given higher priority with <code>nice -10</code>. It sends 34 Mbps for the run time plus 60 s. Before that, the function installs fixed switch rules (lines 100–109) so the background flow follows <code>BG_PATH</code> through c00 whatever the routing policy is. The README describes this as holding the background at its target.</p>
+<h3 id="measure">measure<a class="headerlink" href="#measure" title="Permanent link">&para;</a></h3>
+<p><code>runner.py</code>, lines 125–234, is the main measurement. In plain terms it does the following:</p>
+<ol>
+<li>Checks the 40 Mbps <a href="../glossary.html#link-shaping">link shaping</a> on every interface (lines 131–140).</li>
+<li>Starts the four iperf servers (lines 151–161). In <code>contention</code> runs, it also starts the background (lines 162–164).</li>
+<li>Waits the 10-second <a href="../glossary.html#warm-up">warm-up</a> and samples CPU and port counters (lines 165–170).</li>
+<li>Starts the two ping <a href="../glossary.html#probe">probes</a> and the four foreground clients at their offsets (lines 184–191).</li>
+<li>Every second, writes switch-port byte counts and CPU totals to <code>ports.jsonl</code>. In <code>onset</code> runs it starts the background when the elapsed time reaches <code>ONSET_S</code> (lines 195–202).</li>
+<li>Stops when every client has finished and every receiver has written its final total (lines 213–220).</li>
+</ol>
+<p>The ping and the loop are in lines 184–202:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-9-1">    <span class="n">pings</span> <span class="o">=</span> <span class="p">[</span><span class="n">launch</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">names</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="o">.</span><span class="n">popen</span><span class="p">,</span> <span class="p">[</span><span class="s1">'ping'</span><span class="p">,</span> <span class="s1">'-n'</span><span class="p">,</span> <span class="s1">'-D'</span><span class="p">,</span> <span class="s1">'-i'</span><span class="p">,</span> <span class="s1">'.2'</span><span class="p">,</span> <span class="n">names</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="o">.</span><span class="n">IP</span><span class="p">()],</span>
+</span><span id="__span-9-2">                    <span class="n">folder</span> <span class="o">/</span> <span class="p">(</span><span class="s1">'ping-</span><span class="si">%s</span><span class="s1">.log'</span> <span class="o">%</span> <span class="n">b</span><span class="p">))</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">PROBES</span><span class="p">]</span>
+</span><span id="__span-9-3">    <span class="n">clients</span><span class="p">,</span> <span class="n">actual</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+</span><span id="__span-9-4">    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">flows</span><span class="p">:</span>
+</span><span id="__span-9-5">        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">[</span><span class="s1">'t'</span><span class="p">]</span> <span class="o">+</span> <span class="n">f</span><span class="p">[</span><span class="s1">'offset_s'</span><span class="p">]</span> <span class="o">-</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()))</span>
+</span><span id="__span-9-6">        <span class="n">actual</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'fg_start_mono'</span><span class="p">])</span>
+</span><span id="__span-9-7">        <span class="n">clients</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">launch</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">names</span><span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="s1">'client'</span><span class="p">]]</span><span class="o">.</span><span class="n">popen</span><span class="p">,</span> <span class="n">f</span><span class="p">[</span><span class="s1">'client_args'</span><span class="p">],</span>
+</span><span id="__span-9-8">                              <span class="n">folder</span> <span class="o">/</span> <span class="p">(</span><span class="s1">'client-</span><span class="si">%d</span><span class="s1">.csv'</span> <span class="o">%</span> <span class="n">f</span><span class="p">[</span><span class="s1">'dport'</span><span class="p">])))</span>
+</span><span id="__span-9-9">    <span class="n">saved_mid</span> <span class="o">=</span> <span class="n">saved_onset</span> <span class="o">=</span> <span class="kc">False</span>
+</span><span id="__span-9-10">    <span class="k">with</span> <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s1">'ports.jsonl'</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'w'</span><span class="p">,</span> <span class="n">buffering</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">output</span><span class="p">:</span>
+</span><span id="__span-9-11">        <span class="n">output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">snapshot</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+</span><span id="__span-9-12">        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span id="__span-9-13">            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">[</span><span class="s1">'t'</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()))</span>
+</span><span id="__span-9-14">            <span class="n">snapshot</span> <span class="o">=</span> <span class="n">sample</span><span class="p">()</span>
+</span><span id="__span-9-15">            <span class="n">output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">snapshot</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+</span><span id="__span-9-16">            <span class="n">elapsed</span> <span class="o">=</span> <span class="n">snapshot</span><span class="p">[</span><span class="s1">'t'</span><span class="p">]</span> <span class="o">-</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'fg_start_mono'</span><span class="p">]</span>
+</span><span id="__span-9-17">            <span class="k">if</span> <span class="n">workload</span> <span class="o">==</span> <span class="s1">'onset'</span> <span class="ow">and</span> <span class="n">background</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">elapsed</span> <span class="o">&gt;=</span> <span class="n">ONSET_S</span><span class="p">:</span>
+</span><span id="__span-9-18">                <span class="n">background</span><span class="p">,</span> <span class="n">bg_start</span><span class="p">,</span> <span class="n">bg_wall</span> <span class="o">=</span> <span class="n">start_background</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">port_map</span><span class="p">,</span> <span class="n">stack</span><span class="p">,</span>
+</span><span id="__span-9-19">                                                                 <span class="n">folder</span><span class="p">,</span> <span class="n">duration</span> <span class="o">-</span> <span class="n">ONSET_S</span><span class="p">)</span>
+</span></code></pre></div>
+<p>What to notice: it saves the switch flow tables at 25 s and, in <code>onset</code> runs, 15 s after the onset (lines 203–208). It also stores the <code>tc</code> queue statistics before and after each run (lines 175 and 226). These are the new evidence types listed in the README.</p>
+<h2 id="auditpy">audit.py<a class="headerlink" href="#auditpy" title="Permanent link">&para;</a></h2>
+<h3 id="what-this-file-does_3">What this file does<a class="headerlink" href="#what-this-file-does_3" title="Permanent link">&para;</a></h3>
+<p><code>audit.py</code> (190 lines) recomputes one run's measurements from the raw files and refuses runs that do not match the plan. It uses the standard library only, so it runs both inside the VM and offline.</p>
+<h3 id="where-it-fits_3">Where it fits<a class="headerlink" href="#where-it-fits_3" title="Permanent link">&para;</a></h3>
+<p><code>collect.py</code> calls <code>audit</code> right after each run. <code>analyse_rerun.py</code> imports <code>iperf_rows</code> and <code>receiver_series</code> from it.</p>
+<h3 id="background_check">background_check<a class="headerlink" href="#background_check" title="Permanent link">&para;</a></h3>
+<p><code>audit.py</code>, lines 52–69:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-10-1"><span class="k">def</span><span class="w"> </span><span class="nf">background_check</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="n">manifest</span><span class="p">):</span>
+</span><span id="__span-10-2"><span class="w">    </span><span class="sd">"""Mean and minimum UDP send rate (Mbps) over the run's evaluation window."""</span>
+</span><span id="__span-10-3">    <span class="k">if</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'workload'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'light'</span><span class="p">:</span>
+</span><span id="__span-10-4">        <span class="k">return</span> <span class="p">{</span><span class="s1">'bg_mean_mbps'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'bg_min_mbps'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'bg_seconds'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'bg_accepted'</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</span><span id="__span-10-5">    <span class="n">offset</span> <span class="o">=</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'fg_start_mono'</span><span class="p">]</span> <span class="o">-</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'bg_start_mono'</span><span class="p">]</span>   <span class="c1"># UDP clock -&gt; foreground start</span>
+</span><span id="__span-10-6">    <span class="n">duration</span> <span class="o">=</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'duration'</span><span class="p">]</span>
+</span><span id="__span-10-7">    <span class="k">if</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'workload'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'onset'</span><span class="p">:</span>
+</span><span id="__span-10-8">        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">duration</span> <span class="o">-</span> <span class="mf">2.0</span>     <span class="c1"># background began at the onset</span>
+</span><span id="__span-10-9">    <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-10-10">        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">offset</span> <span class="o">+</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">duration</span> <span class="o">-</span> <span class="mf">2.0</span>
+</span><span id="__span-10-11">    <span class="n">rates</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1e6</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">iperf_rows</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s1">'background-client.csv'</span><span class="p">)</span>
+</span><span id="__span-10-12">             <span class="k">if</span> <span class="nb">abs</span><span class="p">((</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.01</span> <span class="ow">and</span> <span class="n">a</span> <span class="o">&gt;=</span> <span class="n">lo</span> <span class="ow">and</span> <span class="n">b</span> <span class="o">&lt;=</span> <span class="n">hi</span><span class="p">]</span>
+</span><span id="__span-10-13">    <span class="n">expected</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+</span><span id="__span-10-14">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">expected</span><span class="p">:</span>
+</span><span id="__span-10-15">        <span class="k">return</span> <span class="p">{</span><span class="s1">'bg_mean_mbps'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'bg_min_mbps'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'bg_seconds'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">),</span> <span class="s1">'bg_accepted'</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</span><span id="__span-10-16">    <span class="n">mean</span><span class="p">,</span> <span class="n">low</span> <span class="o">=</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">rates</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">rates</span><span class="p">)</span>
+</span><span id="__span-10-17">    <span class="k">return</span> <span class="p">{</span><span class="s1">'bg_mean_mbps'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'bg_min_mbps'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'bg_seconds'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">),</span>
+</span><span id="__span-10-18">            <span class="s1">'bg_accepted'</span><span class="p">:</span> <span class="n">mean</span> <span class="o">&gt;=</span> <span class="n">BG_MIN_MEAN_MBPS</span> <span class="ow">and</span> <span class="n">low</span> <span class="o">&gt;=</span> <span class="n">BG_MIN_SECOND_MBPS</span><span class="p">}</span>
+</span></code></pre></div>
+<p>For <code>light</code> runs there is no background and the check passes. Otherwise the sender's one-second rates in the evaluation window are averaged. The run is accepted only if the mean is at least <code>BG_MIN_MEAN_MBPS</code> and the lowest second is at least <code>BG_MIN_SECOND_MBPS</code>. If too few one-second rows exist, the run is not accepted.</p>
+<h3 id="summarise">summarise<a class="headerlink" href="#summarise" title="Permanent link">&para;</a></h3>
+<p><code>audit.py</code>, lines 115–173, produces the row of measurements for one run. In plain terms:</p>
+<ul>
+<li><strong>Delivered Mbps</strong> is the bytes received by all four receivers divided by the fixed duration (line 122), not by the collector's elapsed time.</li>
+<li><strong>Probe statistics</strong> (median, 95th <a href="../glossary.html#percentile">percentile</a>, count, loss) come from the ping logs through <code>ping_stats</code> (lines 89–98).</li>
+<li><strong>Busiest link</strong> is the 95th percentile of the highest per-second link use (lines 130–136).</li>
+<li><strong>CPU busy</strong> comes from <code>/proc/stat</code> samples (<code>cpu_busy</code>, lines 101–112).</li>
+<li><strong>Routes</strong> come from the controller log lines starting <code>PILOT_ROUTE</code>. The function counts how many forward connections were placed on c00, how many cores were used, how many were placed off their <a href="../glossary.html#ecmp">ECMP</a> default, and how many real reroutes occurred (lines 140–172).</li>
+</ul>
+<p>The return-path check is in lines 149–151:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-11-1">    <span class="k">for</span> <span class="p">(</span><span class="n">cookie</span><span class="p">,</span> <span class="n">direction</span><span class="p">),</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">setup</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="__span-11-2">        <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="p">(</span><span class="n">cookie</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="ow">in</span> <span class="n">setup</span> <span class="ow">and</span> <span class="n">setup</span><span class="p">[(</span><span class="n">cookie</span><span class="p">,</span> <span class="mi">1</span><span class="p">)][</span><span class="s1">'path'</span><span class="p">]</span> <span class="o">!=</span> <span class="n">r</span><span class="p">[</span><span class="s1">'path'</span><span class="p">][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>
+</span><span id="__span-11-3">            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Return path is not the reversed forward path'</span><span class="p">)</span>
+</span></code></pre></div>
+<p>The audit raises an error if a return path is not the reverse of the forward path. This enforces the "same return path for every policy" rule in the data, not just in the controller.</p>
+<h3 id="audit">audit<a class="headerlink" href="#audit" title="Permanent link">&para;</a></h3>
+<p><code>audit.py</code>, lines 176–190, checks that the run matches the plan: same schedule, same topology fingerprint, 40 Mbps capacity, the right duration, an onset within 1.5 s of schedule, and no background in <code>light</code> runs. Any mismatch stops the collector.</p>
+<h2 id="analyse_rerunpy">analyse_rerun.py<a class="headerlink" href="#analyse_rerunpy" title="Permanent link">&para;</a></h2>
+<h3 id="what-this-file-does_4">What this file does<a class="headerlink" href="#what-this-file-does_4" title="Permanent link">&para;</a></h3>
+<p><code>analyse_rerun.py</code> (144 lines) turns the collected files into paired comparisons. It needs only the Python standard library and any computer with Python 3.8 or newer.</p>
+<h3 id="where-it-fits_4">Where it fits<a class="headerlink" href="#where-it-fits_4" title="Permanent link">&para;</a></h3>
+<p>It runs after collection, on the extracted ZIP files:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-12-1">python<span class="w"> </span>analyse_rerun.py<span class="w"> </span>&lt;extracted<span class="w"> </span>fyp-rerun<span class="w"> </span>folder&gt;<span class="w"> </span>&lt;output<span class="w"> </span>folder&gt;
+</span></code></pre></div>
+<h3 id="experiment-a-comparisons">Experiment A comparisons<a class="headerlink" href="#experiment-a-comparisons" title="Permanent link">&para;</a></h3>
+<p><code>analyse_rerun.py</code>, lines 16–21 name the measures, the three policy pairs and the three groups of schedules:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-13-1"><span class="n">METRICS_A</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'delivered_mbps'</span><span class="p">,</span> <span class="s1">'probe_h13_median'</span><span class="p">,</span> <span class="s1">'probe_h13_p95'</span><span class="p">,</span>
+</span><span id="__span-13-2">             <span class="s1">'probe_h14_median'</span><span class="p">,</span> <span class="s1">'probe_h14_p95'</span><span class="p">,</span> <span class="s1">'p95_busiest_link_pct'</span><span class="p">,</span>
+</span><span id="__span-13-3">             <span class="s1">'bg_mean_mbps'</span><span class="p">,</span> <span class="s1">'cpu_busy_pct'</span><span class="p">]</span>
+</span><span id="__span-13-4"><span class="n">PAIRS_A</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'adaptive'</span><span class="p">,</span> <span class="s1">'ecmp'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'ecmp'</span><span class="p">,</span> <span class="s1">'fixed'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'adaptive'</span><span class="p">,</span> <span class="s1">'fixed'</span><span class="p">)]</span>
+</span><span id="__span-13-5"><span class="n">STRATA</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'all'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'ecmp_collides'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">ECMP_C00</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-13-6">          <span class="s1">'ecmp_avoids'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">ECMP_C00</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">}</span>
+</span></code></pre></div>
+<p>The pairs are adaptive minus ECMP, ECMP minus fixed and adaptive minus fixed. The groups are all schedules, schedules where ECMP places at least one connection on c00 (<code>ecmp_collides</code>) and schedules where it places none (<code>ecmp_avoids</code>). Each difference is taken inside the same schedule, which makes it a <a href="../glossary.html#paired-difference">paired difference</a> on a <a href="../glossary.html#matched-schedule">matched schedule</a>.</p>
+<h3 id="describe">describe<a class="headerlink" href="#describe" title="Permanent link">&para;</a></h3>
+<p><code>analyse_rerun.py</code>, lines 46–52, summarises a list of differences by count, <a href="../glossary.html#median">median</a>, lowest, highest, and how many were positive and negative.</p>
+<h3 id="onset_series">onset_series<a class="headerlink" href="#onset_series" title="Permanent link">&para;</a></h3>
+<p><code>analyse_rerun.py</code>, lines 55–69:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-14-1"><span class="k">def</span><span class="w"> </span><span class="nf">onset_series</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
+</span><span id="__span-14-2"><span class="w">    </span><span class="sd">"""Aggregate foreground Mbps before and after the background onset."""</span>
+</span><span id="__span-14-3">    <span class="n">m</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span> <span class="o">/</span> <span class="s1">'run.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+</span><span id="__span-14-4">    <span class="n">per_second</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-14-5">    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">m</span><span class="p">[</span><span class="s1">'flows'</span><span class="p">]:</span>
+</span><span id="__span-14-6">        <span class="n">start</span> <span class="o">=</span> <span class="n">f</span><span class="p">[</span><span class="s1">'offset_s'</span><span class="p">]</span>
+</span><span id="__span-14-7">        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">receiver_series</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="n">f</span><span class="p">[</span><span class="s1">'receiver_log'</span><span class="p">],</span> <span class="n">f</span><span class="p">):</span>
+</span><span id="__span-14-8">            <span class="n">t</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">a</span><span class="p">)</span>
+</span><span id="__span-14-9">            <span class="n">per_second</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">per_second</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">/</span> <span class="mf">1e6</span>
+</span><span id="__span-14-10">    <span class="n">pre</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">per_second</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">ONSET_S</span> <span class="o">-</span> <span class="mi">20</span> <span class="o">&lt;=</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">ONSET_S</span><span class="p">]</span>
+</span><span id="__span-14-11">    <span class="n">post</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">per_second</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">ONSET_S</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">&lt;=</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">m</span><span class="p">[</span><span class="s1">'duration'</span><span class="p">]</span> <span class="o">-</span> <span class="mi">2</span><span class="p">]</span>
+</span><span id="__span-14-12">    <span class="n">dip</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">per_second</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">ONSET_S</span> <span class="o">&lt;=</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">ONSET_S</span> <span class="o">+</span> <span class="mi">10</span><span class="p">]</span>
+</span><span id="__span-14-13">    <span class="k">return</span> <span class="p">{</span><span class="s1">'pre_mbps'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">pre</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="n">pre</span> <span class="k">else</span> <span class="s1">''</span><span class="p">,</span>
+</span><span id="__span-14-14">            <span class="s1">'first10_after_onset_mbps'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dip</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="n">dip</span> <span class="k">else</span> <span class="s1">''</span><span class="p">,</span>
+</span><span id="__span-14-15">            <span class="s1">'post_mbps'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">post</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="n">post</span> <span class="k">else</span> <span class="s1">''</span><span class="p">}</span>
+</span></code></pre></div>
+<p>For Experiment B, this gives the foreground rate in three windows: 20 s before the onset, the first 10 s after it, and from 10 s after until 2 s before the end.</p>
+<h3 id="main_1">main<a class="headerlink" href="#main_1" title="Permanent link">&para;</a></h3>
+<p><code>analyse_rerun.py</code>, lines 72–136, writes <code>run_metrics.csv</code>, <code>A_matched_differences.csv</code>, <code>A_paired_statistics.csv</code>, <code>B_matched_differences.csv</code>, <code>B_paired_statistics.csv</code> and <code>attempt_status_by_policy.csv</code>. The last file counts attempts by policy and status, so out-of-band attempts can be compared across policies.</p>
+<h2 id="key-points">Key points<a class="headerlink" href="#key-points" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The design is fixed in <code>design.py</code> and copied into <code>freeze.json</code> before measuring; the collector refuses to start if any code hash differs from <code>release.json</code>.</li>
+<li><code>collect.py</code> is resumable: a run with <code>success.json</code> is skipped, and out-of-band runs are retried up to 3 times.</li>
+<li><code>runner.py</code> pins the UDP background to its own vCPU and its own path, so the background can be checked rather than assumed.</li>
+<li><code>audit.py</code> recomputes everything from raw files and rejects runs whose background, schedule or return path does not match the plan.</li>
+<li><code>analyse_rerun.py</code> pairs policies within each schedule and reports ECMP-collision schedules separately.</li>
+<li><strong>Verified from the code:</strong> what each function does. <strong>Not known:</strong> how any of it behaves on the VM, because nothing has been measured. The only evidence from a real attempt is the stopped pilot.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: What changed">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                What changed
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="lb.html" class="md-footer__link md-footer__link--next" aria-label="Next: Controller changes (lb/)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Controller changes (lb/)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.60a45f97.min.js"></script>
+      
+    
+  </body>
+</html>

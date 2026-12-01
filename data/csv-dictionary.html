@@ -1,0 +1,3167 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Offline documentation for the FYP 17076R project package (IIUM).">
+      
+      
+      
+        <link rel="canonical" href="https://biocat1.github.io/fyp-17076r-docs/data/csv-dictionary.html">
+      
+      
+        <link rel="prev" href="run-folder.html">
+      
+      
+        <link rel="next" href="tables/index.html">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.50">
+    
+    
+      
+        <title>CSV column dictionaries - FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.a40c8224.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="../assets/javascripts/iframe-worker-shim.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#csv-column-dictionaries" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-header__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CSV column dictionaries
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-nav__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Start here
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Start here
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/five-minutes.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Project in 5 minutes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/package-map.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Package map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Background
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Background
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/fat-tree.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fat tree (k=4)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/sdn.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SDN, OpenFlow and Ryu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/policies.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The three routing policies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 design
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 design
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Experiment matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/workload.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Workload and measurement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/freeze-audit.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Freeze and audit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 code
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 code
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/design.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    design.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/pilot.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    pilot.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/collect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    collect.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    analyse.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/report.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    report.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-controller.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/controller.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-policy.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/policy.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-topology.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/topology.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-backend.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/backend.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-gui-setup.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/gui_setup.py and settings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse-chapters.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analysis/analyse_chapters.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Data & evidence
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Data & evidence
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="run-folder.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anatomy of a run folder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    CSV column dictionaries
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="csv-dictionary.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    CSV column dictionaries
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#identifiers-used-in-every-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      Identifiers used in every file
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Identifiers used in every file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metric-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      Metric names
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-level-files-in-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Run-level files in Experiment/
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run-level files in Experiment/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#experimentsummarycsv-60-rows-17-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      Experiment/summary.csv (60 rows, 17 columns)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimentcoveragecsv-60-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Experiment/coverage.csv (60 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimentattemptscsv-60-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Experiment/attempts.csv (60 rows)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables-in-analysisverified_tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tables in Analysis/verified_tables/
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tables in Analysis/verified_tables/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paired_statisticscsv-72-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      paired_statistics.csv (72 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matched_differencescsv-60-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      matched_differences.csv (60 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cell_statisticscsv-72-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      cell_statistics.csv (72 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#size_differencescsv-30-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      size_differences.csv (30 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#size_policy_interactioncsv-10-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      size_policy_interaction.csv (10 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run_evidencecsv-60-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      run_evidence.csv (60 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp_route_evidencecsv-240-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      tcp_route_evidence.csv (240 rows)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Notes
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Verified tables
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Verified tables
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tables/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tables/paired_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    paired_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tables/matched_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    matched_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tables/cell_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    cell_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tables/run_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    run_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tables/tcp_route_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tcp_route_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tables/size_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tables/size_policy_interaction.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_policy_interaction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="validation.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation runs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="trace-a-number.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tracing a number
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Results
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Results
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/ecmp-vs-fixed.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ECMP vs fixed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-did.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What adaptive actually did
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-vs-ecmp.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive vs ECMP and the background confound
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/size-effect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Size effect
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/limitations.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Limitations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reproduce it
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reproduce it
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/environment.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/one-condition.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    One condition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/full-matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Full matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/offline-analysis.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/hash-check.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hash check
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 2 (Rerun)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 2 (Rerun)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What changed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/code.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Code walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/lb.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller changes (lb/)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/pilot-failure.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilot failure and Hyper-V
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    MiniEdit demo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            MiniEdit demo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Differences from the measured controller
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/running.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Running the GUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/miniedit-change.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The miniedit.py change
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/lb-walkthrough.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/ walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The 16 compatibility tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reports
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Reports
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-ieee-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-full-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-ieee-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-full-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Site changelog
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#identifiers-used-in-every-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      Identifiers used in every file
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Identifiers used in every file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metric-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      Metric names
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-level-files-in-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Run-level files in Experiment/
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run-level files in Experiment/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#experimentsummarycsv-60-rows-17-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      Experiment/summary.csv (60 rows, 17 columns)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimentcoveragecsv-60-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Experiment/coverage.csv (60 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experimentattemptscsv-60-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Experiment/attempts.csv (60 rows)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables-in-analysisverified_tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tables in Analysis/verified_tables/
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tables in Analysis/verified_tables/">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paired_statisticscsv-72-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      paired_statistics.csv (72 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matched_differencescsv-60-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      matched_differences.csv (60 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cell_statisticscsv-72-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      cell_statistics.csv (72 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#size_differencescsv-30-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      size_differences.csv (30 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#size_policy_interactioncsv-10-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      size_policy_interaction.csv (10 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run_evidencecsv-60-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      run_evidence.csv (60 rows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp_route_evidencecsv-240-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      tcp_route_evidence.csv (240 rows)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Notes
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="csv-column-dictionaries">CSV column dictionaries<a class="headerlink" href="#csv-column-dictionaries" title="Permanent link">&para;</a></h1>
+<p>This page explains every column of the three run-level CSV files in <code>Experiment/</code> and the seven analysis tables in <code>Analysis/verified_tables/</code>. Each entry gives the meaning, the unit and the code line that computes it.</p>
+<p>Code references use two files. <code>Experiment/code/analyse.py</code> and <code>Experiment/code/report.py</code> build the per-run files. <code>Analysis/analyse_chapters.py</code> builds the seven verified tables from <code>Experiment/summary.csv</code> and the raw run folders.</p>
+<h2 id="identifiers-used-in-every-file">Identifiers used in every file<a class="headerlink" href="#identifiers-used-in-every-file" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Identifier</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>size</td>
+<td><code>full</code>, <code>small</code></td>
+<td>The full fat-tree and the reduced fat-tree. The site says "full" and "reduced". In the size tables the comparison label is <code>reduced-full</code>.</td>
+</tr>
+<tr>
+<td>load</td>
+<td><code>contention</code>, <code>light</code></td>
+<td>With background traffic (<code>contention</code>) and without background traffic (<code>light</code>).</td>
+</tr>
+<tr>
+<td>policy</td>
+<td><code>fixed</code>, <code>ecmp</code>, <code>dynamic</code></td>
+<td><a href="../glossary.html#fixed-routing">Fixed shortest-path forwarding</a>, static <a href="../glossary.html#ecmp">ECMP</a> and <a href="../glossary.html#adaptive-routing">adaptive routing</a>. <code>dynamic</code> means adaptive.</td>
+</tr>
+<tr>
+<td>rep, repetition</td>
+<td>1 to 5</td>
+<td>The matched block. The three policies in one block share the same foreground schedule (see <a href="../glossary.html#matched-schedule">matched schedule</a>).</td>
+</tr>
+<tr>
+<td>comparison <code>a-b</code></td>
+<td><code>dynamic-ecmp</code>, <code>ecmp-fixed</code>, <code>dynamic-fixed</code></td>
+<td>The value for policy <code>a</code> minus the value for policy <code>b</code>, taken inside the same size, load and repetition (<code>analyse_chapters.py</code>, lines 24 and 159–160). So <code>ecmp-fixed</code> is positive when ECMP is higher.</td>
+</tr>
+<tr>
+<td>metric</td>
+<td><code>goodput</code>, <code>rtt</code>, <code>tail</code>, <code>link</code>, <code>loss</code>, <code>udp_tx</code>, <code>udp_rx</code></td>
+<td>See the next table.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="metric-names">Metric names<a class="headerlink" href="#metric-names" title="Permanent link">&para;</a></h3>
+<p>The names are set at <code>analyse_chapters.py</code>, line 17, and computed in <code>run_data</code>, lines 57–78.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>Computed at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>goodput</code></td>
+<td>Aggregate <a href="../glossary.html#goodput">goodput</a> of the four foreground TCP connections: received payload bytes, times 8, divided by the elapsed seconds of the run.</td>
+<td>Mbps</td>
+<td><code>analyse_chapters.py</code>, lines 59–64 and 72; <code>analyse.py</code>, lines 38–44 and 109</td>
+</tr>
+<tr>
+<td><code>rtt</code></td>
+<td>Median of the ping round-trip times (<a href="../glossary.html#rtt">RTT</a>) inside the measurement window.</td>
+<td>ms</td>
+<td><code>analyse_chapters.py</code>, lines 65–67 and 72; <code>analyse.py</code>, lines 45–48 and 110</td>
+</tr>
+<tr>
+<td><code>tail</code></td>
+<td>95th percentile of the same RTT samples (the "slow reply" figure). Called p95 or tail latency.</td>
+<td>ms</td>
+<td><code>analyse_chapters.py</code>, lines 38–39 and 72; <code>analyse.py</code>, lines 15–16 and 110</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td>95th percentile, over one-second intervals, of the busiest directed inter-switch port's transmit rate as a share of the 40 Mbps shaping capacity.</td>
+<td>% of capacity (percentage points in differences)</td>
+<td><code>analyse_chapters.py</code>, lines 69–73; <code>analyse.py</code>, lines 53–70 and 111</td>
+</tr>
+<tr>
+<td><code>loss</code></td>
+<td>Share of ping probes that received no reply.</td>
+<td>%</td>
+<td><code>analyse_chapters.py</code>, lines 68 and 73; <code>analyse.py</code>, lines 49 and 113</td>
+</tr>
+<tr>
+<td><code>udp_tx</code></td>
+<td>Average rate of the background UDP sender between second 12 and second 68 of its timeline (56 one-second lines). Only with background traffic.</td>
+<td>Mbps</td>
+<td><code>analyse_chapters.py</code>, lines 42–54 and 77–78</td>
+</tr>
+<tr>
+<td><code>udp_rx</code></td>
+<td>The same measure at the UDP receiver. Only with background traffic.</td>
+<td>Mbps</td>
+<td>same lines</td>
+</tr>
+</tbody>
+</table>
+<p>The first five names are the "foreground" metrics. The two <code>udp_</code> metrics exist only for <code>contention</code> runs, so they are empty (<code>blank</code>) in the <code>light</code> rows of the tables.</p>
+<h2 id="run-level-files-in-experiment">Run-level files in <code>Experiment/</code><a class="headerlink" href="#run-level-files-in-experiment" title="Permanent link">&para;</a></h2>
+<h3 id="experimentsummarycsv-60-rows-17-columns"><code>Experiment/summary.csv</code> (60 rows, 17 columns)<a class="headerlink" href="#experimentsummarycsv-60-rows-17-columns" title="Permanent link">&para;</a></h3>
+<p>One row per measured run. Built by <code>report()</code> in <code>Experiment/code/report.py</code>, lines 67–97, from each run's audited <code>success.json</code>. Column labels are renamed at lines 89–93.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>How computed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_id</code></td>
+<td>Run name <code>&lt;size&gt;-&lt;load&gt;-r&lt;rep&gt;-&lt;policy&gt;</code>.</td>
+<td>text</td>
+<td><code>design.py</code>, line 31</td>
+</tr>
+<tr>
+<td><code>topology_size</code></td>
+<td><code>full</code> or <code>small</code>.</td>
+<td>text</td>
+<td><code>design.py</code>, line 32</td>
+</tr>
+<tr>
+<td><code>policy</code></td>
+<td><code>fixed</code>, <code>ecmp</code> or <code>dynamic</code>.</td>
+<td>text</td>
+<td><code>analyse.py</code>, line 109 (from the run manifest)</td>
+</tr>
+<tr>
+<td><code>workload</code></td>
+<td>The load: <code>contention</code> or <code>light</code>.</td>
+<td>text</td>
+<td><code>design.py</code>, line 33</td>
+</tr>
+<tr>
+<td><code>repetition</code></td>
+<td>Block number 1 to 5.</td>
+<td>count</td>
+<td><code>design.py</code>, line 27</td>
+</tr>
+<tr>
+<td><code>schedule_seed</code></td>
+<td>Seed of the foreground schedule, <code>1707600 + repetition</code>.</td>
+<td>integer</td>
+<td><code>design.py</code>, line 33</td>
+</tr>
+<tr>
+<td><code>Throughput: Aggregate TCP goodput (Mbps)</code></td>
+<td>Aggregate goodput of the four foreground TCP connections.</td>
+<td>Mbps</td>
+<td><code>analyse.py</code>, lines 38–44 and 109; rounded to 3 decimals</td>
+</tr>
+<tr>
+<td><code>Latency: Median ping RTT (ms)</code></td>
+<td>Median ping RTT.</td>
+<td>ms</td>
+<td><code>analyse.py</code>, lines 46–48 and 110</td>
+</tr>
+<tr>
+<td><code>Latency: 95th-percentile ping RTT (ms)</code></td>
+<td>95th percentile of ping RTT (nearest-rank).</td>
+<td>ms</td>
+<td><code>analyse.py</code>, lines 15–16 and 110</td>
+</tr>
+<tr>
+<td><code>Link utilisation: 95th-percentile busiest-link utilisation (%)</code></td>
+<td>95th percentile over one-second intervals of the busiest port's utilisation.</td>
+<td>% of 40 Mbps</td>
+<td><code>analyse.py</code>, lines 53–70 and 111</td>
+</tr>
+<tr>
+<td><code>peak_port</code></td>
+<td>The port that had the highest single-interval utilisation in the run.</td>
+<td>port name, for example <code>a7-eth2</code></td>
+<td><code>analyse.py</code>, line 112</td>
+</tr>
+<tr>
+<td><code>ping_samples</code></td>
+<td>Number of RTT samples inside the measurement window.</td>
+<td>count</td>
+<td><code>analyse.py</code>, line 112</td>
+</tr>
+<tr>
+<td><code>Loss: Ping probe loss (%)</code></td>
+<td>Ping probe loss.</td>
+<td>%</td>
+<td><code>analyse.py</code>, line 113</td>
+</tr>
+<tr>
+<td><code>background_warmup_shared_pct</code></td>
+<td>Utilisation of the a1 to c00 port during warm-up. The qualification runs had to reach 70 or more here (<code>collect.py</code>, lines 110–113).</td>
+<td>% of 40 Mbps</td>
+<td><code>report.py</code>, lines 36–42</td>
+</tr>
+<tr>
+<td><code>background_warmup_alternate_peak_pct</code></td>
+<td>Highest utilisation among the four alternate-path ports e1 to a2, a2 to c10, c10 to a8 and a8 to e7 during warm-up. The qualification runs had to stay below 70 (<code>collect.py</code>, lines 110–113).</td>
+<td>% of 40 Mbps</td>
+<td><code>report.py</code>, line 43</td>
+</tr>
+<tr>
+<td><code>attempt</code></td>
+<td>Attempt folder used; always <code>attempt-001</code>.</td>
+<td>text</td>
+<td><code>report.py</code>, line 80</td>
+</tr>
+<tr>
+<td><code>raw_directory</code></td>
+<td>Folder of the raw evidence, relative to <code>Experiment/</code>.</td>
+<td>path</td>
+<td><code>report.py</code>, line 80</td>
+</tr>
+</tbody>
+</table>
+<h3 id="experimentcoveragecsv-60-rows"><code>Experiment/coverage.csv</code> (60 rows)<a class="headerlink" href="#experimentcoveragecsv-60-rows" title="Permanent link">&para;</a></h3>
+<p>One row per scheduled run: whether a verified result exists. Built at <code>report.py</code>, line 88 and written at line 95.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_id</code>, <code>topology_size</code>, <code>policy</code>, <code>workload</code>, <code>repetition</code>, <code>schedule_seed</code></td>
+<td>The scheduled condition; same meaning as in <code>summary.csv</code> (<code>design.py</code>, lines 23–33).</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>complete</code> if exactly one audited attempt exists, otherwise <code>missing</code>. All 60 rows say <code>complete</code>.</td>
+</tr>
+<tr>
+<td><code>attempts</code></td>
+<td>Number of attempt folders found. All 60 rows say 1.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="experimentattemptscsv-60-rows"><code>Experiment/attempts.csv</code> (60 rows)<a class="headerlink" href="#experimentattemptscsv-60-rows" title="Permanent link">&para;</a></h3>
+<p>One row per attempt folder. Built at <code>report.py</code>, lines 82–84 and written at line 96.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_id</code></td>
+<td>Run name.</td>
+</tr>
+<tr>
+<td><code>attempt</code></td>
+<td>Attempt folder name; <code>attempt-001</code> in every row.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>complete</code> (a <code>success.json</code> exists), <code>failed</code> (a <code>failure.txt</code> exists) or <code>interrupted</code> (neither). All 60 rows say <code>complete</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tables-in-analysisverified_tables">Tables in <code>Analysis/verified_tables/</code><a class="headerlink" href="#tables-in-analysisverified_tables" title="Permanent link">&para;</a></h2>
+<p>All seven are written by <code>main()</code> in <code>Analysis/analyse_chapters.py</code> (lines 137–181). Every statistic uses the same five measures from the <code>stats</code> function (lines 102–104).</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>median</code></td>
+<td>Middle value of the five values (<a href="../glossary.html#median">median</a>).</td>
+</tr>
+<tr>
+<td><code>q1</code>, <code>q3</code></td>
+<td>First and third quartile, using the inclusive method of <code>statistics.quantiles</code> (line 103).</td>
+</tr>
+<tr>
+<td><code>low</code>, <code>high</code></td>
+<td>The smallest and largest of the five values.</td>
+</tr>
+</tbody>
+</table>
+<p>With five values the median is the third-smallest value.</p>
+<h3 id="paired_statisticscsv-72-rows"><code>paired_statistics.csv</code> (72 rows)<a class="headerlink" href="#paired_statisticscsv-72-rows" title="Permanent link">&para;</a></h3>
+<p>Summary of the matched differences for each size, load, comparison and metric. The 72 rows are 2 sizes, 2 loads, 3 comparisons, with 5 metrics for <code>light</code> and 7 metrics for <code>contention</code>. See <a href="tables/paired_statistics.html">paired_statistics</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>Computed at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code>, <code>load</code>, <code>comparison</code>, <code>metric</code></td>
+<td>The group and what is compared.</td>
+<td>text</td>
+<td>lines 152–164</td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>Number of matched pairs; always 5.</td>
+<td>count</td>
+<td>line 163</td>
+</tr>
+<tr>
+<td><code>positive</code></td>
+<td>Number of pairs where the difference is above zero.</td>
+<td>count of 5</td>
+<td>line 164</td>
+</tr>
+<tr>
+<td><code>negative</code></td>
+<td>Number of pairs where the difference is below zero.</td>
+<td>count of 5</td>
+<td>line 164</td>
+</tr>
+<tr>
+<td><code>median</code>, <code>q1</code>, <code>q3</code>, <code>low</code>, <code>high</code></td>
+<td>Statistics of the five paired differences.</td>
+<td>unit of the metric</td>
+<td>lines 162–164</td>
+</tr>
+</tbody>
+</table>
+<h3 id="matched_differencescsv-60-rows"><code>matched_differences.csv</code> (60 rows)<a class="headerlink" href="#matched_differencescsv-60-rows" title="Permanent link">&para;</a></h3>
+<p>The five paired differences behind each statistic. See <a href="tables/matched_differences.html">matched_differences</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>Computed at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code>, <code>load</code>, <code>rep</code></td>
+<td>The block.</td>
+<td>text, text, 1 to 5</td>
+<td>line 159</td>
+</tr>
+<tr>
+<td><code>comparison</code></td>
+<td><code>a-b</code>, meaning policy <code>a</code> minus policy <code>b</code>.</td>
+<td>text</td>
+<td>lines 24 and 159</td>
+</tr>
+<tr>
+<td><code>goodput</code>, <code>rtt</code>, <code>tail</code>, <code>link</code>, <code>loss</code></td>
+<td>The difference of that metric between the two runs of the block.</td>
+<td>Mbps, ms, ms, percentage points, percentage points</td>
+<td>line 160</td>
+</tr>
+<tr>
+<td><code>udp_tx</code>, <code>udp_rx</code></td>
+<td>The difference in the background UDP rate. Empty without background traffic.</td>
+<td>Mbps</td>
+<td>lines 160 and 166–167</td>
+</tr>
+</tbody>
+</table>
+<p>Each difference is the value from run <code>a</code> minus the value from run <code>b</code>. The values used are the ones in <code>summary.csv</code>, which are already rounded to 3 decimals, so differences can show floating-point tails such as <code>0.14999999999999858</code>.</p>
+<h3 id="cell_statisticscsv-72-rows"><code>cell_statistics.csv</code> (72 rows)<a class="headerlink" href="#cell_statisticscsv-72-rows" title="Permanent link">&para;</a></h3>
+<p>Statistics of one policy's five runs in a group: no differences. 72 rows are 2 sizes, 2 loads, 3 policies, with 5 or 7 metrics. See <a href="tables/cell_statistics.html">cell_statistics</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>Computed at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code>, <code>load</code>, <code>policy</code>, <code>metric</code></td>
+<td>The group.</td>
+<td>text</td>
+<td>lines 152–157</td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td>Number of runs; always 5.</td>
+<td>count</td>
+<td>line 157</td>
+</tr>
+<tr>
+<td><code>median</code>, <code>q1</code>, <code>q3</code>, <code>low</code>, <code>high</code></td>
+<td>Statistics of the five run values.</td>
+<td>unit of the metric</td>
+<td>lines 156–157</td>
+</tr>
+</tbody>
+</table>
+<h3 id="size_differencescsv-30-rows"><code>size_differences.csv</code> (30 rows)<a class="headerlink" href="#size_differencescsv-30-rows" title="Permanent link">&para;</a></h3>
+<p>The effect of fabric size within one policy: reduced minus full for the same repetition. See <a href="tables/size_differences.html">size_differences</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>Computed at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>load</code>, <code>policy</code>, <code>metric</code></td>
+<td>The group. Metrics are the five foreground ones; no <code>udp_</code> rows.</td>
+<td>text</td>
+<td>line 171</td>
+</tr>
+<tr>
+<td><code>comparison</code></td>
+<td>Always <code>reduced-full</code>.</td>
+<td>text</td>
+<td>line 173</td>
+</tr>
+<tr>
+<td><code>median</code>, <code>q1</code>, <code>q3</code>, <code>low</code>, <code>high</code></td>
+<td>Statistics of the five values <code>small - full</code>.</td>
+<td>unit of the metric</td>
+<td>lines 172–173</td>
+</tr>
+</tbody>
+</table>
+<h3 id="size_policy_interactioncsv-10-rows"><code>size_policy_interaction.csv</code> (10 rows)<a class="headerlink" href="#size_policy_interactioncsv-10-rows" title="Permanent link">&para;</a></h3>
+<p>Whether the adaptive-minus-ECMP difference changes between the sizes. See <a href="tables/size_policy_interaction.html">size_policy_interaction</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>Computed at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>load</code>, <code>metric</code></td>
+<td>The group; five foreground metrics.</td>
+<td>text</td>
+<td>line 177</td>
+</tr>
+<tr>
+<td><code>comparison</code></td>
+<td>Always <code>(adaptive-ECMP) reduced minus full</code>.</td>
+<td>text</td>
+<td>line 180</td>
+</tr>
+<tr>
+<td><code>median</code>, <code>q1</code>, <code>q3</code>, <code>low</code>, <code>high</code></td>
+<td>Statistics of five values: for each repetition, the reduced-fabric <code>dynamic-ecmp</code> difference minus the full-fabric one.</td>
+<td>unit of the metric</td>
+<td>lines 175–180</td>
+</tr>
+</tbody>
+</table>
+<h3 id="run_evidencecsv-60-rows"><code>run_evidence.csv</code> (60 rows)<a class="headerlink" href="#run_evidencecsv-60-rows" title="Permanent link">&para;</a></h3>
+<p>One row per measured run: its five foreground metrics, the background rates and the placement evidence. Built by <code>run_data()</code>, lines 57–99. See <a href="tables/run_evidence.html">run_evidence</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>Computed at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run</code></td>
+<td>Run name.</td>
+<td>text</td>
+<td>line 74</td>
+</tr>
+<tr>
+<td><code>size</code>, <code>load</code>, <code>rep</code>, <code>policy</code></td>
+<td>The run's condition.</td>
+<td>text</td>
+<td>line 74</td>
+</tr>
+<tr>
+<td><code>goodput</code>, <code>rtt</code>, <code>tail</code>, <code>link</code>, <code>loss</code></td>
+<td>The five foreground metrics (same as <code>summary.csv</code>; the code asserts equality at line 146).</td>
+<td>Mbps, ms, ms, %, %</td>
+<td>lines 72–75</td>
+</tr>
+<tr>
+<td><code>udp_tx</code>, <code>udp_rx</code></td>
+<td>Background UDP rates; empty without background traffic.</td>
+<td>Mbps</td>
+<td>lines 76–78</td>
+</tr>
+<tr>
+<td><code>ping_first_core</code></td>
+<td>The core switch on the first forward route logged for the ping probe. The probe is the first <code>PILOT_ROUTE</code> record with protocol 1 and direction 0.</td>
+<td>switch name, such as <code>c01</code></td>
+<td>lines 93–94</td>
+</tr>
+<tr>
+<td><code>tcp_start_cores</code></td>
+<td>How many different core switches the four foreground connections used for their first route.</td>
+<td>count, 1 to 4</td>
+<td>line 95</td>
+</tr>
+<tr>
+<td><code>tcp_start_c00</code></td>
+<td>How many of the four connections started on core <code>c00</code>.</td>
+<td>count</td>
+<td>line 96</td>
+</tr>
+<tr>
+<td><code>off_hash</code></td>
+<td>How many of the four connections started on a core different from the one the hash would pick. Only meaningful for <code>dynamic</code> runs (see the note below).</td>
+<td>count</td>
+<td>line 97</td>
+</tr>
+<tr>
+<td><code>true_changes</code></td>
+<td>How many established forward connections later had a route different from the previous one. This is 0 in all 60 runs.</td>
+<td>count</td>
+<td>line 98</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><code>off_hash</code> and the baseline policies</p>
+<p>The hash is computed for every run (<code>analyse_chapters.py</code>, line 87). In <code>ecmp</code> runs the hash is also the policy, so <code>off_hash</code> is 0. In <code>fixed</code> runs the policy takes the first path in sorted order, which is not the hash, so <code>off_hash</code> can be above 0 there. Only <code>dynamic</code> runs with background traffic count towards the placement figure (8 of 40).</p>
+</div>
+<h3 id="tcp_route_evidencecsv-240-rows"><code>tcp_route_evidence.csv</code> (240 rows)<a class="headerlink" href="#tcp_route_evidencecsv-240-rows" title="Permanent link">&para;</a></h3>
+<p>One row per foreground TCP connection (60 runs, 4 connections). Built at <code>analyse_chapters.py</code>, lines 80–92. See <a href="tables/tcp_route_evidence.html">tcp_route_evidence</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+<th>Unit</th>
+<th>Computed at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run</code></td>
+<td>Run name.</td>
+<td>text</td>
+<td>line 89</td>
+</tr>
+<tr>
+<td><code>sport</code></td>
+<td>The connection's source TCP port; <code>21000 + 10 * repetition + i</code> (<code>design.py</code>, line 20).</td>
+<td>port number</td>
+<td>line 89</td>
+</tr>
+<tr>
+<td><code>hash_core</code></td>
+<td>The core switch on the path the hash would choose (the <a href="../glossary.html#ecmp">ECMP</a> choice). The candidates are sorted and indexed by the SHA-256 hash of the <a href="../glossary.html#five-tuple">five-tuple</a>.</td>
+<td>switch name</td>
+<td>lines 86–87 and 89</td>
+</tr>
+<tr>
+<td><code>first_core</code></td>
+<td>The core switch on the route the controller actually installed first.</td>
+<td>switch name</td>
+<td>line 89</td>
+</tr>
+<tr>
+<td><code>hash_peak_pct</code></td>
+<td>The load, at setup time, on the hash path's busiest link as the controller saw it.</td>
+<td>% of capacity</td>
+<td>lines 88 and 90</td>
+</tr>
+<tr>
+<td><code>chosen_peak_pct</code></td>
+<td>The same measure for the path that was installed.</td>
+<td>% of capacity</td>
+<td>line 90</td>
+</tr>
+<tr>
+<td><code>first_path</code></td>
+<td>The first installed forward path, switches joined by <code>&gt;</code>.</td>
+<td>text, such as <code>e1&gt;a1&gt;c01&gt;a7&gt;e7</code></td>
+<td>line 91</td>
+</tr>
+<tr>
+<td><code>offset_s</code></td>
+<td>Seconds from the start of the measurement window (<code>start_wall</code>) to the installation.</td>
+<td>seconds</td>
+<td>line 91</td>
+</tr>
+<tr>
+<td><code>route_changes</code></td>
+<td>Number of later forward installs whose path differs from the previous path. Always 0 here.</td>
+<td>count</td>
+<td>line 92</td>
+</tr>
+</tbody>
+</table>
+<h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Decimals in the CSVs are stored at full floating-point precision. The tables on this site show 3 decimals.</li>
+<li><code>udp_tx</code> and <code>udp_rx</code> are blank (not zero) in <code>light</code> rows.</li>
+<li>Units for <code>link</code>, <code>loss</code> differences are percentage points, not percent.</li>
+<li>Ping interval, thresholds and rates are set in <code>Experiment/code/design.py</code> and <code>Experiment/code/lb/settings.json</code>; this page does not repeat them.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="run-folder.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Anatomy of a run folder">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Anatomy of a run folder
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="tables/index.html" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.60a45f97.min.js"></script>
+      
+    
+  </body>
+</html>

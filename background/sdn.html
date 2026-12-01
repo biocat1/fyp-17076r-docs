@@ -1,0 +1,2615 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Offline documentation for the FYP 17076R project package (IIUM).">
+      
+      
+      
+        <link rel="canonical" href="https://biocat1.github.io/fyp-17076r-docs/background/sdn.html">
+      
+      
+        <link rel="prev" href="fat-tree.html">
+      
+      
+        <link rel="next" href="policies.html">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.50">
+    
+    
+      
+        <title>SDN, OpenFlow and Ryu - FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.a40c8224.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="../assets/javascripts/iframe-worker-shim.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sdn-openflow-and-ryu" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-header__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              SDN, OpenFlow and Ryu
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-nav__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Start here
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Start here
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/five-minutes.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Project in 5 minutes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/package-map.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Package map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Background
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Background
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fat-tree.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fat tree (k=4)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    SDN, OpenFlow and Ryu
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="sdn.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    SDN, OpenFlow and Ryu
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#two-planes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Two planes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-parts-used-in-this-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      The parts used in this project
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-control-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      The control loop
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The control loop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flow-rules-and-the-flow-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      Flow rules and the flow table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-table-miss-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      The table-miss rule
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#packet-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      Packet-in
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rule-priorities-used-by-the-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rule priorities used by the controller
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#counters-and-port-statistics-polling" class="md-nav__link">
+    <span class="md-ellipsis">
+      Counters and port statistics polling
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-to-one-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      What happens to one connection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Key points
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="policies.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The three routing policies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 design
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 design
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Experiment matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/workload.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Workload and measurement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/freeze-audit.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Freeze and audit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 code
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 code
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/design.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    design.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/pilot.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    pilot.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/collect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    collect.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    analyse.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/report.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    report.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-controller.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/controller.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-policy.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/policy.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-topology.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/topology.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-backend.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/backend.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-gui-setup.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/gui_setup.py and settings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse-chapters.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analysis/analyse_chapters.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Data & evidence
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Data & evidence
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/run-folder.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anatomy of a run folder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/csv-dictionary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CSV column dictionaries
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Verified tables
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Verified tables
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/paired_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    paired_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/matched_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    matched_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/cell_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    cell_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/run_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    run_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/tcp_route_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tcp_route_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/size_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/size_policy_interaction.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_policy_interaction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/validation.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation runs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/trace-a-number.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tracing a number
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Results
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Results
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/ecmp-vs-fixed.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ECMP vs fixed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-did.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What adaptive actually did
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-vs-ecmp.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive vs ECMP and the background confound
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/size-effect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Size effect
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/limitations.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Limitations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reproduce it
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reproduce it
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/environment.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/one-condition.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    One condition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/full-matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Full matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/offline-analysis.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/hash-check.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hash check
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 2 (Rerun)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 2 (Rerun)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What changed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/code.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Code walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/lb.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller changes (lb/)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/pilot-failure.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilot failure and Hyper-V
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    MiniEdit demo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            MiniEdit demo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Differences from the measured controller
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/running.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Running the GUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/miniedit-change.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The miniedit.py change
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/lb-walkthrough.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/ walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The 16 compatibility tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reports
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Reports
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-ieee-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-full-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-ieee-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-full-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Site changelog
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#two-planes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Two planes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-parts-used-in-this-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      The parts used in this project
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-control-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      The control loop
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The control loop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flow-rules-and-the-flow-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      Flow rules and the flow table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-table-miss-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      The table-miss rule
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#packet-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      Packet-in
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rule-priorities-used-by-the-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rule priorities used by the controller
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#counters-and-port-statistics-polling" class="md-nav__link">
+    <span class="md-ellipsis">
+      Counters and port statistics polling
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-to-one-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      What happens to one connection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Key points
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="sdn-openflow-and-ryu">SDN, OpenFlow and Ryu<a class="headerlink" href="#sdn-openflow-and-ryu" title="Permanent link">&para;</a></h1>
+<p>In <a href="../glossary.html#sdn">software-defined networking (SDN)</a>, the decisions about where packets go are made by a program called the <a href="../glossary.html#controller">controller</a>. The switches only follow the rules the controller gives them. This page explains the parts and shows how the controller used in Experiment 1 works.</p>
+<h2 id="two-planes">Two planes<a class="headerlink" href="#two-planes" title="Permanent link">&para;</a></h2>
+<p>A network does two jobs:</p>
+<ul>
+<li><strong>Data plane.</strong> Moving packets from port to port. This is the switches' job and must be fast.</li>
+<li><strong>Control plane.</strong> Deciding the routes. In a traditional network each switch decides for itself. In SDN a central controller decides and tells the switches.</li>
+</ul>
+<h2 id="the-parts-used-in-this-project">The parts used in this project<a class="headerlink" href="#the-parts-used-in-this-project" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>Role here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../glossary.html#openflow">OpenFlow</a></td>
+<td>A standard language between controller and switch</td>
+<td>The controller uses version 1.3 (<code>controller.py</code>, line 25)</td>
+</tr>
+<tr>
+<td><a href="../glossary.html#ryu">Ryu</a></td>
+<td>A Python framework for writing OpenFlow controllers</td>
+<td>Runs the controller program in <code>Experiment/code/lb/controller.py</code></td>
+</tr>
+<tr>
+<td><a href="../glossary.html#mininet">Mininet</a></td>
+<td>A tool that builds a network of virtual switches and hosts on one computer</td>
+<td>Emulates the fat tree</td>
+</tr>
+<tr>
+<td><a href="../glossary.html#miniedit">MiniEdit</a></td>
+<td>The drawing tool that comes with Mininet</td>
+<td>Used to draw the topology and save it as a <code>.mn</code> file</td>
+</tr>
+<tr>
+<td>Open vSwitch</td>
+<td>The software switch Mininet uses</td>
+<td>Provides the switches (the data plane)</td>
+</tr>
+</tbody>
+</table>
+<p>The controller reads the <code>.mn</code> file written by MiniEdit (<code>Experiment/code/lb/topology.py</code>) and refuses to start if the file does not meet the rules it expects, for example if OpenFlow 1.3 is not enabled or if a switch number is duplicated. See the <a href="fat-tree.html">fat tree</a> page for the topology itself.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The VM that runs Mininet and Ryu is operated by the project owner. This site does not run them. The commands are documented in the <a href="../reproduce/environment.html">reproduce section</a>.</p>
+</div>
+<h2 id="the-control-loop">The control loop<a class="headerlink" href="#the-control-loop" title="Permanent link">&para;</a></h2>
+<p><img alt="The SDN control loop: host, switch, packet-in, Ryu, flow rule, and statistics polling" src="../assets/diagrams/sdn-loop.svg" /></p>
+<h3 id="flow-rules-and-the-flow-table">Flow rules and the flow table<a class="headerlink" href="#flow-rules-and-the-flow-table" title="Permanent link">&para;</a></h3>
+<p>Each switch holds a <a href="../glossary.html#flow-table">flow table</a>: a list of <a href="../glossary.html#flow-rule">flow rules</a>. A rule has three parts:</p>
+<ol>
+<li><strong>A match.</strong> Which packets the rule applies to (for example: from this host, to that host, this port number).</li>
+<li><strong>Actions.</strong> What to do with matching packets (for example: send out of port 3).</li>
+<li><strong>A priority.</strong> If several rules match, the highest priority wins.</li>
+</ol>
+<p>The controller builds and sends one rule with the helper <code>mod</code>:</p>
+<p><code>Experiment/code/lb/controller.py</code>, lines 72 to 76:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1">    <span class="k">def</span><span class="w"> </span><span class="nf">mod</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dp</span><span class="p">,</span> <span class="n">match</span><span class="p">,</span> <span class="n">actions</span><span class="p">,</span> <span class="n">priority</span><span class="p">,</span> <span class="n">cookie</span><span class="p">,</span> <span class="n">idle</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+</span><span id="__span-0-2">        <span class="n">parser</span><span class="p">,</span> <span class="n">ofp</span> <span class="o">=</span> <span class="n">dp</span><span class="o">.</span><span class="n">ofproto_parser</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">ofproto</span>
+</span><span id="__span-0-3">        <span class="n">dp</span><span class="o">.</span><span class="n">send_msg</span><span class="p">(</span><span class="n">parser</span><span class="o">.</span><span class="n">OFPFlowMod</span><span class="p">(</span><span class="n">datapath</span><span class="o">=</span><span class="n">dp</span><span class="p">,</span> <span class="n">cookie</span><span class="o">=</span><span class="n">cookie</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="n">priority</span><span class="p">,</span>
+</span><span id="__span-0-4">            <span class="n">idle_timeout</span><span class="o">=</span><span class="n">idle</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="n">parser</span><span class="o">.</span><span class="n">OFPMatch</span><span class="p">(</span><span class="o">**</span><span class="n">match</span><span class="p">),</span>
+</span><span id="__span-0-5">            <span class="n">instructions</span><span class="o">=</span><span class="p">[</span><span class="n">parser</span><span class="o">.</span><span class="n">OFPInstructionActions</span><span class="p">(</span><span class="n">ofp</span><span class="o">.</span><span class="n">OFPIT_APPLY_ACTIONS</span><span class="p">,</span> <span class="n">actions</span><span class="p">)]))</span>
+</span></code></pre></div>
+<p>What to notice: <code>OFPFlowMod</code> is the OpenFlow message that adds a rule. The <code>idle_timeout</code> argument removes the rule after that many seconds without traffic.</p>
+<h3 id="the-table-miss-rule">The table-miss rule<a class="headerlink" href="#the-table-miss-rule" title="Permanent link">&para;</a></h3>
+<p>When a switch connects, the controller first deletes every old rule, then installs one rule of priority 0 that matches everything and sends the packet to the controller. That catch-all is the <a href="../glossary.html#table-miss">table-miss</a> rule. Without it a packet with no matching rule would be dropped.</p>
+<p><code>Experiment/code/lb/controller.py</code>, lines 78 to 91:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1">    <span class="nd">@set_ev_cls</span><span class="p">(</span><span class="n">ofp_event</span><span class="o">.</span><span class="n">EventOFPSwitchFeatures</span><span class="p">,</span> <span class="n">CONFIG_DISPATCHER</span><span class="p">)</span>
+</span><span id="__span-1-2">    <span class="k">def</span><span class="w"> </span><span class="nf">features</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ev</span><span class="p">):</span>
+</span><span id="__span-1-3">        <span class="n">dp</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">msg</span><span class="o">.</span><span class="n">datapath</span>
+</span><span id="__span-1-4">        <span class="k">if</span> <span class="n">dp</span><span class="o">.</span><span class="n">id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">:</span>
+</span><span id="__span-1-5">            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s1">'Unknown DPID </span><span class="si">%s</span><span class="s1">; export current topology again'</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-1-6">            <span class="k">return</span>
+</span><span id="__span-1-7">        <span class="bp">self</span><span class="o">.</span><span class="n">dps</span><span class="p">[</span><span class="n">dp</span><span class="o">.</span><span class="n">id</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp</span>
+</span><span id="__span-1-8">        <span class="c1"># This app owns table 0. Start only on a fresh, dedicated lab network.</span>
+</span><span id="__span-1-9">        <span class="n">dp</span><span class="o">.</span><span class="n">send_msg</span><span class="p">(</span><span class="n">dp</span><span class="o">.</span><span class="n">ofproto_parser</span><span class="o">.</span><span class="n">OFPFlowMod</span><span class="p">(</span><span class="n">datapath</span><span class="o">=</span><span class="n">dp</span><span class="p">,</span>
+</span><span id="__span-1-10">            <span class="n">command</span><span class="o">=</span><span class="n">dp</span><span class="o">.</span><span class="n">ofproto</span><span class="o">.</span><span class="n">OFPFC_DELETE</span><span class="p">,</span> <span class="n">out_port</span><span class="o">=</span><span class="n">dp</span><span class="o">.</span><span class="n">ofproto</span><span class="o">.</span><span class="n">OFPP_ANY</span><span class="p">,</span>
+</span><span id="__span-1-11">            <span class="n">out_group</span><span class="o">=</span><span class="n">dp</span><span class="o">.</span><span class="n">ofproto</span><span class="o">.</span><span class="n">OFPG_ANY</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="n">dp</span><span class="o">.</span><span class="n">ofproto_parser</span><span class="o">.</span><span class="n">OFPMatch</span><span class="p">()))</span>
+</span><span id="__span-1-12">        <span class="bp">self</span><span class="o">.</span><span class="n">mod</span><span class="p">(</span><span class="n">dp</span><span class="p">,</span> <span class="p">{},</span> <span class="p">[</span><span class="n">dp</span><span class="o">.</span><span class="n">ofproto_parser</span><span class="o">.</span><span class="n">OFPActionOutput</span><span class="p">(</span><span class="n">dp</span><span class="o">.</span><span class="n">ofproto</span><span class="o">.</span><span class="n">OFPP_CONTROLLER</span><span class="p">,</span>
+</span><span id="__span-1-13">                 <span class="n">dp</span><span class="o">.</span><span class="n">ofproto</span><span class="o">.</span><span class="n">OFPCML_NO_BUFFER</span><span class="p">)],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</span><span id="__span-1-14">        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'Connected </span><span class="si">%s</span><span class="s1"> (</span><span class="si">%d</span><span class="s1">/</span><span class="si">%d</span><span class="s1">)'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">dp</span><span class="o">.</span><span class="n">id</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dps</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph</span><span class="p">))</span>
+</span></code></pre></div>
+<p>What to notice: the rule is installed with priority <code>0</code>, the lowest, so any more specific rule wins over it. The comment on line 85 says the app owns table 0, so it should only be started on a fresh, dedicated lab network.</p>
+<h3 id="packet-in">Packet-in<a class="headerlink" href="#packet-in" title="Permanent link">&para;</a></h3>
+<p>When the table-miss rule fires, the switch wraps the packet in a <a href="../glossary.html#packet-in">packet-in</a> message and sends it to the controller. Ryu calls the matching handler:</p>
+<p><code>Experiment/code/lb/controller.py</code>, lines 307 to 309:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1">    <span class="nd">@set_ev_cls</span><span class="p">(</span><span class="n">ofp_event</span><span class="o">.</span><span class="n">EventOFPPacketIn</span><span class="p">,</span> <span class="n">MAIN_DISPATCHER</span><span class="p">)</span>
+</span><span id="__span-2-2">    <span class="k">def</span><span class="w"> </span><span class="nf">packet_in</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ev</span><span class="p">):</span>
+</span><span id="__span-2-3">        <span class="n">hub</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">handle</span><span class="p">,</span> <span class="n">ev</span><span class="o">.</span><span class="n">msg</span><span class="p">)</span>
+</span></code></pre></div>
+<p>The handler does very little. It starts a separate task (<code>hub.spawn</code>) to deal with the message so that the controller stays responsive. The real work, in <code>handle_locked</code> (lines 318 to 408), identifies the sender, answers ARP requests directly, picks the route and installs rules. The <a href="../exp1/code/lb-controller.html"><code>lb/controller.py</code> walkthrough</a> goes through it in order.</p>
+<p>The first packet of a new connection is the only one that has to visit the controller. After the rules are installed, the switches forward the remaining packets on their own. The controller also sends the first packet onward (a packet-out message, lines 406 to 408), so it is not lost.</p>
+<h3 id="rule-priorities-used-by-the-controller">Rule priorities used by the controller<a class="headerlink" href="#rule-priorities-used-by-the-controller" title="Permanent link">&para;</a></h3>
+<p>Reading <code>install</code> (lines 207 to 259) shows three levels:</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Where</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>features</code>, line 89 to 90</td>
+<td>Table-miss: send to the controller</td>
+</tr>
+<tr>
+<td>100</td>
+<td><code>install</code>, line 228 to 229</td>
+<td>Transit rule: match a VLAN label, forward to the next switch</td>
+</tr>
+<tr>
+<td>200</td>
+<td><code>install</code>, line 244</td>
+<td>Ingress rule: match the connection, add a VLAN label for the chosen path, send to the first switch's output port</td>
+</tr>
+</tbody>
+</table>
+<p>The VLAN label is how a route is "versioned": the first switch tags the packets with a label that stands for the chosen path, and the later switches forward on that label (the docstring at line 208 says this). The label is removed at the last switch (<code>OFPActionPopVlan</code>, line 223).</p>
+<h2 id="counters-and-port-statistics-polling">Counters and port statistics polling<a class="headerlink" href="#counters-and-port-statistics-polling" title="Permanent link">&para;</a></h2>
+<p>The adaptive policy needs to know how busy each link is. OpenFlow switches keep byte counters for every port. A background loop in the controller asks every switch for them:</p>
+<p><code>Experiment/code/lb/controller.py</code>, lines 141 to 145:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1">    <span class="k">def</span><span class="w"> </span><span class="nf">monitor</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-3-2">        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+</span><span id="__span-3-3">            <span class="k">for</span> <span class="n">dp</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dps</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+</span><span id="__span-3-4">                <span class="n">dp</span><span class="o">.</span><span class="n">send_msg</span><span class="p">(</span><span class="n">dp</span><span class="o">.</span><span class="n">ofproto_parser</span><span class="o">.</span><span class="n">OFPPortStatsRequest</span><span class="p">(</span><span class="n">dp</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">ofproto</span><span class="o">.</span><span class="n">OFPP_ANY</span><span class="p">))</span>
+</span><span id="__span-3-5">                <span class="n">dp</span><span class="o">.</span><span class="n">send_msg</span><span class="p">(</span><span class="n">dp</span><span class="o">.</span><span class="n">ofproto_parser</span><span class="o">.</span><span class="n">OFPFlowStatsRequest</span><span class="p">(</span><span class="n">dp</span><span class="p">))</span>
+</span></code></pre></div>
+<p>The loop repeats after <code>hub.sleep(float(self.settings['poll_seconds']))</code> (line 164). <code>poll_seconds</code> is 2 in <code>Experiment/code/lb/settings.json</code>, so the counters are refreshed about every 2 seconds. When a switch replies, <code>port_stats</code> converts the change in transmitted bytes into a share of the link capacity:</p>
+<p><code>Experiment/code/lb/controller.py</code>, lines 166 to 182:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1">    <span class="nd">@set_ev_cls</span><span class="p">(</span><span class="n">ofp_event</span><span class="o">.</span><span class="n">EventOFPPortStatsReply</span><span class="p">,</span> <span class="n">MAIN_DISPATCHER</span><span class="p">)</span>
+</span><span id="__span-4-2">    <span class="k">def</span><span class="w"> </span><span class="nf">port_stats</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ev</span><span class="p">):</span>
+</span><span id="__span-4-3">        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ev</span><span class="o">.</span><span class="n">msg</span><span class="o">.</span><span class="n">datapath</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+</span><span id="__span-4-4">        <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+</span><span id="__span-4-5">        <span class="k">for</span> <span class="n">port</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">msg</span><span class="o">.</span><span class="n">body</span><span class="p">:</span>
+</span><span id="__span-4-6">            <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">port_no</span><span class="p">)</span>
+</span><span id="__span-4-7">            <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="p">:</span>
+</span><span id="__span-4-8">                <span class="k">continue</span>
+</span><span id="__span-4-9">            <span class="n">peer</span><span class="p">,</span> <span class="n">capacity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">edges</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+</span><span id="__span-4-10">            <span class="n">old</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+</span><span id="__span-4-11">            <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">tx_bytes</span><span class="p">,</span> <span class="n">port</span><span class="o">.</span><span class="n">rx_bytes</span><span class="p">)</span>
+</span><span id="__span-4-12">            <span class="k">if</span> <span class="n">old</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">now</span> <span class="o">&lt;=</span> <span class="n">old</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">or</span> <span class="n">port</span><span class="o">.</span><span class="n">tx_bytes</span> <span class="o">&lt;</span> <span class="n">old</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">or</span> <span class="n">port</span><span class="o">.</span><span class="n">rx_bytes</span> <span class="o">&lt;</span> <span class="n">old</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span>
+</span><span id="__span-4-13">                <span class="k">continue</span>
+</span><span id="__span-4-14">            <span class="n">dt</span> <span class="o">=</span> <span class="n">now</span> <span class="o">-</span> <span class="n">old</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-4-15">            <span class="n">tx</span><span class="p">,</span> <span class="n">rx</span> <span class="o">=</span> <span class="n">port</span><span class="o">.</span><span class="n">tx_bytes</span> <span class="o">-</span> <span class="n">old</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">port</span><span class="o">.</span><span class="n">rx_bytes</span> <span class="o">-</span> <span class="n">old</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+</span><span id="__span-4-16">            <span class="n">mbps</span> <span class="o">=</span> <span class="n">tx</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">/</span> <span class="n">dt</span> <span class="o">/</span> <span class="mf">1e6</span>
+</span><span id="__span-4-17">            <span class="bp">self</span><span class="o">.</span><span class="n">util</span><span class="p">[(</span><span class="n">name</span><span class="p">,</span> <span class="n">peer</span><span class="p">)]</span> <span class="o">=</span> <span class="n">mbps</span> <span class="o">/</span> <span class="n">capacity</span>
+</span></code></pre></div>
+<p>What to notice:</p>
+<ul>
+<li>Utilisation is stored per <strong>directed</strong> link, <code>(name, peer)</code>, from the transmit counter (<code>tx_bytes</code>) of the sending side.</li>
+<li>It is <code>mbps / capacity</code>, where capacity is the shaped link rate (<code>link_mbps</code>, 40). A value of 0.7 therefore means 70% of the link.</li>
+<li>The first sample for a port is skipped (<code>old is None</code>) because a rate needs two samples. The controller refuses to route until every link has one (<code>len(self.util) == len(self.edges)</code>, lines 146 to 147 and 349).</li>
+</ul>
+<p><a href="../glossary.html#link-utilisation">Link utilisation</a> is the only network-load input to the adaptive policy. How it is used is explained in <a href="policies.html">the three routing policies</a>.</p>
+<h2 id="what-happens-to-one-connection">What happens to one connection<a class="headerlink" href="#what-happens-to-one-connection" title="Permanent link">&para;</a></h2>
+<p>A summary of the path of a new connection, as read from the code (verified in <code>controller.py</code>, not measured):</p>
+<ol>
+<li>The first packet arrives at the sender's edge switch and matches only the table-miss rule.</li>
+<li>The switch sends it to Ryu as a packet-in.</li>
+<li><code>handle_locked</code> builds a session with two directions (forward and return) and chooses a path for each.</li>
+<li><code>install</code> sends rules to every switch on the path, waits for a barrier reply from the downstream switches, and only then installs the ingress rule.</li>
+<li>The first packet is sent on (packet-out); later packets are forwarded by the switches.</li>
+<li>Every poll, the monitor loop refreshes counters. In <code>dynamic</code> mode it may reconsider the route (see the <a href="policies.html">policies page</a>).</li>
+<li>A session with no byte count change for 12 seconds is removed (line 157) and its rules are deleted.</li>
+</ol>
+<h2 id="key-points">Key points<a class="headerlink" href="#key-points" title="Permanent link">&para;</a></h2>
+<ul>
+<li>The controller decides; the switches only match packets against rules.</li>
+<li>The table-miss rule sends packets with no rule to the controller as packet-in messages.</li>
+<li>Rules have priorities: 0 (table-miss), 100 (transit) and 200 (ingress) in this controller.</li>
+<li>Link load comes from port byte counters polled about every 2 seconds.</li>
+<li>The controller in <code>Experiment/code/lb/</code> is the one that produced Experiment 1. The demo controller in <code>MiniEdit_demo/</code> is a different program (<a href="../demo/differences.html">differences</a>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="fat-tree.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Fat tree (k=4)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Fat tree (k=4)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="policies.html" class="md-footer__link md-footer__link--next" aria-label="Next: The three routing policies">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                The three routing policies
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.60a45f97.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2311 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Offline documentation for the FYP 17076R project package (IIUM).">
+      
+      
+      
+        <link rel="canonical" href="https://biocat1.github.io/fyp-17076r-docs/reports/diff-full-rev1.html">
+      
+      
+        <link rel="prev" href="diff-ieee-rev1.html">
+      
+      
+        <link rel="next" href="diff-ieee-rev2.html">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.50">
+    
+    
+      
+        <title>Diff: full report original to rev1 - FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.a40c8224.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="../assets/javascripts/iframe-worker-shim.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#diff-full-report-original-to-revision-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-header__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Diff: full report original to rev1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-nav__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Start here
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Start here
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/five-minutes.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Project in 5 minutes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/package-map.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Package map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Background
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Background
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/fat-tree.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fat tree (k=4)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/sdn.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SDN, OpenFlow and Ryu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/policies.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The three routing policies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 design
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 design
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Experiment matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/workload.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Workload and measurement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/freeze-audit.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Freeze and audit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 code
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 code
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/design.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    design.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/pilot.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    pilot.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/collect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    collect.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    analyse.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/report.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    report.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-controller.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/controller.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-policy.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/policy.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-topology.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/topology.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-backend.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/backend.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-gui-setup.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/gui_setup.py and settings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse-chapters.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analysis/analyse_chapters.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Data & evidence
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Data & evidence
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/run-folder.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anatomy of a run folder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/csv-dictionary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CSV column dictionaries
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Verified tables
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Verified tables
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/paired_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    paired_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/matched_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    matched_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/cell_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    cell_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/run_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    run_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/tcp_route_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tcp_route_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/size_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/size_policy_interaction.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_policy_interaction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/validation.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation runs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/trace-a-number.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tracing a number
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Results
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Results
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/ecmp-vs-fixed.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ECMP vs fixed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-did.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What adaptive actually did
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-vs-ecmp.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive vs ECMP and the background confound
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/size-effect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Size effect
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/limitations.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Limitations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reproduce it
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reproduce it
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/environment.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/one-condition.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    One condition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/full-matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Full matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/offline-analysis.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/hash-check.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hash check
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 2 (Rerun)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 2 (Rerun)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What changed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/code.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Code walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/lb.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller changes (lb/)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rerun/pilot-failure.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilot failure and Hyper-V
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    MiniEdit demo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            MiniEdit demo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Differences from the measured controller
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/running.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Running the GUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/miniedit-change.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The miniedit.py change
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/lb-walkthrough.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/ walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The 16 compatibility tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reports
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Reports
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="diff-ieee-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Diff: full report original to rev1
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="diff-full-rev1.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report original to rev1
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to read the table
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="diff-ieee-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="diff-full-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Site changelog
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to read the table
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="diff-full-report-original-to-revision-1">Diff: full report, original to revision 1<a class="headerlink" href="#diff-full-report-original-to-revision-1" title="Permanent link">&para;</a></h1>
+<p>This page shows every tracked edit that turned the original into the revision 1 for the full FYP report. The source is the revision 1 tracked Word file, which records original to revision 1. It holds 32 edits.</p>
+<h2 id="how-to-read-the-table">How to read the table<a class="headerlink" href="#how-to-read-the-table" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Section</strong> is the nearest heading above the edit.</li>
+<li><strong>Before</strong> shows the old text. Text in <del>red with a line through it</del> was removed.</li>
+<li><strong>After</strong> shows the new text. Text in <ins>green</ins> was added.</li>
+<li>Unchanged words around an edit are shown for context only.</li>
+</ul>
+<p>Field changes (such as page numbers or contents entries), formatting changes and paragraph-mark changes are counted and listed separately from text edits. In this comparison all of them are zero.</p>
+<p>Back to the <a href="index.html">reports overview</a>, or see the <a href="rev1.html">revision 1 page</a>.</p>
+<!-- Generated by scripts/build_diffs.py from FYP_17076R_Full_Report_rev1_tracked.docx. Do not edit. -->
+<p class="diff-summary">32 tracked edits (0 field changes, 0 formatting changes, 0 paragraph-mark changes, all listed separately)</p>
+<table class="diff-table">
+<thead><tr><th>Section</th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td class="diff-sec">Front matter</td><td>With background traffic, the median <del>increase in foreground throughput over ECMP was 0.327 Mbps on the full network and 0.104 Mbps on the reduced network. Slower</del> probe replies took longer under adaptive routing in most of the matched comparisons. The controller avoided the busy core when assigning new connections, but background senders also transmitted less  ...</td><td>With background traffic, the median <ins>paired throughput difference from ECMP was 0.327 Mbps on the full network and 0.104 Mbps on the reduced network, or 0.245 and 0.017 Mbps over the fixed 60-second transfer. With background traffic, slower</ins> probe replies took longer under adaptive routing in most of the matched comparisons. The controller avoided the busy core when assigning new connections, but the background sender transmitted much le ...</td></tr>
+<tr><td class="diff-sec">Front matter</td><td>... 0.104 Mbps on the reduced network. Slower probe replies took longer under adaptive routing in most of the matched comparisons. The controller avoided the busy core when assigning new connections, but <del>background senders also transmitted less traffic in the affected runs.</del> Either multipath policy delivered more foreground data than fixed forwarding in every matched comparison with background traffic. The evidence supports load-aware route selection and a modest, condit ...</td><td>... transfer. With background traffic, slower probe replies took longer under adaptive routing in most of the matched comparisons. The controller avoided the busy core when assigning new connections, but <ins>the background sender transmitted much less traffic in every run where a placement changed.</ins> Either multipath policy delivered more foreground data than fixed forwarding in every matched comparison with background traffic. The evidence supports load-aware route selection at connection setup. ...</td></tr>
+<tr><td class="diff-sec">Front matter</td><td>... n the affected runs. Either multipath policy delivered more foreground data than fixed forwarding in every matched comparison with background traffic. The evidence supports load-aware route selection <del>and a modest, conditional throughput benefit.</del> The independent effect of server selection and performance on a leaf-spine network remain to be evaluated.</td><td>... a placement changed. Either multipath policy delivered more foreground data than fixed forwarding in every matched comparison with background traffic. The evidence supports load-aware route selection <ins>at connection setup. It does not isolate a throughput benefit from routing.</ins> The independent effect of server selection and performance on a leaf-spine network remain to be evaluated.</td></tr>
+<tr><td class="diff-sec">INTRODUCTION &gt; 1.7 Significance of the Project</td><td>... s of data center networks. Through the development of a dynamic and load-aware load balancing algorithm, the new system can better manage network traffic and distribute it among multiple paths, which <del>helps to avoid bottlenecks and increase network performance such as throughput and latency.</del> This results in improved Quality of Service (QoS) particularly in scenarios where traffic patterns are rapidly changing and unpredictable.</td><td>... s of data center networks. Through the development of a dynamic and load-aware load balancing algorithm, the new system can better manage network traffic and distribute it among multiple paths, which <ins>is intended to help avoid bottlenecks and improve network performance such as throughput and latency. Chapter 4 reports how far the measurements supported that aim.</ins> This results in improved Quality of Service (QoS) particularly in scenarios where traffic patterns are rapidly changing and unpredictable.</td></tr>
+<tr><td class="diff-sec">REVIEW OF PREVIOUS WORK &gt; 2.2 Overview of Related Systems</td><td>In the research <del>(Liu et al., 2023)</del>, it is explained that multi-rooted tree data center topologies offer multiple paths between hosts to achieve high bandwidth, but uneven traffic distribution can still cause congestion and increased l ...</td><td>In the research <ins>(Liu, Li, et al., 2022)</ins>, it is explained that multi-rooted tree data center topologies offer multiple paths between hosts to achieve high bandwidth, but uneven traffic distribution can still cause congestion and increased l ...</td></tr>
+<tr><td class="diff-sec">REVIEW OF PREVIOUS WORK &gt; 2.2 Overview of Related Systems</td><td><del>Thes</del> paper (Liu et al., 2022) outlines the shortcomings of traditional approaches like ECMP and Presto that do not have congestion awareness on a large scale data center network. It discusses various rout ...</td><td><ins>This</ins> paper (Liu, Gu, et al., 2022) outlines the shortcomings of traditional approaches like ECMP and Presto that do not have congestion awareness on a large scale data center network. It discusses various ...</td></tr>
+<tr><td class="diff-sec">REVIEW OF PREVIOUS WORK &gt; 2.2 Overview of Related Systems</td><td>Thes paper <del>(Liu</del> et al., 2022) outlines the shortcomings of traditional approaches like ECMP and Presto that do not have congestion awareness on a large scale data center network. It discusses various routing strateg ...</td><td>This paper <ins>(Liu, Gu,</ins> et al., 2022) outlines the shortcomings of traditional approaches like ECMP and Presto that do not have congestion awareness on a large scale data center network. It discusses various routing strateg ...</td></tr>
+<tr><td class="diff-sec">REVIEW OF PREVIOUS WORK &gt; 2.2 Overview of Related Systems</td><td><del>(Liu et al., 2023)</del></td><td><ins>(Liu, Li, et al., 2022)</ins></td></tr>
+<tr><td class="diff-sec">REVIEW OF PREVIOUS WORK &gt; 2.2 Overview of Related Systems</td><td><del>(Liu</del> et al., 2022)</td><td><ins>(Liu, Gu,</ins> et al., 2022)</td></tr>
+<tr><td class="diff-sec">REVIEW OF PREVIOUS WORK &gt; 2.3 Discussion</td><td>Figure 7 SDN-Based Load Balancing Architecture (Burke et al., <del>2024)</del></td><td>Figure 7 SDN-Based Load Balancing Architecture (Burke et al., <ins>2023)</ins></td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.1 Development Approach</td><td>This study adopts a simulation-based experimental research <del>design.</del> The experimental approach is suitable because the project focuses on designing, implementing, and evaluating a dynamic load balancing mechanism within a controlled network environment. Through simula ...</td><td>This study adopts a simulation-based experimental research <ins>design. This chapter records the original plan; Chapter 4 reports the evaluation that was completed, and Section 5.1 compares the two.</ins> The experimental approach is suitable because the project focuses on designing, implementing, and evaluating a dynamic load balancing mechanism within a controlled network environment. Through simula ...</td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.3 System Design</td><td>...  the topologies are verified, the RYU controller is integrated with OpenFlow switches to enable centralized monitoring and routing control. The controller continuously observes network conditions and <del>dynamically updates forwarding rules whenever congestion is detected.</del> Finally, the proposed mechanism is evaluated using different traffic loads and topology sizes across both network architectures. </td><td>...  the topologies are verified, the RYU controller is integrated with OpenFlow switches to enable centralized monitoring and routing control. The controller continuously observes network conditions and <ins>is designed to update forwarding rules whenever congestion is detected. In the completed experiment no established route changed (Section 4.5).</ins> Finally, the proposed mechanism is evaluated using different traffic loads and topology sizes across both network architectures. </td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.3.2 Proposed Dynamic Load Balancing Mechanism</td><td><del>Selecting the least utilized destination</del> server.</td><td><ins>Keeping the default destination server unless its CPU use reaches the threshold, then selecting the least utilized</ins> server.</td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.4 Implementation Setup</td><td>Table <del>1</del> compares a few popular network topologies used by data centers and outlines the pros and cons of each along with their applicability to data centers.</td><td>Table <ins>3</ins> compares a few popular network topologies used by data centers and outlines the pros and cons of each along with their applicability to data centers.</td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>Did a controller that could see link load improve on one that distributed connections without measuring traffic? The answer depended on what was measured. When a link was busy, adaptive routing <del>usually delivered slightly more foreground data than static ECMP.</del> Many of the slower replies to a separate delay probe took longer. The largest repeatable benefit came from using multiple routes at all.</td><td>Did a controller that could see link load improve on one that distributed connections without measuring traffic? The answer depended on what was measured. When a link was busy, adaptive routing <ins>often showed slightly higher foreground throughput than static ECMP, but its runs also carried much less background traffic, so the difference cannot be attributed to routing.</ins> Many of the slower replies to a separate delay probe took longer. The largest repeatable benefit came from using multiple routes at all.</td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>... oss the four TCP connections, converts the total to megabits and divides it by the elapsed time from the common start to completion. This includes connection startup and the time for the last data to <del>arrive.</del> A higher value means the foreground applications received more data per second. Background traffic is counted separately.</td><td>... oss the four TCP connections, converts the total to megabits and divides it by the elapsed time from the common start to completion. This includes connection startup and the time for the last data to <ins>arrive. The elapsed time ended at the first collector sample after every receiver had reported and ranged from 60.87 to 66.42 s, so it also reflects collector timing. Delivery over the fixed 60-second transfer is therefore given as a check.</ins> A higher value means the foreground applications received more data per second. Background traffic is counted separately.</td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>Latency is the time for a small test message to travel from h1 to h13 and back. The sender <del>issued about five probes per second and recorded the delay in milliseconds (ms).</del> Typical delay is the middle reply time when replies are sorted. Slow-reply delay is the time within which 95% of the measured replies arrived. For example, if this value is 36 ms, about 95 in 100 rep ...</td><td>Latency is the time for a small test message to travel from h1 to h13 and back. The sender <ins>was configured for five probes per second and recorded the delay in milliseconds (ms). With almost no loss, the 147–312 replies per run show that the sending host issued fewer probes than configured in many runs, so the delay values include host effects and rest on different numbers of replies.</ins> Typical delay is the middle reply time when replies are sorted. Slow-reply delay is the time within which 95% of the measured replies arrived. For example, if this value is 36 ms, about 95 in 100 rep ...</td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>...  five comparisons showed lower slow-reply delay under adaptive routing. The middle decrease was 100 ms. On the reduced network, two comparisons showed longer delays despite a middle decrease of 50.90 <del>ms.</del></td><td>...  five comparisons showed lower slow-reply delay under adaptive routing. The middle decrease was 100 ms. On the reduced network, two comparisons showed longer delays despite a middle decrease of 50.90 <ins>ms. Every initial adaptive forward route matched ECMP in this condition, so these differences cannot be attributed to load-aware routing. The adaptive controller returned every probe reply through c11, whereas ECMP returned replies through c01. Over the fixed 60-second transfer both throughput differences were below 0.02 Mbps.</ins></td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>...  0.327 and 0.104 Mbps. The individual differences ranged from −0.347 to +1.005 Mbps and −0.246 to +2.802 Mbps, respectively. The larger single gain on the reduced network was not typical of the other <del>schedules.</del></td><td>...  0.327 and 0.104 Mbps. The individual differences ranged from −0.347 to +1.005 Mbps and −0.246 to +2.802 Mbps, respectively. The larger single gain on the reduced network was not typical of the other <ins>schedules. Over the fixed 60-second transfer the middle gains were 0.245 and 0.017 Mbps, because the elapsed time of matched adaptive and ECMP runs differed by up to 2.8 s. Every adaptive run with background traffic delivered close to the 12.8 Mbps offered rate, so the possible gain in a schedule was limited to the ECMP shortfall.</ins></td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>... 5 ms. Even the typical reply took longer in the middle paired comparison, by 3.34 and 4.64 ms. ECMP and adaptive routing initially sent the forward probe through core c01, but the adaptive controller <del>could choose a different return</del> route. The measurements cannot identify which direction contributed the extra delay.</td><td>... 5 ms. Even the typical reply took longer in the middle paired comparison, by 3.34 and 4.64 ms. ECMP and adaptive routing initially sent the forward probe through core c01, but the adaptive controller <ins>returned every probe reply through c11, using a second hash of the connection identifiers. In schedules two to four it also placed more TCP connections than ECMP on the probe&#x27;s forward</ins> route. The measurements cannot identify which direction contributed the extra delay.</td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>... ptive routing also exceeded fixed forwarding in all ten, by middle gains of 4.387 and 4.569 Mbps. Static traffic spreading therefore accounts for most of the observed throughput difference from fixed <del>forwarding.</del></td><td>... ptive routing also exceeded fixed forwarding in all ten, by middle gains of 4.387 and 4.569 Mbps. Static traffic spreading therefore accounts for most of the observed throughput difference from fixed <ins>forwarding. Over the fixed 60-second transfer the ECMP gains were 4.42 and 4.70 Mbps. In schedules two to four ECMP still exceeded fixed forwarding by 1.92 to 4.88 Mbps while its background sender transmitted between 1.70 Mbps less and 12.54 Mbps more than under fixed forwarding.</ins></td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>... went through c01. Across both networks, eight of the 40 initial foreground assignments differed from their ECMP defaults with background traffic. No adaptive forward connection started on c00 in this <del>workload.</del></td><td>... went through c01. Across both networks, eight of the 40 initial foreground assignments differed from their ECMP defaults with background traffic. No adaptive forward connection started on c00 in this <ins>workload. Adaptive placement did not always add spreading. In schedules two and three it used only two cores on both networks and placed three connections on the c01 route that also carried the probe, because the alternatives all recorded zero use and the tie was settled by hash.</ins></td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>A changed initial assignment is different from moving an established connection. The controller also logs occasions when it installs the same route again. Comparing the switch sequences for <del>each forward TCP connection found no later change of route.</del> Without background traffic, every initial adaptive choice agreed with its default.</td><td>A changed initial assignment is different from moving an established connection. The controller also logs occasions when it installs the same route again. Comparing the switch sequences for <ins>every session, in both directions and including the probe, found no later change of route in any of the 60 runs. The reconsideration rule was therefore never exercised, and the results evaluate placement at connection setup.</ins> Without background traffic, every initial adaptive choice agreed with its default.</td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>... throughput and a lower achieved background sending rate under adaptive routing. The background sender transmitted 10.68–23.93 Mbps less in those pairs. A lower incoming load can itself free capacity. <del>Route logs establish which path was selected, but do not isolate how much that decision improved throughput.</del></td><td>... throughput and a lower achieved background sending rate under adaptive routing. The background sender transmitted 10.68–23.93 Mbps less in those pairs. A lower incoming load can itself free capacity. <ins>In every run the sender averaged 31.1 to 33.6 Mbps during warm-up and fell within a second of the foreground start. Over the interior interval it sent 8.30 to 8.70 Mbps in all ten adaptive runs, below the 70% trigger, 8.37 to 8.62 Mbps in ECMP runs whose hash avoided c00, 19.11 to 32.61 Mbps in ECMP runs that used c00, and 19.82 to 20.81 Mbps under fixed forwarding. In the four pairs with similar background rates, schedules one and five, the forward placements were identical and busiest-link differences ranged from −12.93 to +7.65 percentage points. No matched pair changed placement at equal background traffic. Route logs establish which path was selected, but the measurements cannot separate that decision from the lower background load.</ins></td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>With background traffic, the load-aware controller kept new connections off a busy core. Compared with static ECMP, <del>middle paired throughput rose by 0.327 Mbps on the full fat tree and 0.104 Mbps on the reduced one.</del> Slow-reply delay rose by 22.83 and 50.95 ms. Both multipath policies improved throughput over fixed forwarding in every matched comparison with background traffic. In these tests, spreading traffic a ...</td><td>With background traffic, the load-aware controller kept new connections off a busy core. Compared with static ECMP, <ins>the middle paired throughput difference was 0.327 Mbps on the full fat tree and 0.104 Mbps on the reduced one, or 0.245 and 0.017 Mbps over the fixed transfer time. The background sender transmitted much less in every run where a placement changed, so the difference cannot be attributed to routing.</ins> Slow-reply delay rose by 22.83 and 50.95 ms. Both multipath policies improved throughput over fixed forwarding in every matched comparison with background traffic. In these tests, spreading traffic a ...</td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>... h fat-tree sizes over 60 runs. The leaf-spine topology illustrated in Chapter 3 was not included in this comparison. Neither the direction nor the size of the observed effects can be assumed for that <del>architecture.</del></td><td>... h fat-tree sizes over 60 runs. The leaf-spine topology illustrated in Chapter 3 was not included in this comparison. Neither the direction nor the size of the observed effects can be assumed for that <ins>architecture. Chapter 3 also planned low, medium and high traffic levels and larger networks; the completed evaluation used two workloads and a reduced fabric at fixed demand. The rerouting of established connections was implemented but never triggered in the measured runs.</ins></td></tr>
+<tr><td class="diff-sec">METHODOLOGY &gt; 3.6 Summary</td><td>First repeat the routing comparison with a separately provisioned traffic generator and verify the achieved background rate throughout each matched run. Record queues and CPU scheduling at the same <del>time.</del> Then hold routing fixed and vary backend CPU load to measure service response time and completed requests. Finally repeat the controlled comparison on leaf-spine and increase the number of active cli ...</td><td>First repeat the routing comparison with a separately provisioned traffic generator and verify the achieved background rate throughout each matched run. Record queues and CPU scheduling at the same <ins>time. Apply the same return-path rule to both policies below the threshold, and add background traffic during an established transfer to test rerouting.</ins> Then hold routing fixed and vary backend CPU load to measure service response time and completed requests. Finally repeat the controlled comparison on leaf-spine and increase the number of active cli ...</td></tr>
+<tr><td class="diff-sec">REFERENCES</td><td>Burke, Q., McDaniel, P., Porta, T., Yu, M., &amp; He, T. <del>(2024).</del> Misreporting Attacks Against Load Balancers in Software-Defined Networking. Mobile Networks and Applications, 28, 1–16. https://doi.org/10.1007/s11036-023-02156-0 </td><td>Burke, Q., McDaniel, P., Porta, T., Yu, M., &amp; He, T. <ins>(2023).</ins> Misreporting Attacks Against Load Balancers in Software-Defined Networking. Mobile Networks and Applications, 28, 1482–1497. https://doi.org/10.1007/s11036-023-02156-0 </td></tr>
+<tr><td class="diff-sec">REFERENCES</td><td>Burke, Q., McDaniel, P., Porta, T., Yu, M., &amp; He, T. (2024). Misreporting Attacks Against Load Balancers in Software-Defined Networking. Mobile Networks and Applications, 28, <del>1–16.</del> https://doi.org/10.1007/s11036-023-02156-0 </td><td>Burke, Q., McDaniel, P., Porta, T., Yu, M., &amp; He, T. (2023). Misreporting Attacks Against Load Balancers in Software-Defined Networking. Mobile Networks and Applications, 28, <ins>1482–1497.</ins> https://doi.org/10.1007/s11036-023-02156-0 </td></tr>
+<tr><td class="diff-sec">REFERENCES</td><td>Liu, Y., Li, W., Qu, W., &amp; Qi, H. <del>(2023).</del> BULB: Lightweight and Automated Load Balancing for Fast Datacenter Networks. Proceedings of the 51st International Conference on Parallel Processing, ICPP ’22, 1–11. https://doi.org/10.1145/3545008.3 ...</td><td>Liu, Y., Li, W., Qu, W., &amp; Qi, H. <ins>(2022).</ins> BULB: Lightweight and Automated Load Balancing for Fast Datacenter Networks. Proceedings of the 51st International Conference on Parallel Processing, ICPP ’22, 1–11. https://doi.org/10.1145/3545008.3 ...</td></tr>
+<tr><td class="diff-sec">REFERENCES</td><td>Song, C., Song, H., &amp; Qian, C. (2023). Dynamic and Load-Aware Flowlet for Load-Balancing in Data Center Networks<del> (p. 209).</del> https://doi.org/10.1109/IPCCC59175.2023.10253875 </td><td>Song, C., Song, H., &amp; Qian, C. (2023). Dynamic and Load-Aware Flowlet for Load-Balancing in Data Center Networks<ins>. In 2023 IEEE International Performance, Computing, and Communications Conference (IPCCC) (pp. 204–209).</ins> https://doi.org/10.1109/IPCCC59175.2023.10253875 </td></tr>
+<tr><td class="diff-sec">REFERENCES</td><td>Wan, Y., Song, H., Jia, Y., Yang, Y., Huang, T., &amp; Chen, Z. (2025). LAPS: Joint Load Balancing and Congestion Control on Unequal-cost Multi-path Data Center Networks<del> (p. 18).</del> https://doi.org/10.1145/3748273.3749198 </td><td>Wan, Y., Song, H., Jia, Y., Yang, Y., Huang, T., &amp; Chen, Z. (2025). LAPS: Joint Load Balancing and Congestion Control on Unequal-cost Multi-path Data Center Networks<ins>. In Proceedings of the 2nd Workshop on Networks for AI Computing (pp. 11–18).</ins> https://doi.org/10.1145/3748273.3749198 </td></tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="diff-ieee-rev1.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Diff: IEEE original to rev1">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Diff: IEEE original to rev1
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="diff-ieee-rev2.html" class="md-footer__link md-footer__link--next" aria-label="Next: Diff: IEEE rev1 to rev2">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Diff: IEEE rev1 to rev2
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.60a45f97.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="sans-serif" font-size="13">
+<title>Flow of the measured controller: packet-in handling and the statistics loop</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="20" y="24" font-weight="bold" font-size="15" fill="#111">Packet-in path (left) and statistics loop (right)</text>
+<g fill="#eaf2fb" stroke="#1f4e79" stroke-width="1.5">
+<rect x="20" y="40" width="300" height="44" rx="6"/>
+<rect x="20" y="104" width="300" height="44" rx="6"/>
+<rect x="20" y="168" width="300" height="56" rx="6"/>
+<rect x="20" y="244" width="300" height="56" rx="6"/>
+<rect x="20" y="320" width="300" height="64" rx="6"/>
+</g>
+<g fill="#111" text-anchor="middle">
+<text x="170" y="60">Switch sends a packet-in (table-miss)</text>
+<text x="170" y="76" font-size="11">packet_in, line 307</text>
+<text x="170" y="124">Classify: ARP / IPv4 / known sender?</text>
+<text x="170" y="140" font-size="11">handle_locked, lines 318-347</text>
+<text x="170" y="188">Build session key (src, dst, proto,</text>
+<text x="170" y="204">sport, dport); known key? new session?</text>
+<text x="170" y="264">Choose forward path: fixed / ecmp / dynamic</text>
+<text x="170" y="282" font-size="11">choose_path, line 392 (policy.py)</text>
+<text x="170" y="340">Return path (lines 393-400): ecmp/fixed reverse</text>
+<text x="170" y="357">the forward path; dynamic uses a second hash.</text>
+<text x="170" y="374">install() both directions, then packet-out</text>
+</g>
+<g stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+<path d="M170,84 L170,104"/><path d="M170,148 L170,168"/><path d="M170,224 L170,244"/><path d="M170,300 L170,320"/>
+</g>
+<g fill="#fff4e0" stroke="#8a5a00" stroke-width="1.5">
+<rect x="390" y="40" width="310" height="56" rx="6"/>
+<rect x="390" y="124" width="310" height="56" rx="6"/>
+<rect x="390" y="208" width="310" height="56" rx="6"/>
+<rect x="390" y="292" width="310" height="92" rx="6"/>
+</g>
+<g fill="#111" text-anchor="middle">
+<text x="545" y="62">monitor loop, every poll_seconds (2 s)</text>
+<text x="545" y="80">port-stats + flow-stats requests, line 141</text>
+<text x="545" y="148">port_stats reply (line 166)</text>
+<text x="545" y="166">Mbps = bytes x 8 / dt, divided by link Mbps</text>
+<text x="545" y="232">util[(switch, peer)] table</text>
+<text x="545" y="250" font-size="11">directed links, line 182</text>
+<text x="545" y="312">dynamic mode only: reconsider()</text>
+<text x="545" y="330" font-size="11">lines 277-289: cooldown 6 s,</text>
+<text x="545" y="346" font-size="11">peak at least threshold,</text>
+<text x="545" y="362" font-size="11">alternative 10 points lower</text>
+</g>
+<g stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+<path d="M545,96 L545,124"/><path d="M545,180 L545,208"/><path d="M545,264 L545,292"/>
+<path d="M390,236 L330,262" stroke-dasharray="5,4"/>
+</g>
+<text x="335" y="238" font-size="11" fill="#333">read by choose_path</text>
+</svg>

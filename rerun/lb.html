@@ -1,0 +1,2888 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Offline documentation for the FYP 17076R project package (IIUM).">
+      
+      
+      
+        <link rel="canonical" href="https://biocat1.github.io/fyp-17076r-docs/rerun/lb.html">
+      
+      
+        <link rel="prev" href="code.html">
+      
+      
+        <link rel="next" href="tests.html">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.50">
+    
+    
+      
+        <title>Controller changes (lb/) - FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.a40c8224.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="../assets/javascripts/iframe-worker-shim.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#controller-changes-lb" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-header__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Controller changes (lb/)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-nav__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Start here
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Start here
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/five-minutes.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Project in 5 minutes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/package-map.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Package map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Background
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Background
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/fat-tree.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fat tree (k=4)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/sdn.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SDN, OpenFlow and Ryu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../background/policies.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The three routing policies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 design
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 design
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Experiment matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/workload.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Workload and measurement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/freeze-audit.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Freeze and audit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 code
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 code
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/design.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    design.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/pilot.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    pilot.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/collect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    collect.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    analyse.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/report.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    report.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-controller.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/controller.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-policy.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/policy.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-topology.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/topology.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-backend.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/backend.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/lb-gui-setup.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/gui_setup.py and settings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exp1/code/analyse-chapters.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Analysis/analyse_chapters.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Data & evidence
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Data & evidence
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/run-folder.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anatomy of a run folder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/csv-dictionary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CSV column dictionaries
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Verified tables
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Verified tables
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/paired_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    paired_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/matched_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    matched_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/cell_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    cell_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/run_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    run_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/tcp_route_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tcp_route_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/size_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/tables/size_policy_interaction.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_policy_interaction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/validation.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation runs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/trace-a-number.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tracing a number
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Results
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Results
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/ecmp-vs-fixed.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ECMP vs fixed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-did.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What adaptive actually did
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/adaptive-vs-ecmp.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive vs ECMP and the background confound
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/size-effect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Size effect
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../results/limitations.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Limitations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reproduce it
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reproduce it
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/environment.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/one-condition.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    One condition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/full-matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Full matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/offline-analysis.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reproduce/hash-check.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hash check
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 2 (Rerun)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 2 (Rerun)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What changed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="code.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Code walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Controller changes (lb/)
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="lb.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Controller changes (lb/)
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-files-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which files changed
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settingsjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      settings.json
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#policypy-placement-by-predicted-load-option-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      policy.py: placement by predicted load (option 1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="policy.py: placement by predicted load (option 1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-old-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      The old rule
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predicted_score" class="md-nav__link">
+    <span class="md-ellipsis">
+      predicted_score
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      choose_path
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best_move-option-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      best_move (option 2)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose_backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      choose_backend
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controllerpy-what-changed-by-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      controller.py: what changed, by area
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="controller.py: what changed, by area">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#policy-name-and-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      Policy name and settings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reservations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reservations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measuring-each-flows-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      Measuring each flow's rate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rerouting-reconsider-replaced-by-rebalance-option-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rerouting: reconsider replaced by rebalance (option 2)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging-installed-reinstalled-rerouted" class="md-nav__link">
+    <span class="md-ellipsis">
+      Logging: Installed, Reinstalled, Rerouted
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#candidate-scores-at-decision-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      Candidate scores at decision time
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#same-return-path-for-every-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Same return path for every policy
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Key points
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pilot-failure.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilot failure and Hyper-V
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    MiniEdit demo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            MiniEdit demo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Differences from the measured controller
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/running.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Running the GUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/miniedit-change.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The miniedit.py change
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/lb-walkthrough.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/ walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The 16 compatibility tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reports
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Reports
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-ieee-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-full-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-ieee-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reports/diff-full-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Site changelog
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-files-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which files changed
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settingsjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      settings.json
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#policypy-placement-by-predicted-load-option-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      policy.py: placement by predicted load (option 1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="policy.py: placement by predicted load (option 1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-old-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      The old rule
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predicted_score" class="md-nav__link">
+    <span class="md-ellipsis">
+      predicted_score
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      choose_path
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best_move-option-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      best_move (option 2)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose_backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      choose_backend
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controllerpy-what-changed-by-area" class="md-nav__link">
+    <span class="md-ellipsis">
+      controller.py: what changed, by area
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="controller.py: what changed, by area">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#policy-name-and-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      Policy name and settings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reservations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reservations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#measuring-each-flows-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      Measuring each flow's rate
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rerouting-reconsider-replaced-by-rebalance-option-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rerouting: reconsider replaced by rebalance (option 2)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging-installed-reinstalled-rerouted" class="md-nav__link">
+    <span class="md-ellipsis">
+      Logging: Installed, Reinstalled, Rerouted
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#candidate-scores-at-decision-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      Candidate scores at decision time
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#same-return-path-for-every-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Same return path for every policy
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Key points
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="controller-changes-lb">Controller changes (lb/)<a class="headerlink" href="#controller-changes-lb" title="Permanent link">&para;</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Designed, not yet run</p>
+<p>Experiment 2 has been designed and tested offline, but it has not been run. No results exist.</p>
+</div>
+<p>The <code>lb/</code> folder holds the <a href="../glossary.html#ryu">Ryu</a> controller and its helpers. Experiment 2 uses a changed copy in <code>Rerun/code/lb/</code>. This page lists what differs from the frozen Experiment 1 copy in <code>Experiment/code/lb/</code>. The comparison was made by running a line-by-line diff of the two folders. Only differences seen in that diff are stated here. How the changes behave on a real network is not known, because the changed controller has never been used in a measured run.</p>
+<h2 id="which-files-changed">Which files changed<a class="headerlink" href="#which-files-changed" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Experiment 1</th>
+<th>Experiment 2</th>
+<th>Changed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lb/backend.py</code></td>
+<td>60 lines</td>
+<td>60 lines</td>
+<td>No. Identical bytes, and the same SHA-256 in both <code>release.json</code> files.</td>
+</tr>
+<tr>
+<td><code>lb/gui_setup.py</code></td>
+<td>123 lines</td>
+<td>123 lines</td>
+<td>No. Identical, same hash in both <code>release.json</code> files.</td>
+</tr>
+<tr>
+<td><code>lb/topology.py</code></td>
+<td>113 lines</td>
+<td>113 lines</td>
+<td>No. Identical, same hash in both <code>release.json</code> files.</td>
+</tr>
+<tr>
+<td><code>lb/policy.py</code></td>
+<td>58 lines</td>
+<td>122 lines</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>lb/controller.py</code></td>
+<td>408 lines</td>
+<td>488 lines</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>lb/settings.json</code></td>
+<td>10 settings</td>
+<td>16 settings</td>
+<td>Yes (new keys)</td>
+</tr>
+</tbody>
+</table>
+<p>The rest of this page covers the three files that changed.</p>
+<h2 id="settingsjson">settings.json<a class="headerlink" href="#settingsjson" title="Permanent link">&para;</a></h2>
+<p><code>Rerun/code/lb/settings.json</code>, lines 1–18:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1"><span class="p">{</span>
+</span><span id="__span-0-2"><span class="w">  </span><span class="nt">"topology"</span><span class="p">:</span><span class="w"> </span><span class="s2">"../fattree.mn"</span><span class="p">,</span>
+</span><span id="__span-0-3"><span class="w">  </span><span class="nt">"backends"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"h13"</span><span class="p">,</span><span class="w"> </span><span class="s2">"h14"</span><span class="p">,</span><span class="w"> </span><span class="s2">"h15"</span><span class="p">,</span><span class="w"> </span><span class="s2">"h16"</span><span class="p">],</span>
+</span><span id="__span-0-4"><span class="w">  </span><span class="nt">"vip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.0.0.250"</span><span class="p">,</span>
+</span><span id="__span-0-5"><span class="w">  </span><span class="nt">"vip_mac"</span><span class="p">:</span><span class="w"> </span><span class="s2">"02:00:00:00:00:fa"</span><span class="p">,</span>
+</span><span id="__span-0-6"><span class="w">  </span><span class="nt">"service_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">8080</span><span class="p">,</span>
+</span><span id="__span-0-7"><span class="w">  </span><span class="nt">"link_mbps"</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span>
+</span><span id="__span-0-8"><span class="w">  </span><span class="nt">"cpu_threshold"</span><span class="p">:</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span>
+</span><span id="__span-0-9"><span class="w">  </span><span class="nt">"poll_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-0-10"><span class="w">  </span><span class="nt">"congestion_threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.7</span><span class="p">,</span>
+</span><span id="__span-0-11"><span class="w">  </span><span class="nt">"placement_margin"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
+</span><span id="__span-0-12"><span class="w">  </span><span class="nt">"placement_demand_mbps"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+</span><span id="__span-0-13"><span class="w">  </span><span class="nt">"reservation_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-0-14"><span class="w">  </span><span class="nt">"elephant_mbps"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+</span><span id="__span-0-15"><span class="w">  </span><span class="nt">"reroute_min_gain"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.10</span><span class="p">,</span>
+</span><span id="__span-0-16"><span class="w">  </span><span class="nt">"reroute_hold_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+</span><span id="__span-0-17"><span class="w">  </span><span class="nt">"http_work"</span><span class="p">:</span><span class="w"> </span><span class="mi">100000</span>
+</span><span id="__span-0-18"><span class="p">}</span>
+</span></code></pre></div>
+<p>New in Experiment 2 compared with Experiment 1: <code>placement_margin</code>, <code>placement_demand_mbps</code>, <code>reservation_seconds</code>, <code>elephant_mbps</code>, <code>reroute_min_gain</code> and <code>reroute_hold_seconds</code>. The value of <code>poll_seconds</code> is 1; it was 2 in Experiment 1. In Experiment 1 the six-second hold and ten-point gain were written directly in the code (see <code>reconsider</code> below). Now they are settings, so they are covered by the hash in <code>release.json</code>.</p>
+<h2 id="policypy-placement-by-predicted-load-option-1">policy.py: placement by predicted load (option 1)<a class="headerlink" href="#policypy-placement-by-predicted-load-option-1" title="Permanent link">&para;</a></h2>
+<p><code>policy.py</code> holds pure functions with no Ryu dependency. It grew from 58 to 122 lines.</p>
+<h3 id="the-old-rule">The old rule<a class="headerlink" href="#the-old-rule" title="Permanent link">&para;</a></h3>
+<p>In Experiment 1, <code>choose_path</code> looked only at the ECMP default path. If that path's peak <a href="../glossary.html#link-utilisation">link use</a> was below the 70% <a href="../glossary.html#threshold">threshold</a>, the default was kept. Otherwise the least-loaded path was chosen. <code>Experiment/code/lb/policy.py</code>, lines 49–58:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><span class="k">def</span><span class="w"> </span><span class="nf">choose_path</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">utilization</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.70</span><span class="p">):</span>
+</span><span id="__span-1-2">    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'fixed'</span><span class="p">:</span>
+</span><span id="__span-1-3">        <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+</span><span id="__span-1-4">    <span class="n">default</span> <span class="o">=</span> <span class="n">paths</span><span class="p">[</span><span class="n">stable_index</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">paths</span><span class="p">))]</span>
+</span><span id="__span-1-5">    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'ecmp'</span> <span class="ow">or</span> <span class="n">path_score</span><span class="p">(</span><span class="n">default</span><span class="p">,</span> <span class="n">utilization</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">threshold</span><span class="p">:</span>
+</span><span id="__span-1-6">        <span class="k">return</span> <span class="n">default</span>
+</span><span id="__span-1-7">    <span class="n">scores</span> <span class="o">=</span> <span class="p">[(</span><span class="n">path_score</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">utilization</span><span class="p">),</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">]</span>
+</span><span id="__span-1-8">    <span class="n">best</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">)</span>
+</span><span id="__span-1-9">    <span class="n">tied</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">scores</span> <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="n">best</span><span class="p">]</span>
+</span><span id="__span-1-10">    <span class="k">return</span> <span class="n">tied</span><span class="p">[</span><span class="n">stable_index</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tied</span><span class="p">))]</span>
+</span></code></pre></div>
+<p>When every path reads 0%, a congested default can never be detected, and all candidates tie, so new flows could be piled onto the same path. That is the "herding" the Experiment 2 README describes.</p>
+<h3 id="predicted_score">predicted_score<a class="headerlink" href="#predicted_score" title="Permanent link">&para;</a></h3>
+<p><code>Rerun/code/lb/policy.py</code>, lines 58–68:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><span class="k">def</span><span class="w"> </span><span class="nf">path_score</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">utilization</span><span class="p">):</span>
+</span><span id="__span-2-2"><span class="w">    </span><span class="sd">"""Measured (peak, total) utilisation along a path, as fractions of capacity."""</span>
+</span><span id="__span-2-3">    <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="n">utilization</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">links</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span>
+</span><span id="__span-2-4">    <span class="k">return</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+</span><span id="__span-2-5">
+</span><span id="__span-2-6">
+</span><span id="__span-2-7"><span class="k">def</span><span class="w"> </span><span class="nf">predicted_score</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">utilization</span><span class="p">,</span> <span class="n">pending</span><span class="p">,</span> <span class="n">demand</span><span class="p">):</span>
+</span><span id="__span-2-8"><span class="w">    </span><span class="sd">"""(peak, total) after adding pending reservations and this flow's demand."""</span>
+</span><span id="__span-2-9">    <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="n">utilization</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">pending</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">demand</span>
+</span><span id="__span-2-10">              <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">links</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span>
+</span><span id="__span-2-11">    <span class="k">return</span> <span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="mi">6</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span>
+</span></code></pre></div>
+<p><code>path_score</code> is the measured (peak, total) along a path. <code>predicted_score</code> is new. It adds two things to the measured use of each link: reservations for flows placed very recently, and the new flow's own demand. Because the demand is added to every link of the candidate, a path that would become the busiest after the new flow arrives scores worse.</p>
+<h3 id="choose_path">choose_path<a class="headerlink" href="#choose_path" title="Permanent link">&para;</a></h3>
+<p><code>Rerun/code/lb/policy.py</code>, lines 75–98:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1"><span class="k">def</span><span class="w"> </span><span class="nf">choose_path</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">utilization</span><span class="p">,</span> <span class="n">mode</span><span class="p">,</span> <span class="n">pending</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">demand</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mf">0.05</span><span class="p">):</span>
+</span><span id="__span-3-2"><span class="w">    </span><span class="sd">"""Return the path for a new connection.</span>
+</span><span id="__span-3-3">
+</span><span id="__span-3-4"><span class="sd">    fixed:    first path in switch-name order.</span>
+</span><span id="__span-3-5"><span class="sd">    ecmp:     repeatable hash of the connection identifiers.</span>
+</span><span id="__span-3-6"><span class="sd">    adaptive: the ECMP default unless another path lowers the predicted peak,</span>
+</span><span id="__span-3-7"><span class="sd">              or the predicted total when peaks tie, by at least `margin`;</span>
+</span><span id="__span-3-8"><span class="sd">              then the lowest predicted (peak, total), ties settled by hash.</span>
+</span><span id="__span-3-9"><span class="sd">    """</span>
+</span><span id="__span-3-10">    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'fixed'</span><span class="p">:</span>
+</span><span id="__span-3-11">        <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+</span><span id="__span-3-12">    <span class="n">default</span> <span class="o">=</span> <span class="n">ecmp_default</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+</span><span id="__span-3-13">    <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="s1">'ecmp'</span><span class="p">:</span>
+</span><span id="__span-3-14">        <span class="k">return</span> <span class="n">default</span>
+</span><span id="__span-3-15">    <span class="n">pending</span> <span class="o">=</span> <span class="n">pending</span> <span class="ow">or</span> <span class="p">{}</span>
+</span><span id="__span-3-16">    <span class="n">scores</span> <span class="o">=</span> <span class="p">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">p</span><span class="p">):</span> <span class="n">predicted_score</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">utilization</span><span class="p">,</span> <span class="n">pending</span><span class="p">,</span> <span class="n">demand</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">}</span>
+</span><span id="__span-3-17">    <span class="n">best</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+</span><span id="__span-3-18">    <span class="n">here</span> <span class="o">=</span> <span class="n">scores</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">default</span><span class="p">)]</span>
+</span><span id="__span-3-19">    <span class="c1"># Keep the default unless another path lowers the predicted peak, or (when</span>
+</span><span id="__span-3-20">    <span class="c1"># peaks tie because edge uplinks are shared) the total load, by `margin`.</span>
+</span><span id="__span-3-21">    <span class="k">if</span> <span class="n">here</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">best</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">margin</span> <span class="ow">and</span> <span class="n">here</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">best</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">margin</span><span class="p">:</span>
+</span><span id="__span-3-22">        <span class="k">return</span> <span class="n">default</span>
+</span><span id="__span-3-23">    <span class="n">tied</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paths</span> <span class="k">if</span> <span class="n">scores</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span> <span class="o">==</span> <span class="n">best</span><span class="p">]</span>
+</span><span id="__span-3-24">    <span class="k">return</span> <span class="n">tied</span><span class="p">[</span><span class="n">stable_index</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tied</span><span class="p">))]</span>
+</span></code></pre></div>
+<p>What changed:</p>
+<ul>
+<li>The function now takes <code>pending</code>, <code>demand</code> and <code>margin</code> instead of a <code>threshold</code>. The 70% placement cliff is gone.</li>
+<li><code>fixed</code> and <code>ecmp</code> behave as before (first path in switch-name order, and the hash default). The hash lookup moved into a new helper, <code>ecmp_default</code> (lines 71–72).</li>
+<li><code>adaptive</code> keeps the ECMP default unless another path is better by at least <code>margin</code> on the predicted peak, or on the predicted total when the peaks tie. The comment in lines 93–94 explains that peaks tie when edge uplinks are shared.</li>
+<li>If a better path exists, the best (peak, total) wins and ties are settled by the <a href="../glossary.html#hash">hash</a>.</li>
+</ul>
+<h3 id="best_move-option-2">best_move (option 2)<a class="headerlink" href="#best_move-option-2" title="Permanent link">&para;</a></h3>
+<p><code>Rerun/code/lb/policy.py</code>, lines 101–122, is new:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><span class="k">def</span><span class="w"> </span><span class="nf">best_move</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">utilization</span><span class="p">,</span> <span class="n">pending</span><span class="p">,</span> <span class="n">rate</span><span class="p">):</span>
+</span><span id="__span-4-2"><span class="w">    </span><span class="sd">"""Evaluate moving an established flow of `rate` (fraction of capacity).</span>
+</span><span id="__span-4-3">
+</span><span id="__span-4-4"><span class="sd">    The flow's own traffic is already inside `utilization` on its current</span>
+</span><span id="__span-4-5"><span class="sd">    path, so it is added only to links that the alternative does not share.</span>
+</span><span id="__span-4-6"><span class="sd">    Returns (best_path or None, current_peak, best_peak).</span>
+</span><span id="__span-4-7"><span class="sd">    """</span>
+</span><span id="__span-4-8">    <span class="n">current_links</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">links</span><span class="p">(</span><span class="n">current</span><span class="p">))</span>
+</span><span id="__span-4-9">    <span class="n">current_peak</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">utilization</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">pending</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+</span><span id="__span-4-10">                        <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">current_links</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+</span><span id="__span-4-11">    <span class="n">best</span><span class="p">,</span> <span class="n">best_score</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+</span><span id="__span-4-12">    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
+</span><span id="__span-4-13">        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="n">current</span><span class="p">:</span>
+</span><span id="__span-4-14">            <span class="k">continue</span>
+</span><span id="__span-4-15">        <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="n">utilization</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">pending</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span>
+</span><span id="__span-4-16">                  <span class="p">(</span><span class="mf">0.0</span> <span class="k">if</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">current_links</span> <span class="k">else</span> <span class="n">rate</span><span class="p">)</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">links</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span>
+</span><span id="__span-4-17">        <span class="n">score</span> <span class="o">=</span> <span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="mi">6</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span>
+</span><span id="__span-4-18">        <span class="k">if</span> <span class="n">best_score</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="n">best_score</span><span class="p">:</span>
+</span><span id="__span-4-19">            <span class="n">best</span><span class="p">,</span> <span class="n">best_score</span> <span class="o">=</span> <span class="n">path</span><span class="p">,</span> <span class="n">score</span>
+</span><span id="__span-4-20">    <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-4-21">        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="n">current_peak</span><span class="p">,</span> <span class="n">current_peak</span>
+</span><span id="__span-4-22">    <span class="k">return</span> <span class="n">best</span><span class="p">,</span> <span class="n">current_peak</span><span class="p">,</span> <span class="n">best_score</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span></code></pre></div>
+<p>This answers one question for an established flow: where would it be better placed? Its own traffic is already counted on its current path, so the flow's rate is added only to links on the alternative path that the current path does not use. It returns the best alternative, the current peak and the predicted peak on the alternative. The controller then decides whether the gain is big enough.</p>
+<h3 id="choose_backend">choose_backend<a class="headerlink" href="#choose_backend" title="Permanent link">&para;</a></h3>
+<p><code>policy.py</code>, line 24 (Experiment 2) replaces line 15 of Experiment 1. The old test was <code>mode == 'ecmp'</code>; the new test is <code>mode != 'adaptive'</code>. From the code, this means only the adaptive policy may leave the hash-chosen service <a href="../glossary.html#backend">backend</a> when its CPU is at or above the threshold. Previously <code>fixed</code> mode could do so as well, because only <code>ecmp</code> was excluded.</p>
+<h2 id="controllerpy-what-changed-by-area">controller.py: what changed, by area<a class="headerlink" href="#controllerpy-what-changed-by-area" title="Permanent link">&para;</a></h2>
+<p><code>controller.py</code> grew from 408 to 488 lines. The important differences are below.</p>
+<h3 id="policy-name-and-settings">Policy name and settings<a class="headerlink" href="#policy-name-and-settings" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The adaptive mode is called <code>adaptive</code> in the new file. The old file called it <code>dynamic</code> (<code>Experiment/code/lb/controller.py</code>, lines 31–32). The environment variable is still <code>PILOT_POLICY</code>, and the allowed values are now the tuple <code>MODES</code> (line 40).</li>
+<li>Lines 55–63 read the new settings and turn the 8 Mbps placement demand into a fraction of link capacity.</li>
+<li>Lines 78–82 add <code>reservations</code> and <code>flow_counters</code>. The <code>flow_counters</code> store replaces the old <code>flow_bytes</code>.</li>
+</ul>
+<h3 id="reservations">Reservations<a class="headerlink" href="#reservations" title="Permanent link">&para;</a></h3>
+<p><code>Rerun/code/lb/controller.py</code>, lines 171–185, is new:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1">    <span class="c1"># ------------------------------------------------------- reservations</span>
+</span><span id="__span-5-2">    <span class="k">def</span><span class="w"> </span><span class="nf">reserved</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">now</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="__span-5-3"><span class="w">        </span><span class="sd">"""Sum of unexpired reservations per directed link (fractions of capacity)."""</span>
+</span><span id="__span-5-4">        <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="k">if</span> <span class="n">now</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">now</span>
+</span><span id="__span-5-5">        <span class="bp">self</span><span class="o">.</span><span class="n">reservations</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">reservations</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">now</span><span class="p">]</span>
+</span><span id="__span-5-6">        <span class="n">total</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="__span-5-7">        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">link</span><span class="p">,</span> <span class="n">delta</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">reservations</span><span class="p">:</span>
+</span><span id="__span-5-8">            <span class="n">total</span><span class="p">[</span><span class="n">link</span><span class="p">]</span> <span class="o">=</span> <span class="n">total</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">link</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">delta</span>
+</span><span id="__span-5-9">        <span class="k">return</span> <span class="n">total</span>
+</span><span id="__span-5-10">
+</span><span id="__span-5-11">    <span class="k">def</span><span class="w"> </span><span class="nf">reserve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">delta</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="p">()):</span>
+</span><span id="__span-5-12">        <span class="n">expiry</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">reservation_seconds</span>
+</span><span id="__span-5-13">        <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="n">links</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+</span><span id="__span-5-14">            <span class="k">if</span> <span class="n">link</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exclude</span><span class="p">:</span>
+</span><span id="__span-5-15">                <span class="bp">self</span><span class="o">.</span><span class="n">reservations</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">expiry</span><span class="p">,</span> <span class="n">link</span><span class="p">,</span> <span class="n">delta</span><span class="p">))</span>
+</span></code></pre></div>
+<p>A reservation is a short-lived note, "this link will soon carry about this much more". It expires after <code>reservation_seconds</code>. It covers the gap between placing a flow and the next counter reading showing that flow's traffic. Without it, several flows placed within one polling interval would all see the same stale picture.</p>
+<h3 id="measuring-each-flows-rate">Measuring each flow's rate<a class="headerlink" href="#measuring-each-flows-rate" title="Permanent link">&para;</a></h3>
+<p><code>controller.py</code>, lines 231–250 replace the old <code>flow_stats</code> (old lines 185–196). The new version keeps the byte count for each direction of each flow, and computes a rate in Mbps from two readings (line 250). The old version only noted whether the count had changed, to keep sessions alive. Option 2 needs the rate to know which flows are large.</p>
+<h3 id="rerouting-reconsider-replaced-by-rebalance-option-2">Rerouting: reconsider replaced by rebalance (option 2)<a class="headerlink" href="#rerouting-reconsider-replaced-by-rebalance-option-2" title="Permanent link">&para;</a></h3>
+<p>The old rule, <code>Experiment/code/lb/controller.py</code>, lines 277–289:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1">    <span class="k">def</span><span class="w"> </span><span class="nf">reconsider</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">direction</span><span class="p">):</span>
+</span><span id="__span-6-2">        <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">session</span><span class="p">[</span><span class="s1">'changed'</span><span class="p">][</span><span class="n">direction</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">:</span>
+</span><span id="__span-6-3">            <span class="k">return</span>
+</span><span id="__span-6-4">        <span class="n">current</span> <span class="o">=</span> <span class="n">session</span><span class="p">[</span><span class="s1">'routes'</span><span class="p">][</span><span class="n">direction</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-6-5">        <span class="k">if</span> <span class="n">path_score</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">util</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span><span class="p">:</span>
+</span><span id="__span-6-6">            <span class="k">return</span>
+</span><span id="__span-6-7">        <span class="n">spec</span> <span class="o">=</span> <span class="n">session</span><span class="p">[</span><span class="s1">'directions'</span><span class="p">][</span><span class="n">direction</span><span class="p">]</span>
+</span><span id="__span-6-8">        <span class="n">paths</span> <span class="o">=</span> <span class="n">shortest_paths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph</span><span class="p">,</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'src'</span><span class="p">][</span><span class="s1">'switch'</span><span class="p">],</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'dst'</span><span class="p">][</span><span class="s1">'switch'</span><span class="p">])</span>
+</span><span id="__span-6-9">        <span class="n">best</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">path_score</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">util</span><span class="p">))</span>
+</span><span id="__span-6-10">        <span class="c1"># Absolute ten-percentage-point improvement and cooldown avoid flapping.</span>
+</span><span id="__span-6-11">        <span class="k">if</span> <span class="n">path_score</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">util</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">path_score</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">util</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">0.10</span><span class="p">:</span>
+</span><span id="__span-6-12">            <span class="bp">self</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="n">best</span><span class="p">)</span>
+</span><span id="__span-6-13">            <span class="n">session</span><span class="p">[</span><span class="s1">'changed'</span><span class="p">][</span><span class="n">direction</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+</span></code></pre></div>
+<p>It was called for every session and each direction. The six-second hold and the ten-point gain were fixed numbers. It compared measured use only, and it did not add the flow's own rate to the new path.</p>
+<p>The new rule, <code>Rerun/code/lb/controller.py</code>, lines 341–369:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-7-1">    <span class="k">def</span><span class="w"> </span><span class="nf">rebalance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="__span-7-2"><span class="w">        </span><span class="sd">"""Move large flows off congested paths, largest first."""</span>
+</span><span id="__span-7-3">        <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+</span><span id="__span-7-4">        <span class="n">movers</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="__span-7-5">        <span class="k">for</span> <span class="n">session</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">sessions</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+</span><span id="__span-7-6">            <span class="n">rate</span> <span class="o">=</span> <span class="n">session</span><span class="p">[</span><span class="s1">'rate'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-7-7">            <span class="k">if</span> <span class="p">(</span><span class="n">rate</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">elephant</span> <span class="ow">and</span> <span class="mi">0</span> <span class="ow">in</span> <span class="n">session</span><span class="p">[</span><span class="s1">'routes'</span><span class="p">]</span> <span class="ow">and</span>
+</span><span id="__span-7-8">                    <span class="n">now</span> <span class="o">-</span> <span class="n">session</span><span class="p">[</span><span class="s1">'changed'</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hold</span><span class="p">):</span>
+</span><span id="__span-7-9">                <span class="n">movers</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">rate</span><span class="p">,</span> <span class="n">session</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span> <span class="n">session</span><span class="p">))</span>
+</span><span id="__span-7-10">        <span class="k">for</span> <span class="n">rate</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">session</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">movers</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">])):</span>
+</span><span id="__span-7-11">            <span class="n">current</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">session</span><span class="p">[</span><span class="s1">'routes'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+</span><span id="__span-7-12">            <span class="n">spec</span> <span class="o">=</span> <span class="n">session</span><span class="p">[</span><span class="s1">'directions'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-7-13">            <span class="n">paths</span> <span class="o">=</span> <span class="n">shortest_paths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph</span><span class="p">,</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'src'</span><span class="p">][</span><span class="s1">'switch'</span><span class="p">],</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'dst'</span><span class="p">][</span><span class="s1">'switch'</span><span class="p">])</span>
+</span><span id="__span-7-14">            <span class="n">pending</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reserved</span><span class="p">(</span><span class="n">now</span><span class="p">)</span>
+</span><span id="__span-7-15">            <span class="n">share</span> <span class="o">=</span> <span class="n">rate</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span>
+</span><span id="__span-7-16">            <span class="n">best</span><span class="p">,</span> <span class="n">current_peak</span><span class="p">,</span> <span class="n">best_peak</span> <span class="o">=</span> <span class="n">best_move</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">util</span><span class="p">,</span> <span class="n">pending</span><span class="p">,</span> <span class="n">share</span><span class="p">)</span>
+</span><span id="__span-7-17">            <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">current_peak</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span> <span class="ow">or</span> <span class="n">current_peak</span> <span class="o">-</span> <span class="n">best_peak</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">min_gain</span><span class="p">:</span>
+</span><span id="__span-7-18">                <span class="k">continue</span>
+</span><span id="__span-7-19">            <span class="n">decision</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'flow_mbps'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">rate</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'current_peak'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">current_peak</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+</span><span id="__span-7-20">                        <span class="s1">'best_peak'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_peak</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+</span><span id="__span-7-21">                        <span class="s1">'candidates'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)}</span>
+</span><span id="__span-7-22">            <span class="c1"># Reverse first so replies have a path before forward packets move.</span>
+</span><span id="__span-7-23">            <span class="bp">self</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">best</span><span class="p">)),</span> <span class="s1">'reroute'</span><span class="p">,</span> <span class="n">decision</span><span class="p">)</span>
+</span><span id="__span-7-24">            <span class="bp">self</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">best</span><span class="p">,</span> <span class="s1">'reroute'</span><span class="p">,</span> <span class="n">decision</span><span class="p">)</span>
+</span><span id="__span-7-25">            <span class="n">session</span><span class="p">[</span><span class="s1">'changed'</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
+</span><span id="__span-7-26">            <span class="c1"># Reservations: the flow leaves links only on the old path and joins</span>
+</span><span id="__span-7-27">            <span class="c1"># links only on the new path until counters reflect the move.</span>
+</span><span id="__span-7-28">            <span class="bp">self</span><span class="o">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">share</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="nb">set</span><span class="p">(</span><span class="n">links</span><span class="p">(</span><span class="n">current</span><span class="p">)))</span>
+</span><span id="__span-7-29">            <span class="bp">self</span><span class="o">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">current</span><span class="p">,</span> <span class="o">-</span><span class="n">share</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="nb">set</span><span class="p">(</span><span class="n">links</span><span class="p">(</span><span class="n">best</span><span class="p">)))</span>
+</span></code></pre></div>
+<p>What to notice:</p>
+<ul>
+<li>Only flows with a measured forward rate of at least <code>elephant_mbps</code> and a hold time that has passed are candidates (lines 345–349).</li>
+<li>Candidates are sorted so the largest flow goes first (line 350).</li>
+<li><code>best_move</code> gives the current peak and the best predicted peak. The flow stays if it is not on a congested path (<code>current_peak &lt; self.threshold</code>) or if the gain is smaller than <code>min_gain</code> (line 357).</li>
+<li>The reverse direction is installed first, then the forward direction, and both use the same path pair. This is the "a reroute moves both directions together" change.</li>
+<li>After a move, reservations are added on the new path and negative reservations on the old path, so later decisions in the same pass see the move.</li>
+</ul>
+<p>The monitor loop (lines 192–213) now calls <code>self.rebalance()</code> once per poll when the policy is <code>adaptive</code> (lines 209–210). The old loop called <code>reconsider</code> for each session and direction (old lines 159–161). Lines 188–190 move the readiness test into a <code>ready</code> method.</p>
+<h3 id="logging-installed-reinstalled-rerouted">Logging: Installed, Reinstalled, Rerouted<a class="headerlink" href="#logging-installed-reinstalled-rerouted" title="Permanent link">&para;</a></h3>
+<p><code>Rerun/code/lb/controller.py</code>, lines 309–322:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-8-1">        <span class="k">if</span> <span class="n">old</span> <span class="ow">and</span> <span class="n">old</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-8-2">            <span class="n">hub</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">retire_label</span><span class="p">,</span> <span class="n">old</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">old</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</span><span id="__span-8-3">        <span class="n">label</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'Installed'</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">old</span> <span class="k">else</span>
+</span><span id="__span-8-4">                 <span class="s1">'Rerouted'</span> <span class="k">if</span> <span class="nb">list</span><span class="p">(</span><span class="n">old</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">!=</span> <span class="nb">list</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">else</span> <span class="s1">'Reinstalled'</span><span class="p">)</span>
+</span><span id="__span-8-5">        <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'</span><span class="si">%s</span><span class="s1"> flow=</span><span class="si">%s</span><span class="s1"> backend=</span><span class="si">%s</span><span class="s1"> direction=</span><span class="si">%s</span><span class="s1"> path=</span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span>
+</span><span id="__span-8-6">            <span class="n">label</span><span class="p">,</span> <span class="n">session</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span> <span class="n">session</span><span class="p">[</span><span class="s1">'backend'</span><span class="p">]</span> <span class="ow">or</span> <span class="s1">'direct-host'</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="s1">'&gt;'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+</span><span id="__span-8-7">        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s1">'PILOT_POLICY'</span><span class="p">):</span>
+</span><span id="__span-8-8">            <span class="n">record</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'time'</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(),</span> <span class="s1">'monotonic'</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">(),</span> <span class="s1">'mode'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
+</span><span id="__span-8-9">                      <span class="s1">'cookie'</span><span class="p">:</span> <span class="n">session</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span> <span class="s1">'match'</span><span class="p">:</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'match'</span><span class="p">],</span> <span class="s1">'direction'</span><span class="p">:</span> <span class="n">direction</span><span class="p">,</span>
+</span><span id="__span-8-10">                      <span class="s1">'path'</span><span class="p">:</span> <span class="n">path</span><span class="p">,</span> <span class="s1">'tag'</span><span class="p">:</span> <span class="n">tag</span><span class="p">,</span> <span class="s1">'previous'</span><span class="p">:</span> <span class="n">old</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">old</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-8-11">                      <span class="s1">'event'</span><span class="p">:</span> <span class="n">label</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="s1">'reason'</span><span class="p">:</span> <span class="n">reason</span><span class="p">}</span>
+</span><span id="__span-8-12">            <span class="k">if</span> <span class="n">decision</span><span class="p">:</span>
+</span><span id="__span-8-13">                <span class="n">record</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">decision</span><span class="p">)</span>
+</span><span id="__span-8-14">            <span class="bp">self</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'PILOT_ROUTE </span><span class="si">%s</span><span class="s1">'</span><span class="p">,</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">record</span><span class="p">))</span>
+</span></code></pre></div>
+<p>In the old file, any second installation of a flow was logged as <code>Rerouted</code> (old lines 249–251). Now <code>Rerouted</code> is logged only when the path really differs, and a rule refreshed on the same path is <code>Reinstalled</code>. This matters because Experiment 1's controller logged 655 same-path reinstallations as "Rerouted", and they were not route changes. The <code>PILOT_ROUTE</code> record now also carries the reason (<code>setup</code>, <code>packet-in</code> or <code>reroute</code>) and the decision details. The call is at line 269, where <code>install</code> gained the arguments <code>reason</code> and <code>decision</code>.</p>
+<h3 id="candidate-scores-at-decision-time">Candidate scores at decision time<a class="headerlink" href="#candidate-scores-at-decision-time" title="Permanent link">&para;</a></h3>
+<p><code>controller.py</code>, lines 262–267, adds <code>candidates</code>, which lists each candidate path with its measured peak and its predicted peak. Experiment 1 recorded candidates inside <code>install</code> after the choice had been made (old lines 252–259). In Experiment 2 the scores are captured before the choice (lines 471–474), so the log shows what the controller saw.</p>
+<h3 id="same-return-path-for-every-policy">Same return path for every policy<a class="headerlink" href="#same-return-path-for-every-policy" title="Permanent link">&para;</a></h3>
+<p>The old setup, <code>Experiment/code/lb/controller.py</code>, lines 392–401:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-9-1">            <span class="n">forward</span> <span class="o">=</span> <span class="n">choose_path</span><span class="p">(</span><span class="n">forward_paths</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">util</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span><span class="p">)</span>
+</span><span id="__span-9-2">            <span class="k">for</span> <span class="n">direction</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+</span><span id="__span-9-3">                <span class="n">path</span> <span class="o">=</span> <span class="n">forward</span>
+</span><span id="__span-9-4">                <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span><span id="__span-9-5">                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span> <span class="o">==</span> <span class="s1">'dynamic'</span><span class="p">:</span>
+</span><span id="__span-9-6">                        <span class="n">paths</span> <span class="o">=</span> <span class="n">shortest_paths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph</span><span class="p">,</span> <span class="n">destination</span><span class="p">[</span><span class="s1">'switch'</span><span class="p">],</span> <span class="n">sender</span><span class="p">[</span><span class="s1">'switch'</span><span class="p">])</span>
+</span><span id="__span-9-7">                        <span class="n">path</span> <span class="o">=</span> <span class="n">choose_path</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">util</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span><span class="p">)</span>
+</span><span id="__span-9-8">                    <span class="k">else</span><span class="p">:</span>
+</span><span id="__span-9-9">                        <span class="n">path</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">forward</span><span class="p">))</span>
+</span><span id="__span-9-10">                <span class="bp">self</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Under the old <code>dynamic</code> mode, the reverse direction chose its own path with a second hash <code>(key, 1)</code>. The new setup, <code>Rerun/code/lb/controller.py</code>, lines 468–481:</p>
+<div class="highlight"><pre><span></span><code><span id="__span-10-1">            <span class="n">forward_paths</span> <span class="o">=</span> <span class="n">shortest_paths</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">graph</span><span class="p">,</span> <span class="n">sender</span><span class="p">[</span><span class="s1">'switch'</span><span class="p">],</span> <span class="n">destination</span><span class="p">[</span><span class="s1">'switch'</span><span class="p">])</span>
+</span><span id="__span-10-2">            <span class="k">if</span> <span class="ow">not</span> <span class="n">forward_paths</span><span class="p">:</span>
+</span><span id="__span-10-3">                <span class="k">return</span>
+</span><span id="__span-10-4">            <span class="n">demand</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">demand</span> <span class="k">if</span> <span class="n">ip</span><span class="o">.</span><span class="n">proto</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">17</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span>
+</span><span id="__span-10-5">            <span class="n">decision</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'default'</span><span class="p">:</span> <span class="n">ecmp_default</span><span class="p">(</span><span class="n">forward_paths</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
+</span><span id="__span-10-6">                        <span class="s1">'demand'</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">demand</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
+</span><span id="__span-10-7">                        <span class="s1">'candidates'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">candidates</span><span class="p">(</span><span class="n">forward_paths</span><span class="p">,</span> <span class="n">demand</span><span class="p">)}</span>
+</span><span id="__span-10-8">            <span class="n">forward</span> <span class="o">=</span> <span class="n">choose_path</span><span class="p">(</span><span class="n">forward_paths</span><span class="p">,</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">util</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
+</span><span id="__span-10-9">                                  <span class="bp">self</span><span class="o">.</span><span class="n">reserved</span><span class="p">(),</span> <span class="n">demand</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">margin</span><span class="p">)</span>
+</span><span id="__span-10-10">            <span class="c1"># Reverse first, then forward. Every policy uses the reversed forward path.</span>
+</span><span id="__span-10-11">            <span class="bp">self</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">forward</span><span class="p">)),</span> <span class="s1">'setup'</span><span class="p">,</span> <span class="n">decision</span><span class="p">)</span>
+</span><span id="__span-10-12">            <span class="bp">self</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">forward</span><span class="p">,</span> <span class="s1">'setup'</span><span class="p">,</span> <span class="n">decision</span><span class="p">)</span>
+</span><span id="__span-10-13">            <span class="k">if</span> <span class="n">demand</span><span class="p">:</span>
+</span><span id="__span-10-14">                <span class="bp">self</span><span class="o">.</span><span class="n">reserve</span><span class="p">(</span><span class="n">forward</span><span class="p">,</span> <span class="n">demand</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Every policy now installs the reversed forward path for the <a href="../glossary.html#return-path">return path</a>, and the reverse rule goes in first. The forward choice receives the pending reservations, the demand and the margin (lines 475–476). After placement, a reservation for the new flow is recorded (lines 480–481). The session's <code>changed</code> field became a single time stamp instead of one per direction (line 456).</p>
+<h2 id="key-points">Key points<a class="headerlink" href="#key-points" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Three of the six <code>lb/</code> files are byte-identical to Experiment 1; <code>policy.py</code>, <code>controller.py</code> and <code>settings.json</code> changed.</li>
+<li><strong>Option 1</strong> (predicted-load placement) is <code>predicted_score</code> and the new <code>choose_path</code>. <strong>Option 2</strong> (rerouting) is <code>best_move</code> and <code>rebalance</code>.</li>
+<li>The return path is the reversed forward path for every policy, and a reroute moves both directions.</li>
+<li>The hold, gain, demand and margin values are now settings, so they are frozen by the hash.</li>
+<li><strong>Verified:</strong> the differences listed above, seen in the diff and in the code. <strong>Not known:</strong> any effect of these changes, because none has been measured. Whether the changed controller improves anything is the question Experiment 2 is designed to ask.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="code.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Code walkthrough">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Code walkthrough
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="tests.html" class="md-footer__link md-footer__link--next" aria-label="Next: Offline tests">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Offline tests
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.60a45f97.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2700 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Offline documentation for the FYP 17076R project package (IIUM).">
+      
+      
+      
+        <link rel="canonical" href="https://biocat1.github.io/fyp-17076r-docs/exp1/code/analyse-chapters.html">
+      
+      
+        <link rel="prev" href="lb-gui-setup.html">
+      
+      
+        <link rel="next" href="../../data/run-folder.html">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.50">
+    
+    
+      
+        <title>Analysis/analyse_chapters.py - FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.a40c8224.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="../../assets/javascripts/iframe-worker-shim.js"></script>
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#analyse_chapterspy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-header__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Analysis/analyse_chapters.py
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" class="md-nav__button md-logo" aria-label="FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    FYP 17076R - Adaptive routing vs static ECMP in SDN fat trees
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Start here
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Start here
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/five-minutes.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Project in 5 minutes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/package-map.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Package map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Background
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Background
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/fat-tree.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fat tree (k=4)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/sdn.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    SDN, OpenFlow and Ryu
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../background/policies.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The three routing policies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 design
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 design
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Experiment matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workload.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Workload and measurement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../freeze-audit.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Freeze and audit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 1 code
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 1 code
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="design.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    design.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pilot.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    pilot.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="collect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    collect.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="analyse.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    analyse.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="report.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    report.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lb-controller.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/controller.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lb-policy.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/policy.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lb-topology.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/topology.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lb-backend.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/backend.py
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lb-gui-setup.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/gui_setup.py and settings
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Analysis/analyse_chapters.py
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="analyse-chapters.html" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Analysis/analyse_chapters.py
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-file-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to run it
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-it-fits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constants-lines-17-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      Constants (lines 17-24)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helpers-lines-38-54" class="md-nav__link">
+    <span class="md-ellipsis">
+      Helpers (lines 38-54)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run_data-lines-57-99" class="md-nav__link">
+    <span class="md-ellipsis">
+      run_data() (lines 57-99)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stats-lines-102-104" class="md-nav__link">
+    <span class="md-ellipsis">
+      stats() (lines 102-104)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-producing-each-csv-lines-137-181" class="md-nav__link">
+    <span class="md-ellipsis">
+      main(): producing each CSV (lines 137-181)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plot-lines-107-134" class="md-nav__link">
+    <span class="md-ellipsis">
+      plot() (lines 107-134)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Key points
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Data & evidence
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Data & evidence
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/run-folder.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anatomy of a run folder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/csv-dictionary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CSV column dictionaries
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Verified tables
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            Verified tables
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/tables/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/tables/paired_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    paired_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/tables/matched_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    matched_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/tables/cell_statistics.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    cell_statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/tables/run_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    run_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/tables/tcp_route_evidence.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    tcp_route_evidence
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/tables/size_differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_differences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/tables/size_policy_interaction.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    size_policy_interaction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/validation.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Validation runs
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/trace-a-number.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tracing a number
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Results
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Results
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../results/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../results/ecmp-vs-fixed.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ECMP vs fixed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../results/adaptive-did.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What adaptive actually did
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../results/adaptive-vs-ecmp.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adaptive vs ECMP and the background confound
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../results/size-effect.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Size effect
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../results/limitations.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Limitations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reproduce it
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Reproduce it
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproduce/environment.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproduce/one-condition.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    One condition
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproduce/full-matrix.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Full matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproduce/offline-analysis.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reproduce/hash-check.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hash check
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Experiment 2 (Rerun)
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            Experiment 2 (Rerun)
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rerun/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What changed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rerun/code.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Code walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rerun/lb.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Controller changes (lb/)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rerun/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Offline tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rerun/pilot-failure.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Pilot failure and Hyper-V
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    MiniEdit demo
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            MiniEdit demo
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/differences.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Differences from the measured controller
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/running.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Running the GUI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/miniedit-change.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The miniedit.py change
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/lb-walkthrough.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    lb/ walkthrough
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/tests.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The 16 compatibility tests
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reports
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            Reports
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/index.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Revision 2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/diff-ieee-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/diff-full-rev1.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report original to rev1
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/diff-ieee-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: IEEE rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reports/diff-full-rev2.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Diff: full report rev1 to rev2
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog.html" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Site changelog
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-file-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this file does
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to run it
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-it-fits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where it fits
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constants-lines-17-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      Constants (lines 17-24)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#helpers-lines-38-54" class="md-nav__link">
+    <span class="md-ellipsis">
+      Helpers (lines 38-54)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run_data-lines-57-99" class="md-nav__link">
+    <span class="md-ellipsis">
+      run_data() (lines 57-99)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stats-lines-102-104" class="md-nav__link">
+    <span class="md-ellipsis">
+      stats() (lines 102-104)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-producing-each-csv-lines-137-181" class="md-nav__link">
+    <span class="md-ellipsis">
+      main(): producing each CSV (lines 137-181)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plot-lines-107-134" class="md-nav__link">
+    <span class="md-ellipsis">
+      plot() (lines 107-134)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      Key points
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="analyse_chapterspy">analyse_chapters.py<a class="headerlink" href="#analyse_chapterspy" title="Permanent link">&para;</a></h1>
+<p><code>Analysis/analyse_chapters.py</code> builds every table and figure used in the reports. It lives outside the frozen folder. It reads the 60 verified runs and writes seven CSV files and two figures. The seven CSV files are the contents of <code>Analysis/verified_tables/</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Allowed source of numbers</p>
+<p>Every reported result comes from <code>Analysis/verified_tables/*.csv</code>. This page explains how each of the seven tables is made, so that any number can be traced back to run folders. See also <a href="../../data/trace-a-number.html">tracing a number</a> and the <a href="../../data/tables/index.html">verified tables</a>.</p>
+</div>
+<h2 id="what-this-file-does">What this file does<a class="headerlink" href="#what-this-file-does" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Reads <code>summary.csv</code> and, for each of the 60 rows, the raw files of that run.</li>
+<li>Recomputes the five metrics and checks that they equal <code>summary.csv</code>.</li>
+<li>Adds extra evidence: UDP sent and received rates, and route placement.</li>
+<li>Summarises each cell with median and quartiles, and each matched pair as a <a href="../../glossary.html#paired-difference">paired difference</a>.</li>
+<li>Draws two difference plots as PDF and PNG.</li>
+</ul>
+<h2 id="how-to-run-it">How to run it<a class="headerlink" href="#how-to-run-it" title="Permanent link">&para;</a></h2>
+<p>From the extracted package root, with Python, <code>reportlab</code> and <code>pypdfium2</code> installed (<code>README.txt</code>):</p>
+<div class="highlight"><pre><span></span><code><span id="__span-0-1">python Analysis/analyse_chapters.py Experiment regenerated_tables
+</span></code></pre></div>
+<ul>
+<li><code>Experiment</code> is the dataset folder. It must contain <code>summary.csv</code> and the <code>runs/</code> folders (lines 139, 143).</li>
+<li><code>regenerated_tables</code> is the output folder, created if missing (line 138).</li>
+<li>The command prints nothing on success. It stops with an <code>AssertionError</code> if any check fails.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Not run during the documentation work</p>
+<p>The script needs <code>reportlab</code> and <code>pypdfium2</code>, which were not installed for this site. The command is documented, but its output was not regenerated here. Whether a regenerated folder matches <code>Analysis/verified_tables/</code> byte for byte was <strong>not checked</strong>.</p>
+</div>
+<h2 id="where-it-fits">Where it fits<a class="headerlink" href="#where-it-fits" title="Permanent link">&para;</a></h2>
+<p>It reads the output of <a href="report.html">report.py</a> (<code>summary.csv</code>) and the run folders written by <a href="pilot.html">pilot.py</a>. It does not import any project module. See the <a href="index.html">overview</a>.</p>
+<h2 id="constants-lines-17-24">Constants (lines 17-24)<a class="headerlink" href="#constants-lines-17-24" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Value</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>METRICS</code></td>
+<td><code>goodput</code>, <code>rtt</code>, <code>tail</code>, <code>link</code>, <code>loss</code></td>
+<td>Short names of the five metrics. <code>tail</code> is the 95th-percentile RTT, <code>link</code> the busiest-link 95th percentile</td>
+</tr>
+<tr>
+<td><code>SIZES</code></td>
+<td><code>full</code>, <code>small</code></td>
+<td>Fabric sizes</td>
+</tr>
+<tr>
+<td><code>LOADS</code></td>
+<td><code>light</code>, <code>contention</code></td>
+<td>Workloads</td>
+</tr>
+<tr>
+<td><code>POLICIES</code></td>
+<td><code>fixed</code>, <code>ecmp</code>, <code>dynamic</code></td>
+<td>Routing policies</td>
+</tr>
+<tr>
+<td><code>PAIRS</code></td>
+<td><code>(dynamic, ecmp)</code>, <code>(ecmp, fixed)</code>, <code>(dynamic, fixed)</code></td>
+<td>Comparison <code>a-b</code> always means "a minus b"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="helpers-lines-38-54">Helpers (lines 38-54)<a class="headerlink" href="#helpers-lines-38-54" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-1-1"><span class="k">def</span><span class="w"> </span><span class="nf">p95</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+</span><span id="__span-1-2">    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">values</span><span class="p">)[</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mf">.95</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">))</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span id="__span-1-3">
+</span><span id="__span-1-4">
+</span><span id="__span-1-5"><span class="k">def</span><span class="w"> </span><span class="nf">udp_rate</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+</span><span id="__span-1-6">    <span class="c1"># Fixed interior of the UDP timeline, after 10 s warm-up and before foreground completion.</span>
+</span><span id="__span-1-7">    <span class="n">total</span><span class="o">=</span><span class="mi">0</span>
+</span><span id="__span-1-8">    <span class="n">intervals</span><span class="o">=</span><span class="p">[]</span>
+</span><span id="__span-1-9">    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()):</span>
+</span><span id="__span-1-10">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">9</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s1">'[\d.]+-[\d.]+'</span><span class="p">,</span><span class="n">row</span><span class="p">[</span><span class="mi">6</span><span class="p">]):</span>
+</span><span id="__span-1-11">            <span class="k">continue</span>
+</span><span id="__span-1-12">        <span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="o">=</span><span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span><span class="n">row</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'-'</span><span class="p">))</span>
+</span><span id="__span-1-13">        <span class="k">if</span> <span class="mi">12</span><span class="o">&lt;=</span><span class="n">a</span> <span class="ow">and</span> <span class="n">b</span><span class="o">&lt;=</span><span class="mi">68</span> <span class="ow">and</span> <span class="n">b</span><span class="o">&gt;</span><span class="n">a</span><span class="p">:</span>
+</span><span id="__span-1-14">            <span class="n">intervals</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">))</span>
+</span><span id="__span-1-15">            <span class="n">total</span><span class="o">+=</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">7</span><span class="p">])</span>
+</span><span id="__span-1-16">    <span class="k">assert</span> <span class="n">intervals</span><span class="o">==</span><span class="p">[(</span><span class="n">i</span><span class="p">,</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">68</span><span class="p">)],</span><span class="n">path</span>
+</span><span id="__span-1-17">    <span class="k">return</span> <span class="n">total</span><span class="o">*</span><span class="mi">8</span><span class="o">/</span><span class="mf">56e6</span>
+</span></code></pre></div>
+<ul>
+<li><code>p95</code> is the same nearest-rank rule as in <code>analyse.py</code> (lines 38-39).</li>
+<li><code>udp_rate(path)</code> adds the bytes of the one-second reports from second 12 to second 68. It asserts that these are exactly the 56 intervals from (12, 13) to (67, 68) (lines 50-53). The total bits divided by 56 × 10⁶ give the mean rate in Mbps (line 54).</li>
+</ul>
+<p><strong>What to notice.</strong> A comment describes the window as "after 10 s warm-up and before foreground completion" (line 43). The first two seconds after the warm-up are skipped.</p>
+<h2 id="run_data-lines-57-99"><code>run_data()</code> (lines 57-99)<a class="headerlink" href="#run_data-lines-57-99" title="Permanent link">&para;</a></h2>
+<p>Computes one row and its route records for one run folder.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-2-1"><span class="k">def</span><span class="w"> </span><span class="nf">run_data</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
+</span><span id="__span-2-2">    <span class="n">m</span><span class="o">=</span><span class="n">read</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'run.json'</span><span class="p">)</span>
+</span><span id="__span-2-3">    <span class="n">raw_bytes</span><span class="o">=</span><span class="mi">0</span>
+</span><span id="__span-2-4">    <span class="k">for</span> <span class="n">flow</span> <span class="ow">in</span> <span class="n">m</span><span class="p">[</span><span class="s1">'flows'</span><span class="p">]:</span>
+</span><span id="__span-2-5">        <span class="n">reports</span><span class="o">=</span><span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">reader</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="n">flow</span><span class="p">[</span><span class="s1">'receiver_log'</span><span class="p">])</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">())</span>
+</span><span id="__span-2-6">                 <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="o">&gt;=</span><span class="mi">9</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'0.0-'</span><span class="p">)]</span>
+</span><span id="__span-2-7">        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">reports</span><span class="p">)</span><span class="o">==</span><span class="mi">1</span>
+</span><span id="__span-2-8">        <span class="n">raw_bytes</span><span class="o">+=</span><span class="nb">int</span><span class="p">(</span><span class="n">reports</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">7</span><span class="p">])</span>
+</span><span id="__span-2-9">    <span class="n">ping</span><span class="o">=</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'ping.log'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
+</span><span id="__span-2-10">    <span class="n">samples</span><span class="o">=</span><span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\[([\d.]+)\].*?icmp_seq=\d+.*?time=([\d.]+) ms'</span><span class="p">,</span><span class="n">ping</span><span class="p">)</span>
+</span><span id="__span-2-11">             <span class="k">if</span> <span class="n">m</span><span class="p">[</span><span class="s1">'start_wall'</span><span class="p">]</span><span class="o">&lt;=</span><span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">&lt;=</span><span class="n">m</span><span class="p">[</span><span class="s1">'end_wall'</span><span class="p">]]</span>
+</span><span id="__span-2-12">    <span class="n">sent</span><span class="p">,</span><span class="n">received</span><span class="o">=</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'(\d+) packets transmitted, (\d+) received'</span><span class="p">,</span><span class="n">ping</span><span class="p">)</span><span class="o">.</span><span class="n">groups</span><span class="p">())</span>
+</span><span id="__span-2-13">    <span class="n">ports</span><span class="o">=</span><span class="p">[</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'ports.jsonl'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()]</span>
+</span><span id="__span-2-14">    <span class="n">peaks</span><span class="o">=</span><span class="p">[</span><span class="nb">max</span><span class="p">((</span><span class="n">b</span><span class="p">[</span><span class="s1">'tx'</span><span class="p">][</span><span class="n">k</span><span class="p">]</span><span class="o">-</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="mi">8</span><span class="o">/</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'t'</span><span class="p">]</span><span class="o">-</span><span class="n">a</span><span class="p">[</span><span class="s1">'t'</span><span class="p">])</span><span class="o">/</span><span class="mf">1e6</span><span class="o">/</span><span class="n">m</span><span class="p">[</span><span class="s1">'capacity_mbps'</span><span class="p">]</span><span class="o">*</span><span class="mi">100</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">a</span><span class="p">[</span><span class="s1">'tx'</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+</span><span id="__span-2-15">           <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ports</span><span class="p">,</span><span class="n">ports</span><span class="p">[</span><span class="mi">1</span><span class="p">:])]</span>
+</span><span id="__span-2-16">    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">raw_bytes</span><span class="o">*</span><span class="mi">8</span><span class="o">/</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="s1">'end_mono'</span><span class="p">]</span><span class="o">-</span><span class="n">m</span><span class="p">[</span><span class="s1">'start_mono'</span><span class="p">])</span><span class="o">/</span><span class="mf">1e6</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="nb">round</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">samples</span><span class="p">),</span><span class="mi">3</span><span class="p">),</span>
+</span><span id="__span-2-17">             <span class="n">p95</span><span class="p">(</span><span class="n">samples</span><span class="p">),</span><span class="nb">round</span><span class="p">(</span><span class="n">p95</span><span class="p">(</span><span class="n">peaks</span><span class="p">),</span><span class="mi">3</span><span class="p">),</span><span class="nb">round</span><span class="p">((</span><span class="n">sent</span><span class="o">-</span><span class="n">received</span><span class="p">)</span><span class="o">*</span><span class="mi">100</span><span class="o">/</span><span class="n">sent</span><span class="p">,</span><span class="mi">3</span><span class="p">)]</span>
+</span><span id="__span-2-18">    <span class="n">row</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">run</span><span class="o">=</span><span class="n">m</span><span class="p">[</span><span class="s1">'run_id'</span><span class="p">],</span><span class="n">size</span><span class="o">=</span><span class="n">m</span><span class="p">[</span><span class="s1">'topology_size'</span><span class="p">],</span><span class="n">load</span><span class="o">=</span><span class="n">m</span><span class="p">[</span><span class="s1">'workload'</span><span class="p">],</span><span class="n">rep</span><span class="o">=</span><span class="n">m</span><span class="p">[</span><span class="s1">'repetition'</span><span class="p">],</span><span class="n">policy</span><span class="o">=</span><span class="n">m</span><span class="p">[</span><span class="s1">'policy'</span><span class="p">])</span>
+</span><span id="__span-2-19">    <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">METRICS</span><span class="p">,</span><span class="n">metrics</span><span class="p">))</span>
+</span><span id="__span-2-20">    <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">udp_tx</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">udp_rx</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</span><span id="__span-2-21">    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s1">'load'</span><span class="p">]</span><span class="o">==</span><span class="s1">'contention'</span><span class="p">:</span>
+</span><span id="__span-2-22">        <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">udp_tx</span><span class="o">=</span><span class="n">udp_rate</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'background-client.csv'</span><span class="p">),</span><span class="n">udp_rx</span><span class="o">=</span><span class="n">udp_rate</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'background-receiver.csv'</span><span class="p">))</span>
+</span></code></pre></div>
+<ul>
+<li>Receiver bytes are summed from each server's final report (lines 59-64).</li>
+<li>RTT samples are limited to the measurement window (lines 65-67). <code>sent</code> and <code>received</code> come from the ping summary (line 68).</li>
+<li>Each one-second link peak is the highest port rate as a percentage of capacity (lines 69-71).</li>
+<li>The five metrics are computed and rounded the same way as in <code>analyse.py</code> (lines 72-73).</li>
+<li>For <code>contention</code> runs, <code>udp_tx</code> is taken from the sender log and <code>udp_rx</code> from the receiver log (lines 77-78).</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span id="__span-3-1">    <span class="n">records</span><span class="o">=</span><span class="p">[</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'PILOT_ROUTE '</span><span class="p">,</span><span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'ryu.log'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="s1">'PILOT_ROUTE '</span> <span class="ow">in</span> <span class="n">s</span><span class="p">]</span>
+</span><span id="__span-3-2">    <span class="n">routes</span><span class="o">=</span><span class="p">[]</span>
+</span><span id="__span-3-3">    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">m</span><span class="p">[</span><span class="s1">'flows'</span><span class="p">]:</span>
+</span><span id="__span-3-4">        <span class="n">key</span><span class="o">=</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="s1">'src'</span><span class="p">],</span><span class="n">f</span><span class="p">[</span><span class="s1">'dst'</span><span class="p">],</span><span class="mi">6</span><span class="p">,</span><span class="n">f</span><span class="p">[</span><span class="s1">'sport'</span><span class="p">],</span><span class="n">f</span><span class="p">[</span><span class="s1">'dport'</span><span class="p">])</span>
+</span><span id="__span-3-5">        <span class="n">forward</span><span class="o">=</span><span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s1">'direction'</span><span class="p">]</span><span class="o">==</span><span class="mi">0</span> <span class="ow">and</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'match'</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span>
+</span><span id="__span-3-6">                 <span class="p">(</span><span class="s1">'ipv4_src'</span><span class="p">,</span><span class="s1">'ipv4_dst'</span><span class="p">,</span><span class="s1">'ip_proto'</span><span class="p">,</span><span class="s1">'tcp_src'</span><span class="p">,</span><span class="s1">'tcp_dst'</span><span class="p">))</span><span class="o">==</span><span class="n">key</span><span class="p">]</span>
+</span><span id="__span-3-7">        <span class="n">r</span><span class="o">=</span><span class="n">forward</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-3-8">        <span class="n">ordered</span><span class="o">=</span><span class="nb">sorted</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s1">'candidates'</span><span class="p">])</span>
+</span><span id="__span-3-9">        <span class="n">default</span><span class="o">=</span><span class="n">ordered</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="nb">str</span><span class="p">((</span><span class="n">key</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">(),</span><span class="mi">16</span><span class="p">)</span><span class="o">%</span><span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)]</span>
+</span><span id="__span-3-10">        <span class="n">scores</span><span class="o">=</span><span class="p">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]):</span><span class="n">c</span><span class="p">[</span><span class="s1">'peak'</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s1">'candidates'</span><span class="p">]}</span>
+</span><span id="__span-3-11">        <span class="n">routes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">run</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="s1">'run'</span><span class="p">],</span><span class="n">sport</span><span class="o">=</span><span class="n">f</span><span class="p">[</span><span class="s1">'sport'</span><span class="p">],</span><span class="n">hash_core</span><span class="o">=</span><span class="n">default</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="n">first_core</span><span class="o">=</span><span class="n">r</span><span class="p">[</span><span class="s1">'path'</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span>
+</span><span id="__span-3-12">                      <span class="n">hash_peak_pct</span><span class="o">=</span><span class="mi">100</span><span class="o">*</span><span class="n">scores</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">default</span><span class="p">)],</span><span class="n">chosen_peak_pct</span><span class="o">=</span><span class="mi">100</span><span class="o">*</span><span class="n">scores</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'path'</span><span class="p">])],</span>
+</span><span id="__span-3-13">                      <span class="n">first_path</span><span class="o">=</span><span class="s1">'&gt;'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]),</span><span class="n">offset_s</span><span class="o">=</span><span class="n">r</span><span class="p">[</span><span class="s1">'time'</span><span class="p">]</span><span class="o">-</span><span class="n">m</span><span class="p">[</span><span class="s1">'start_wall'</span><span class="p">],</span>
+</span><span id="__span-3-14">                      <span class="n">route_changes</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="s1">'previous'</span><span class="p">])</span> <span class="ow">and</span> <span class="n">x</span><span class="p">[</span><span class="s1">'previous'</span><span class="p">]</span><span class="o">!=</span><span class="n">x</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">forward</span><span class="p">)))</span>
+</span><span id="__span-3-15">    <span class="n">probes</span><span class="o">=</span><span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">records</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s1">'match'</span><span class="p">][</span><span class="s1">'ip_proto'</span><span class="p">]</span><span class="o">==</span><span class="mi">1</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s1">'direction'</span><span class="p">]</span><span class="o">==</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-3-16">    <span class="n">row</span><span class="p">[</span><span class="s1">'ping_first_core'</span><span class="p">]</span><span class="o">=</span><span class="n">probes</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'path'</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>
+</span><span id="__span-3-17">    <span class="n">row</span><span class="p">[</span><span class="s1">'tcp_start_cores'</span><span class="p">]</span><span class="o">=</span><span class="nb">len</span><span class="p">({</span><span class="n">r</span><span class="p">[</span><span class="s1">'first_core'</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">routes</span><span class="p">})</span>
+</span><span id="__span-3-18">    <span class="n">row</span><span class="p">[</span><span class="s1">'tcp_start_c00'</span><span class="p">]</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'first_core'</span><span class="p">]</span><span class="o">==</span><span class="s1">'c00'</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">routes</span><span class="p">)</span>
+</span><span id="__span-3-19">    <span class="n">row</span><span class="p">[</span><span class="s1">'off_hash'</span><span class="p">]</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'hash_core'</span><span class="p">]</span><span class="o">!=</span><span class="n">r</span><span class="p">[</span><span class="s1">'first_core'</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">routes</span><span class="p">)</span>
+</span><span id="__span-3-20">    <span class="n">row</span><span class="p">[</span><span class="s1">'true_changes'</span><span class="p">]</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s1">'route_changes'</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">routes</span><span class="p">)</span>
+</span><span id="__span-3-21">    <span class="k">return</span> <span class="n">row</span><span class="p">,</span><span class="n">routes</span>
+</span></code></pre></div>
+<ul>
+<li>All <code>PILOT_ROUTE</code> records are read from the Ryu log (line 79).</li>
+<li>For every connection the code finds its first forward record (lines 81-85).</li>
+<li><code>default</code> is the path an ECMP hash would give. It is computed with the same <code>sha256</code> index as in <code>analyse.py</code> (lines 86-87).</li>
+<li><code>scores</code> maps every candidate path to the peak utilisation the controller recorded when it chose (line 88).</li>
+<li><code>hash_core</code> and <code>first_core</code> are the core switches (third node of the path) of the hash path and of the path actually used (line 89).</li>
+<li><code>route_changes</code> counts forward records whose <code>previous</code> path differs from the chosen one (line 92). This is the check behind "no route changed after setup".</li>
+<li><code>off_hash</code> counts connections whose first core differs from the hash core (line 97). This is the check behind the placement count: 8 of 40 new forward TCP connections were placed away from their default paths with background traffic.</li>
+<li><code>true_changes</code> sums route changes over the run (line 98). The total over all runs is 0.</li>
+<li><code>ping_first_core</code> is the core of the first forward probe route (lines 93-94). The <a href="../../glossary.html#return-path">return path</a> facts (probe replies via c11 under adaptive routing, via c01 under ECMP) come from the reverse-direction route records in the logs, not from this column.</li>
+</ul>
+<h2 id="stats-lines-102-104"><code>stats()</code> (lines 102-104)<a class="headerlink" href="#stats-lines-102-104" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-4-1"><span class="k">def</span><span class="w"> </span><span class="nf">stats</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+</span><span id="__span-4-2">    <span class="n">q1</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">q3</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">quantiles</span><span class="p">(</span><span class="n">values</span><span class="p">,</span><span class="n">method</span><span class="o">=</span><span class="s1">'inclusive'</span><span class="p">)</span>
+</span><span id="__span-4-3">    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">median</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="n">q1</span><span class="o">=</span><span class="n">q1</span><span class="p">,</span><span class="n">q3</span><span class="o">=</span><span class="n">q3</span><span class="p">,</span><span class="n">low</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">values</span><span class="p">),</span><span class="n">high</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+</span></code></pre></div>
+<p>Returns median, first and third quartile (inclusive method), minimum and maximum of a list. With five values the quartiles are the 2nd and 4th sorted values.</p>
+<h2 id="main-producing-each-csv-lines-137-181"><code>main()</code>: producing each CSV (lines 137-181)<a class="headerlink" href="#main-producing-each-csv-lines-137-181" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span id="__span-5-1"><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">root</span><span class="p">,</span><span class="n">out</span><span class="p">):</span>
+</span><span id="__span-5-2">    <span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-5-3">    <span class="k">with</span> <span class="p">(</span><span class="n">root</span><span class="o">/</span><span class="s1">'summary.csv'</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">()</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span> <span class="n">verified</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+</span><span id="__span-5-4">    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">verified</span><span class="p">)</span><span class="o">==</span><span class="mi">60</span>
+</span><span id="__span-5-5">    <span class="n">rows</span><span class="o">=</span><span class="p">[];</span><span class="n">routes</span><span class="o">=</span><span class="p">[]</span>
+</span><span id="__span-5-6">    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">verified</span><span class="p">:</span>
+</span><span id="__span-5-7">        <span class="n">row</span><span class="p">,</span><span class="n">logs</span><span class="o">=</span><span class="n">run_data</span><span class="p">(</span><span class="n">root</span><span class="o">/</span><span class="n">v</span><span class="p">[</span><span class="s1">'raw_directory'</span><span class="p">])</span>
+</span><span id="__span-5-8">        <span class="k">for</span> <span class="n">key</span><span class="p">,</span><span class="n">header</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">METRICS</span><span class="p">,[</span><span class="s1">'Throughput:'</span><span class="p">,</span><span class="s1">'Latency: Median'</span><span class="p">,</span><span class="s1">'Latency: 95th'</span><span class="p">,</span><span class="s1">'Link utilisation:'</span><span class="p">,</span><span class="s1">'Loss:'</span><span class="p">]):</span>
+</span><span id="__span-5-9">            <span class="n">col</span><span class="o">=</span><span class="nb">next</span><span class="p">(</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">v</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">header</span><span class="p">))</span>
+</span><span id="__span-5-10">            <span class="k">assert</span> <span class="n">row</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">==</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">col</span><span class="p">]),(</span><span class="n">row</span><span class="p">[</span><span class="s1">'run'</span><span class="p">],</span><span class="n">key</span><span class="p">)</span>
+</span><span id="__span-5-11">        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">);</span><span class="n">routes</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">logs</span><span class="p">)</span>
+</span><span id="__span-5-12">    <span class="n">lookup</span><span class="o">=</span><span class="p">{(</span><span class="n">r</span><span class="p">[</span><span class="s1">'size'</span><span class="p">],</span><span class="n">r</span><span class="p">[</span><span class="s1">'load'</span><span class="p">],</span><span class="n">r</span><span class="p">[</span><span class="s1">'rep'</span><span class="p">],</span><span class="n">r</span><span class="p">[</span><span class="s1">'policy'</span><span class="p">]):</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+</span><span id="__span-5-13">    <span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">lookup</span><span class="p">)</span><span class="o">==</span><span class="nb">set</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="n">SIZES</span><span class="p">,</span><span class="n">LOADS</span><span class="p">,</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">6</span><span class="p">),</span><span class="n">POLICIES</span><span class="p">))</span>
+</span><span id="__span-5-14">    <span class="n">write</span><span class="p">(</span><span class="n">out</span><span class="o">/</span><span class="s1">'run_evidence.csv'</span><span class="p">,</span><span class="n">rows</span><span class="p">);</span><span class="n">write</span><span class="p">(</span><span class="n">out</span><span class="o">/</span><span class="s1">'tcp_route_evidence.csv'</span><span class="p">,</span><span class="n">routes</span><span class="p">)</span>
+</span></code></pre></div>
+<p>First all runs are loaded. <code>assert len(verified)==60</code> (line 140) and the set check at line 149 guarantee that every combination of size, load, repetition and policy exists exactly once. Line 146 checks that the recomputed metric equals the value in <code>summary.csv</code>. Line 150 writes the first two tables.</p>
+<table>
+<thead>
+<tr>
+<th>Output file</th>
+<th>Built from</th>
+<th>Lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run_evidence.csv</code></td>
+<td>One row per run: identity, five metrics, <code>udp_tx</code>, <code>udp_rx</code>, probe core, placement counts, <code>true_changes</code> (60 rows)</td>
+<td>141-150</td>
+</tr>
+<tr>
+<td><code>tcp_route_evidence.csv</code></td>
+<td>One row per TCP connection: source port, hash core, first core, peaks, first path, offset, <code>route_changes</code> (240 rows)</td>
+<td>141-150</td>
+</tr>
+<tr>
+<td><code>cell_statistics.csv</code></td>
+<td>For each size, load, policy and metric: <code>n</code> = 5, median, quartiles, min, max (<code>udp_tx</code> and <code>udp_rx</code> only for <code>contention</code>)</td>
+<td>152-157, 168</td>
+</tr>
+<tr>
+<td><code>paired_statistics.csv</code></td>
+<td>For each size, load, comparison and metric: counts of positive and negative differences plus the same statistics</td>
+<td>158-164, 168</td>
+</tr>
+<tr>
+<td><code>matched_differences.csv</code></td>
+<td>The 60 per-schedule paired differences behind <code>paired_statistics.csv</code></td>
+<td>159-160, 165-167, 169</td>
+</tr>
+<tr>
+<td><code>size_differences.csv</code></td>
+<td>Reduced minus full for each load, policy and metric, over the five matched schedules</td>
+<td>170-174</td>
+</tr>
+<tr>
+<td><code>size_policy_interaction.csv</code></td>
+<td>The adaptive-minus-ECMP difference in reduced minus the same in full, per load and metric</td>
+<td>175-181</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span id="__span-6-1">    <span class="n">cells</span><span class="o">=</span><span class="p">[];</span><span class="n">contrasts</span><span class="o">=</span><span class="p">[];</span><span class="n">points</span><span class="o">=</span><span class="p">[]</span>
+</span><span id="__span-6-2">    <span class="k">for</span> <span class="n">s</span><span class="p">,</span><span class="n">l</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="n">SIZES</span><span class="p">,</span><span class="n">LOADS</span><span class="p">):</span>
+</span><span id="__span-6-3">        <span class="n">keys</span><span class="o">=</span><span class="n">METRICS</span><span class="o">+</span><span class="p">([</span><span class="s1">'udp_tx'</span><span class="p">,</span><span class="s1">'udp_rx'</span><span class="p">]</span> <span class="k">if</span> <span class="n">l</span><span class="o">==</span><span class="s1">'contention'</span> <span class="k">else</span> <span class="p">[])</span>
+</span><span id="__span-6-4">        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">POLICIES</span><span class="p">:</span>
+</span><span id="__span-6-5">            <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+</span><span id="__span-6-6">                <span class="n">v</span><span class="o">=</span><span class="p">[</span><span class="n">lookup</span><span class="p">[</span><span class="n">s</span><span class="p">,</span><span class="n">l</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">p</span><span class="p">][</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">6</span><span class="p">)]</span>
+</span><span id="__span-6-7">                <span class="n">cells</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">s</span><span class="p">,</span><span class="n">load</span><span class="o">=</span><span class="n">l</span><span class="p">,</span><span class="n">policy</span><span class="o">=</span><span class="n">p</span><span class="p">,</span><span class="n">metric</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span><span class="o">**</span><span class="n">stats</span><span class="p">(</span><span class="n">v</span><span class="p">)))</span>
+</span><span id="__span-6-8">        <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="n">PAIRS</span><span class="p">:</span>
+</span><span id="__span-6-9">            <span class="n">paired</span><span class="o">=</span><span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">s</span><span class="p">,</span><span class="n">load</span><span class="o">=</span><span class="n">l</span><span class="p">,</span><span class="n">rep</span><span class="o">=</span><span class="n">i</span><span class="p">,</span><span class="n">comparison</span><span class="o">=</span><span class="n">a</span><span class="o">+</span><span class="s1">'-'</span><span class="o">+</span><span class="n">b</span><span class="p">,</span>
+</span><span id="__span-6-10">                  <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">:</span><span class="n">lookup</span><span class="p">[</span><span class="n">s</span><span class="p">,</span><span class="n">l</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">a</span><span class="p">][</span><span class="n">k</span><span class="p">]</span><span class="o">-</span><span class="n">lookup</span><span class="p">[</span><span class="n">s</span><span class="p">,</span><span class="n">l</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">b</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">})</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">6</span><span class="p">)]</span>
+</span><span id="__span-6-11">            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">:</span>
+</span><span id="__span-6-12">                <span class="n">vs</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">paired</span><span class="p">]</span>
+</span><span id="__span-6-13">                <span class="n">contrasts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">s</span><span class="p">,</span><span class="n">load</span><span class="o">=</span><span class="n">l</span><span class="p">,</span><span class="n">comparison</span><span class="o">=</span><span class="n">a</span><span class="o">+</span><span class="s1">'-'</span><span class="o">+</span><span class="n">b</span><span class="p">,</span><span class="n">metric</span><span class="o">=</span><span class="n">k</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+</span><span id="__span-6-14">                     <span class="n">positive</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="o">&gt;</span><span class="mi">0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vs</span><span class="p">),</span><span class="n">negative</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">v</span><span class="o">&lt;</span><span class="mi">0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vs</span><span class="p">),</span><span class="o">**</span><span class="n">stats</span><span class="p">(</span><span class="n">vs</span><span class="p">)))</span>
+</span><span id="__span-6-15">            <span class="n">points</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">paired</span><span class="p">)</span>
+</span><span id="__span-6-16">    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">points</span><span class="p">:</span>
+</span><span id="__span-6-17">        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'udp_tx'</span><span class="p">,</span><span class="s1">'udp_rx'</span><span class="p">):</span><span class="n">r</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="s1">''</span><span class="p">)</span>
+</span><span id="__span-6-18">    <span class="n">write</span><span class="p">(</span><span class="n">out</span><span class="o">/</span><span class="s1">'cell_statistics.csv'</span><span class="p">,</span><span class="n">cells</span><span class="p">);</span><span class="n">write</span><span class="p">(</span><span class="n">out</span><span class="o">/</span><span class="s1">'paired_statistics.csv'</span><span class="p">,</span><span class="n">contrasts</span><span class="p">)</span>
+</span><span id="__span-6-19">    <span class="n">write</span><span class="p">(</span><span class="n">out</span><span class="o">/</span><span class="s1">'matched_differences.csv'</span><span class="p">,</span><span class="n">points</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>How a paired difference is formed</strong> (lines 158-160): for one size, load and schedule <code>i</code>, the value of policy <code>b</code> is subtracted from the value of policy <code>a</code>. The five differences give <code>positive</code>, <code>negative</code> and the median. The count of positive goodput differences for <code>ecmp-fixed</code> with background traffic is the source of the headline: ECMP beat fixed forwarding in 10 of 10 matched pairs.</p>
+<div class="highlight"><pre><span></span><code><span id="__span-7-1">    <span class="n">sizes</span><span class="o">=</span><span class="p">[]</span>
+</span><span id="__span-7-2">    <span class="k">for</span> <span class="n">l</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">k</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="n">LOADS</span><span class="p">,</span><span class="n">POLICIES</span><span class="p">,</span><span class="n">METRICS</span><span class="p">):</span>
+</span><span id="__span-7-3">        <span class="n">vs</span><span class="o">=</span><span class="p">[</span><span class="n">lookup</span><span class="p">[</span><span class="s1">'small'</span><span class="p">,</span><span class="n">l</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">p</span><span class="p">][</span><span class="n">k</span><span class="p">]</span><span class="o">-</span><span class="n">lookup</span><span class="p">[</span><span class="s1">'full'</span><span class="p">,</span><span class="n">l</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">p</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">6</span><span class="p">)]</span>
+</span><span id="__span-7-4">        <span class="n">sizes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">load</span><span class="o">=</span><span class="n">l</span><span class="p">,</span><span class="n">policy</span><span class="o">=</span><span class="n">p</span><span class="p">,</span><span class="n">metric</span><span class="o">=</span><span class="n">k</span><span class="p">,</span><span class="n">comparison</span><span class="o">=</span><span class="s1">'reduced-full'</span><span class="p">,</span><span class="o">**</span><span class="n">stats</span><span class="p">(</span><span class="n">vs</span><span class="p">)))</span>
+</span><span id="__span-7-5">    <span class="n">write</span><span class="p">(</span><span class="n">out</span><span class="o">/</span><span class="s1">'size_differences.csv'</span><span class="p">,</span><span class="n">sizes</span><span class="p">)</span>
+</span><span id="__span-7-6">    <span class="n">ap</span><span class="o">=</span><span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">points</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s1">'comparison'</span><span class="p">]</span><span class="o">==</span><span class="s1">'dynamic-ecmp'</span><span class="p">]</span>
+</span><span id="__span-7-7">    <span class="n">changes</span><span class="o">=</span><span class="p">[]</span>
+</span><span id="__span-7-8">    <span class="k">for</span> <span class="n">load</span><span class="p">,</span><span class="n">key</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="n">LOADS</span><span class="p">,</span><span class="n">METRICS</span><span class="p">):</span>
+</span><span id="__span-7-9">        <span class="n">matched</span><span class="o">=</span><span class="p">{(</span><span class="n">r</span><span class="p">[</span><span class="s1">'size'</span><span class="p">],</span><span class="n">r</span><span class="p">[</span><span class="s1">'rep'</span><span class="p">]):</span><span class="n">r</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">ap</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s1">'load'</span><span class="p">]</span><span class="o">==</span><span class="n">load</span><span class="p">}</span>
+</span><span id="__span-7-10">        <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="n">matched</span><span class="p">[</span><span class="s1">'small'</span><span class="p">,</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">matched</span><span class="p">[</span><span class="s1">'full'</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">6</span><span class="p">)]</span>
+</span><span id="__span-7-11">        <span class="n">changes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">load</span><span class="o">=</span><span class="n">load</span><span class="p">,</span><span class="n">metric</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="n">comparison</span><span class="o">=</span><span class="s1">'(adaptive-ECMP) reduced minus full'</span><span class="p">,</span><span class="o">**</span><span class="n">stats</span><span class="p">(</span><span class="n">values</span><span class="p">)))</span>
+</span><span id="__span-7-12">    <span class="n">write</span><span class="p">(</span><span class="n">out</span><span class="o">/</span><span class="s1">'size_policy_interaction.csv'</span><span class="p">,</span><span class="n">changes</span><span class="p">)</span>
+</span><span id="__span-7-13">    <span class="k">for</span> <span class="n">key</span><span class="p">,</span><span class="n">panel</span><span class="p">,</span><span class="n">label</span><span class="p">,</span><span class="n">note</span> <span class="ow">in</span> <span class="p">[</span>
+</span><span id="__span-7-14">        <span class="p">(</span><span class="s1">'goodput'</span><span class="p">,</span><span class="s1">'fig12_goodput'</span><span class="p">,</span><span class="s1">'Foreground TCP goodput difference (Mbps)'</span><span class="p">,</span><span class="s1">'Positive values indicate higher delivery with adaptive routing.'</span><span class="p">),</span>
+</span><span id="__span-7-15">        <span class="p">(</span><span class="s1">'tail'</span><span class="p">,</span><span class="s1">'fig13_latency'</span><span class="p">,</span><span class="s1">'95th-percentile probe RTT difference (ms)'</span><span class="p">,</span><span class="s1">'Positive values indicate longer tail latency with adaptive routing.'</span><span class="p">)]:</span>
+</span><span id="__span-7-16">        <span class="n">plot</span><span class="p">(</span><span class="n">out</span><span class="p">,</span><span class="n">ap</span><span class="p">,</span><span class="n">key</span><span class="p">,</span><span class="n">label</span><span class="p">,</span><span class="n">panel</span><span class="p">,</span><span class="n">note</span><span class="p">)</span>
+</span></code></pre></div>
+<ul>
+<li><code>size_differences.csv</code> subtracts <code>full</code> from <code>small</code> for the same policy and schedule (lines 170-174).</li>
+<li><code>size_policy_interaction.csv</code> first takes the adaptive-minus-ECMP differences (line 175) and then subtracts the full value from the reduced value for each schedule (lines 176-181).</li>
+<li>The two figures <code>fig12_goodput</code> and <code>fig13_latency</code> plot adaptive-minus-ECMP goodput and 95th-percentile RTT (lines 182-185).</li>
+</ul>
+<h2 id="plot-lines-107-134"><code>plot()</code> (lines 107-134)<a class="headerlink" href="#plot-lines-107-134" title="Permanent link">&para;</a></h2>
+<p><code>plot()</code> draws one panel with <code>reportlab</code>. There are four rows, one per size and workload. Each row shows five dots (one per schedule), a line from the smallest to the largest, and a bar at the median (lines 119-126). The x-axis is the same for all four rows (line 112). The drawing is saved as a PDF and converted to a PNG with <code>pypdfium2</code> at scale 3 (lines 130-133).</p>
+<h2 id="key-points">Key points<a class="headerlink" href="#key-points" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Seven CSV files and two figures come from one script and one command.</li>
+<li>Every metric is recomputed from raw files and asserted equal to <code>summary.csv</code>.</li>
+<li>A comparison <code>a-b</code> always means a minus b. A positive value means a is higher.</li>
+<li><code>true_changes</code> and <code>off_hash</code> are the two route-evidence counts behind the adaptive-placement findings.</li>
+<li>The script is deterministic. It has no random number generator.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="lb-gui-setup.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: lb/gui_setup.py and settings">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                lb/gui_setup.py and settings
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../data/run-folder.html" class="md-footer__link md-footer__link--next" aria-label="Next: Anatomy of a run folder">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Anatomy of a run folder
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.60a45f97.min.js"></script>
+      
+    
+  </body>
+</html>

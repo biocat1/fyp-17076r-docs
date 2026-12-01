@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450" role="img">
+<title>One flow placed by three policies</title><desc>A flow from h1 to h13 has four equal-length routes, one per core switch. Fixed always uses c00. ECMP uses a hashed choice. Adaptive starts from the hashed choice and moves only if the default route is at least 70 percent loaded. The background UDP route e2, a1, c00, a7, e8 is marked in red.</desc>
+<rect width="1000" height="450" fill="#ffffff"/>
+<text x="160" y="28" text-anchor="middle" font-size="15" font-weight="bold" font-family="sans-serif" fill="#111">Fixed</text>
+<text x="160" y="46" text-anchor="middle" font-size="11.5" font-weight="normal" font-family="sans-serif" fill="#111">first path in switch-name order</text>
+<line x1="30.0" y1="180.0" x2="95.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="95.0" y1="120.0" x2="160.0" y2="90.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="160.0" y1="90.0" x2="225.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="225.0" y1="120.0" x2="290.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="30.0" y1="180.0" x2="95.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="95.0" y1="120.0" x2="160.0" y2="150.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="160.0" y1="150.0" x2="225.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="225.0" y1="120.0" x2="290.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="30.0" y1="180.0" x2="95.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="95.0" y1="240.0" x2="160.0" y2="210.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="160.0" y1="210.0" x2="225.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="225.0" y1="240.0" x2="290.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="30.0" y1="180.0" x2="95.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="95.0" y1="240.0" x2="160.0" y2="270.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="160.0" y1="270.0" x2="225.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="225.0" y1="240.0" x2="290.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="30.0" y1="180.0" x2="95.0" y2="120.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="95.0" y1="120.0" x2="160.0" y2="90.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="160.0" y1="90.0" x2="225.0" y2="120.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="225.0" y1="120.0" x2="290.0" y2="180.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="95.0" y1="120.0" x2="160.0" y2="90.0" stroke="#c62828" stroke-width="6" stroke-dasharray="7 5"/>
+<line x1="160.0" y1="90.0" x2="225.0" y2="120.0" stroke="#c62828" stroke-width="6" stroke-dasharray="7 5"/>
+<rect x="10.0" y="169.0" width="40" height="22" rx="5" fill="#f3e8f3" stroke="#333" stroke-width="1.2"/><text x="30" y="184" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">e1</text>
+<rect x="270.0" y="169.0" width="40" height="22" rx="5" fill="#f3e8f3" stroke="#333" stroke-width="1.2"/><text x="290" y="184" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">e7</text>
+<rect x="75.0" y="109.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="95" y="124" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a1</text>
+<rect x="75.0" y="229.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="95" y="244" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a2</text>
+<rect x="205.0" y="109.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="225" y="124" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a7</text>
+<rect x="205.0" y="229.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="225" y="244" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a8</text>
+<rect x="140.0" y="79.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="160" y="94" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c00</text>
+<rect x="140.0" y="139.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="160" y="154" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c01</text>
+<rect x="140.0" y="199.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="160" y="214" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c10</text>
+<rect x="140.0" y="259.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="160" y="274" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c11</text>
+<text x="495" y="28" text-anchor="middle" font-size="15" font-weight="bold" font-family="sans-serif" fill="#111">Static ECMP</text>
+<text x="495" y="46" text-anchor="middle" font-size="11.5" font-weight="normal" font-family="sans-serif" fill="#111">hash picks one path (here: c01)</text>
+<line x1="365.0" y1="180.0" x2="430.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="430.0" y1="120.0" x2="495.0" y2="90.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="495.0" y1="90.0" x2="560.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="560.0" y1="120.0" x2="625.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="365.0" y1="180.0" x2="430.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="430.0" y1="120.0" x2="495.0" y2="150.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="495.0" y1="150.0" x2="560.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="560.0" y1="120.0" x2="625.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="365.0" y1="180.0" x2="430.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="430.0" y1="240.0" x2="495.0" y2="210.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="495.0" y1="210.0" x2="560.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="560.0" y1="240.0" x2="625.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="365.0" y1="180.0" x2="430.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="430.0" y1="240.0" x2="495.0" y2="270.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="495.0" y1="270.0" x2="560.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="560.0" y1="240.0" x2="625.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="365.0" y1="180.0" x2="430.0" y2="120.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="430.0" y1="120.0" x2="495.0" y2="150.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="495.0" y1="150.0" x2="560.0" y2="120.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="560.0" y1="120.0" x2="625.0" y2="180.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="430.0" y1="120.0" x2="495.0" y2="90.0" stroke="#c62828" stroke-width="6" stroke-dasharray="7 5"/>
+<line x1="495.0" y1="90.0" x2="560.0" y2="120.0" stroke="#c62828" stroke-width="6" stroke-dasharray="7 5"/>
+<rect x="345.0" y="169.0" width="40" height="22" rx="5" fill="#f3e8f3" stroke="#333" stroke-width="1.2"/><text x="365" y="184" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">e1</text>
+<rect x="605.0" y="169.0" width="40" height="22" rx="5" fill="#f3e8f3" stroke="#333" stroke-width="1.2"/><text x="625" y="184" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">e7</text>
+<rect x="410.0" y="109.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="430" y="124" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a1</text>
+<rect x="410.0" y="229.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="430" y="244" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a2</text>
+<rect x="540.0" y="109.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="560" y="124" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a7</text>
+<rect x="540.0" y="229.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="560" y="244" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a8</text>
+<rect x="475.0" y="79.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="495" y="94" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c00</text>
+<rect x="475.0" y="139.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="495" y="154" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c01</text>
+<rect x="475.0" y="199.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="495" y="214" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c10</text>
+<rect x="475.0" y="259.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="495" y="274" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c11</text>
+<text x="830" y="28" text-anchor="middle" font-size="15" font-weight="bold" font-family="sans-serif" fill="#111">Adaptive (dynamic)</text>
+<text x="830" y="46" text-anchor="middle" font-size="11.5" font-weight="normal" font-family="sans-serif" fill="#111">example: hash gives c00, busy, so move</text>
+<line x1="700.0" y1="180.0" x2="765.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="765.0" y1="120.0" x2="830.0" y2="90.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="830.0" y1="90.0" x2="895.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="895.0" y1="120.0" x2="960.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="700.0" y1="180.0" x2="765.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="765.0" y1="120.0" x2="830.0" y2="150.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="830.0" y1="150.0" x2="895.0" y2="120.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="895.0" y1="120.0" x2="960.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="700.0" y1="180.0" x2="765.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="765.0" y1="240.0" x2="830.0" y2="210.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="830.0" y1="210.0" x2="895.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="895.0" y1="240.0" x2="960.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="700.0" y1="180.0" x2="765.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="765.0" y1="240.0" x2="830.0" y2="270.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="830.0" y1="270.0" x2="895.0" y2="240.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="895.0" y1="240.0" x2="960.0" y2="180.0" stroke="#bbb" stroke-width="1.5"/>
+<line x1="700.0" y1="180.0" x2="765.0" y2="120.0" stroke="#333" stroke-width="2.5" stroke-dasharray="3 4"/>
+<line x1="765.0" y1="120.0" x2="830.0" y2="90.0" stroke="#333" stroke-width="2.5" stroke-dasharray="3 4"/>
+<line x1="830.0" y1="90.0" x2="895.0" y2="120.0" stroke="#333" stroke-width="2.5" stroke-dasharray="3 4"/>
+<line x1="895.0" y1="120.0" x2="960.0" y2="180.0" stroke="#333" stroke-width="2.5" stroke-dasharray="3 4"/>
+<line x1="700.0" y1="180.0" x2="765.0" y2="240.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="765.0" y1="240.0" x2="830.0" y2="270.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="830.0" y1="270.0" x2="895.0" y2="240.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="895.0" y1="240.0" x2="960.0" y2="180.0" stroke="#1f5fa8" stroke-width="3.5"/>
+<line x1="765.0" y1="120.0" x2="830.0" y2="90.0" stroke="#c62828" stroke-width="6" stroke-dasharray="7 5"/>
+<line x1="830.0" y1="90.0" x2="895.0" y2="120.0" stroke="#c62828" stroke-width="6" stroke-dasharray="7 5"/>
+<rect x="680.0" y="169.0" width="40" height="22" rx="5" fill="#f3e8f3" stroke="#333" stroke-width="1.2"/><text x="700" y="184" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">e1</text>
+<rect x="940.0" y="169.0" width="40" height="22" rx="5" fill="#f3e8f3" stroke="#333" stroke-width="1.2"/><text x="960" y="184" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">e7</text>
+<rect x="745.0" y="109.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="765" y="124" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a1</text>
+<rect x="745.0" y="229.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="765" y="244" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a2</text>
+<rect x="875.0" y="109.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="895" y="124" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a7</text>
+<rect x="875.0" y="229.0" width="40" height="22" rx="5" fill="#e8f3e8" stroke="#333" stroke-width="1.2"/><text x="895" y="244" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">a8</text>
+<rect x="810.0" y="79.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="830" y="94" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c00</text>
+<rect x="810.0" y="139.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="830" y="154" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c01</text>
+<rect x="810.0" y="199.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="830" y="214" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c10</text>
+<rect x="810.0" y="259.0" width="40" height="22" rx="5" fill="#dbe8f7" stroke="#333" stroke-width="1.2"/><text x="830" y="274" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#111">c11</text>
+<text x="20" y="320" text-anchor="start" font-size="12" font-weight="normal" font-family="sans-serif" fill="#111">Blue: the route chosen for one h1 to h13 flow. All four routes have the same length. Dotted dark line: the hashed default route that the adaptive policy moved away from.</text>
+<line x1="24.0" y1="342.0" x2="70.0" y2="342.0" stroke="#c62828" stroke-width="6" stroke-dasharray="7 3"/>
+<text x="80" y="346" text-anchor="start" font-size="12" font-weight="normal" font-family="sans-serif" fill="#111">Background UDP route e2, a1, c00, a7, e8. Only the links a1 to c00 and c00 to a7 overlap the foreground routes.</text>
+<text x="20" y="380" text-anchor="start" font-size="12" font-weight="normal" font-family="sans-serif" fill="#111">Fixed and ECMP never move a flow after it is placed. Adaptive could reconsider every poll, but no route changed after setup in any session.</text>
+<text x="20" y="400" text-anchor="start" font-size="12" font-weight="normal" font-family="sans-serif" fill="#444">The fixed (c00) and ECMP (c01) panels match the logged h1 to h13 probe routes. The adaptive panel is an illustrative example, not a measured route.</text>
+</svg>
